@@ -60,12 +60,18 @@ Case of
 				//MARK: 2 December
 
 			: ($ModDate_d=!2026-12-02!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_List_SetLoadedList  // new, shared (FND-103): the host's formula hands a loaded list reference back; stored in Fnd.List.loadedListRef
+				Fnd_List_EditOne2  // gets the list reference through Fnd_List_SetLoadedList, not a pointer to listRef_i
+				Fnd_List_UpdateItemsList  // as above
+				Fnd_List_ListToRecord  // as above
+				Compiler_Fnd_List  // listRef_i removed
+				Compiler_Fnd_MethodParameters  // typing for Fnd_List_SetLoadedList
 				Fnd_Dev_Macro  // new, shared: inserts a code-editor macro's text, dated YYYY-MM-DD; called from Macros v2/Fnd Macros.xml
 				Fnd_Dev_MacroTemplate  // new: the text of each Foundation macro
 				Fnd_Dev_MacroTemplate  // AccessStorage and AccessSingleton: getter/setter templates backed by Storage or a shared singleton
 				Compiler_Fnd_MethodParameters  // typing for the two macro methods and Fnd_FCS_BuildAddMacros
 				// ____________Test_Index, ____________Test_Index2  // Deleted: a hand-kept test register and its listing; Fnd_FCS_TestRunner finds Test_Fnd_@ by name
-				Fnd_FCS_BuildAddMacros  // new: copies Macros v2 into the built component and signs it again (BUILD APPLICATION copies neither)
+				Fnd_FCS_BuildAddMacros  // new: copies Macros v2 beside Foundation.4DZ in the built component, re-signing a bundle build (BUILD APPLICATION copies neither)
 				Fnd_FCS_BuildComponent  // calls Fnd_FCS_BuildAddMacros once the component is staged
 
 				//MARK: 1 December

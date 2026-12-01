@@ -1113,6 +1113,8 @@ If (False)  // So we never run this as code.
 	
 	C_TEXT(Fnd_List_ListToRecord; $1)
 	
+	C_LONGINT(Fnd_List_SetLoadedList; $1)
+	
 	C_OBJECT(Fnd_List_Dataclass; $0)
 	
 	C_BOOLEAN(Fnd_List_SaveEntity; $0)

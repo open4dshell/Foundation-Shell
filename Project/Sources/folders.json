@@ -577,6 +577,7 @@
 			"Fnd_List_RecordLoaded",
 			"Fnd_List_SaveEntity",
 			"Fnd_List_SaveListItems",
+			"Fnd_List_SetLoadedList",
 			"Fnd_List_SortList",
 			"Fnd_List_TypeAhead",
 			"Fnd_List_UpdateItemsList",

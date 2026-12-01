@@ -15,6 +15,7 @@
 // Modified by Dave Batton on Apr 23, 2005
 //   Updated to use the new Fnd_Wnd methods.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-02 - Host hands the list reference back through Fnd_List_SetLoadedList
 // ----------------------------------------------------
 
 #DECLARE($listName_t : Text)
@@ -28,9 +29,10 @@ Fnd_List_Init
 
 Fnd_Gen_MenuBar
 
-$formula_t:="$2->:="+Command name(383)+"(\""+$listName_t+"\")"  // 383 = Load list
-EXECUTE METHOD("Fnd_Host_ExecuteFormula"; *; $formula_t; ->listRef_i)  // A process variable: see Fnd_List_ListToRecord
-Fnd.List.editOneListItems:=listRef_i
+Fnd.List.loadedListRef:=0
+$formula_t:="Fnd_List_SetLoadedList("+Command name(383)+"(\""+$listName_t+"\"))"  // 383 = Load list
+EXECUTE METHOD("Fnd_Host_ExecuteFormula"; *; $formula_t)
+Fnd.List.editOneListItems:=Fnd.List.loadedListRef
 
 If (Is a list(Fnd.List.editOneListItems))
 	Fnd_Wnd_Type(Movable form dialog box)

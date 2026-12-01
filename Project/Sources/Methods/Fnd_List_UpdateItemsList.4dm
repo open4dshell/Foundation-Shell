@@ -15,6 +15,7 @@
 // Created by Dave Batton on Dec 21, 2003
 // Modified by Ed Heckman, October 27, 2015
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-02 - Host hands the list reference back through Fnd_List_SetLoadedList
 // ----------------------------------------------------
 
 var $formula_t : Text
@@ -26,9 +27,10 @@ End if
 // Get rid of anything currently in the Items list.
 CLEAR LIST(Fnd.List.listItems; *)
 
-$formula_t:="$2->:="+Command name(383)+"(\""+Fnd.List.selectedListName+"\")"  // 383 = Load list
-EXECUTE METHOD("Fnd_Host_ExecuteFormula"; *; $formula_t; ->listRef_i)  // A process variable: see Fnd_List_ListToRecord
-Fnd.List.listItems:=listRef_i
+Fnd.List.loadedListRef:=0
+$formula_t:="Fnd_List_SetLoadedList("+Command name(383)+"(\""+Fnd.List.selectedListName+"\"))"  // 383 = Load list
+EXECUTE METHOD("Fnd_Host_ExecuteFormula"; *; $formula_t)
+Fnd.List.listItems:=Fnd.List.loadedListRef
 
 // If this list didn't exist, create a new one.
 If (Not(Is a list(Fnd.List.listItems)))

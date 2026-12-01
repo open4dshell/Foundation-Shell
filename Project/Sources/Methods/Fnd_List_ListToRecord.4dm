@@ -16,6 +16,7 @@
 //   Localized the error message.
 // Modified by Walt Nelson (2/19/10) fixed when component is compiled and host is intrepreted
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-02 - Host hands the list reference back through Fnd_List_SetLoadedList
 // ----------------------------------------------------
 
 #DECLARE($listName_t : Text)
@@ -29,11 +30,10 @@ Fnd_List_Init
 
 $dataclass_o:=Fnd_List_Dataclass
 If ($dataclass_o#Null)  // Otherwise the host has no table to save into, and Fnd_List_Init has said so.
-	$formula_t:="$2->:="+Command name(383)+"(\""+$listName_t+"\")"  // 383 = Load list
-	// When the component is compiled and the host is interpreted, a pointer to a local is
-	//   gibberish on the far side, so the host writes into the process variable listRef_i (Compiler_Fnd_List).
-	EXECUTE METHOD("Fnd_Host_ExecuteFormula"; *; $formula_t; ->listRef_i)
-	$listRef_i:=listRef_i
+	Fnd.List.loadedListRef:=0
+	$formula_t:="Fnd_List_SetLoadedList("+Command name(383)+"(\""+$listName_t+"\"))"  // 383 = Load list
+	EXECUTE METHOD("Fnd_Host_ExecuteFormula"; *; $formula_t)
+	$listRef_i:=Fnd.List.loadedListRef
 	
 	If (Is a list($listRef_i))
 		LIST TO BLOB($listRef_i; $list_blob)
