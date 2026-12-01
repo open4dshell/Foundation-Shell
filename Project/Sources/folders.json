@@ -1173,8 +1173,6 @@
 	},
 	"Fnd_Test": {
 		"methods": [
-			"____________Test_Index",
-			"____________Test_Index2",
 			"Fnd_Log_TestAssert",
 			"Fnd_Test_Assert",
 			"Fnd_Test_End",

@@ -64,6 +64,7 @@ Case of
 				Fnd_Dev_MacroTemplate  // new: the text of each Foundation macro
 				Fnd_Dev_MacroTemplate  // AccessStorage and AccessSingleton: getter/setter templates backed by Storage or a shared singleton
 				Compiler_Fnd_MethodParameters  // typing for the two macro methods and Fnd_FCS_BuildAddMacros
+				// ____________Test_Index, ____________Test_Index2  // Deleted: a hand-kept test register and its listing; Fnd_FCS_TestRunner finds Test_Fnd_@ by name
 				Fnd_FCS_BuildAddMacros  // new: copies Macros v2 into the built component and signs it again (BUILD APPLICATION copies neither)
 				Fnd_FCS_BuildComponent  // calls Fnd_FCS_BuildAddMacros once the component is staged
 
@@ -77,7 +78,7 @@ Case of
 				Compiler_Fnd_MethodParameters  // typing entries for the deleted methods removed
 				Fnd_FCS_WriteDocumentation  // the _Testing exceptions removed with the method
 				Fnd_Shell_Storage  // header: Shared, as its attributes say; filed in Fnd_Shell
-				____________Test_Index  // registers Test_Fnd_FCS_OnValConvert, _FCS_Sanity, _Gen_Diff, _Gen_Hook, _IO_Routes and _Incl; the two scratch entries gone
+				// ____________Test_Index  // registers Test_Fnd_FCS_OnValConvert, _FCS_Sanity, _Gen_Diff, _Gen_Hook, _IO_Routes and _Incl; the two scratch entries gone
 				//Form Fnd_Incl_List  // unused Images/Fnd_Incl_HideThisPicture.png removed: the picture is /RESOURCES/logo.png
 				// Fnd_Incl_FixBindings  // emptied (_DeleteMe): included lists are the Fnd_Incl_List subform, so no host form is rewritten
 				// Fnd_Incl_FixFormJSON  // emptied (_DeleteMe), as Fnd_Incl_FixBindings
@@ -897,8 +898,8 @@ Case of
 				// FND-64: a full documentation pass removes the pages of methods that no longer exist
 				Fnd_FCS_WriteDocumentation
 				// The test index every project carries: the register, and Wayne's live listing
-				____________Test_Index  // New: 21 active, 2 scratch; not collected by the runner
-				____________Test_Index2  // New: one call per test; never run it
+				// ____________Test_Index  // New: 21 active, 2 scratch; not collected by the runner
+				// ____________Test_Index2  // New: one call per test; never run it
 				// FND-103: 13 buttons with object methods are addressed by object name, and the list box header variables are gone
 				// Compiler_Fnd_Find
 				// Compiler_Fnd_Gen
