@@ -1,0 +1,73 @@
+name: Problem
+description: Something in Foundation does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A ten-line method that reproduces the problem, or a failing `Test_Fnd_*` section, is worth more than a description.
+  - type: input
+    id: version
+    attributes:
+      label: Foundation version
+      description: The About box shows it.
+      placeholder: "6.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target
+      description: Which build of Foundation you installed.
+      options:
+        - 20L (4D 20 LTS)
+        - 20R (4D 20 R)
+        - 21L (4D 21 LTS)
+        - 21R (4D 21 R)
+    validations:
+      required: true
+  - type: input
+    id: fourd
+    attributes:
+      label: 4D version
+      placeholder: "4D 21.2, or 4D 21 R4"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Compiled or interpreted
+      description: Foundation behaves differently interpreted.
+      options:
+        - Compiled
+        - Interpreted
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS
+        - Windows
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+      description: Paste any error text, or attach a screenshot. An entry from Foundation's log window helps too.
+    validations:
+      required: true

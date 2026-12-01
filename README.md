@@ -90,9 +90,10 @@ never be removed. Read it before your first change.
 
 ## Reporting problems
 
-During the beta, report problems in the Issues of this repository or of
-[Foundation Product Sales](https://github.com/open4dshell/Foundation-Product-Sales),
-which is public. Please say which 4D version and which target you used.
+Report problems in the Issues of this repository; the form asks for the 4D
+version, the target, compiled or interpreted, and the platform. Questions and
+discussion are welcome on the [4D forum](https://discuss.4d.com). Report a
+security problem privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Artwork
 

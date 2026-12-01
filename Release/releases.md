@@ -28,19 +28,19 @@ Unusual:
 
 ## `v6.0.0`
 
-- **Commit:** *(filled in at A15)* (the tagged commit; a Foundation-Shell snapshot records it in `.staged-from`)
+- **Commit:** `d6f3d0c`, this repository's one 6.0.0 commit; the development history before it is private
 - **Tagged:** 2026-12-01
 
 | Target | Artefact | SHA-256 | Built on |
 |---|---|---|---|
-| 20L | `Foundation-6.0.0-20L.dmg` | *(A15)* | 4D 20.9 (build 20.102100) |
-| 20L | `Foundation-6.0.0-20L.zip` | *(A15)* | same build |
-| 20R | `Foundation-6.0.0-20R.dmg` | *(A15)* | 4D 20 R10 (build 20R10.100310) |
-| 20R | `Foundation-6.0.0-20R.zip` | *(A15)* | same build |
-| 21L | `Foundation-6.0.0-21L.dmg` | *(A15)* | 4D 21.2 (build 21.100639) |
-| 21L | `Foundation-6.0.0-21L.zip` | *(A15)* | same build |
-| 21R | `Foundation-6.0.0-21R.dmg` | *(A15)* | 4D 21 R4 (build 21R4.100185) |
-| 21R | `Foundation-6.0.0-21R.zip` | *(A15)* | same build |
+| 20L | `Foundation-6.0.0-20L.dmg` | `5f9245a596801381cf39ec2412e6b303bdf6a784e10fce819299f4fdf114aa81` | 4D 20.9 (build 20.102100) |
+| 20L | `Foundation-6.0.0-20L.zip` | `f412e92c0eab967e43e07df710bd906f8fecc34de24b8a0b647bac60ea62465b` | same build |
+| 20R | `Foundation-6.0.0-20R.dmg` | `bfe4cb467bc592bc6f3067c2101e8646368887890dabf90a644ef0f8736c2298` | 4D 20 R10 (build 20R10.100310) |
+| 20R | `Foundation-6.0.0-20R.zip` | `a8ae832df7507a6fcf11ad767502b2c61d621d7fdcbe3382acce24057211a0ac` | same build |
+| 21L | `Foundation-6.0.0-21L.dmg` | `d92571421071e8ea2972756b1131a96af01d4888c6e00bee5a24d9b8625ab2fe` | 4D 21.2 (build 21.100639) |
+| 21L | `Foundation-6.0.0-21L.zip` | `777729e9e53bec524fa147efc8ffc54a76a984c56dc0ebdc747aaf7a9ee67f1d` | same build |
+| 21R | `Foundation-6.0.0-21R.dmg` | `38ff42560f1437d968f678e7b6681288fb76722fe2159bff04f2820894337d67` | 4D 21 R4 (build 21R4.100185) |
+| 21R | `Foundation-6.0.0-21R.zip` | `3ae0d8b43fd446b642cdd4ac7751aa7914c0b57d06a692fc24d124b5bcb4487c` | same build |
 
 All four are code signed and notarised. Each target also ships as
 `Foundation-6.0.0-<token>.zip`, the same component for Windows hosts; its
@@ -48,13 +48,13 @@ SHA-256 is in `Foundation-6.0.0-checksums.txt`.
 
 Unusual:
 
-- **Re-tagged the same day after a final sweep.** The tag first stood on `252b53e1` and those
+- **Re-tagged the same day after a final sweep.** The tag first stood on an earlier commit and those
   files were notarised, then withdrawn before anyone had them: 24 methods were deleted (the 17
   flagged `_DeleteMe`, scratch methods, and private methods nothing called), the project Trash
   emptied, and the snapshot's exclusions widened. No shared method a host uses was removed.
   Built, tested and packaged again from the new tag.
-- **The first full release, and the public one.** rc.2 was never published (decision D1 of the
-  cut-over sheet): 6.0.0 is the `rc-2` branch once its hand tests passed. It is the release
+- **The first full release, and the public one.** rc.2 was never published: 6.0.0 is that
+  work once its hand tests passed. It is the release
   `open4dshell/Foundation-Shell` is made public with, as a one-commit snapshot.
 - **Built headless from a `git archive`**, one export per target, as before. From this release
   `build-headless.sh` gives each 4D 21 export the `4D Progress` that sits in the `Components`
@@ -64,8 +64,8 @@ Unusual:
   `dependencies.json` is unchanged.
 - **Unit tests, headless and interpreted, run with no failures for the first time:**
   `Test_Fnd_Wnd` now skips its window checks when no window can open, and
-  `Fnd_Nav_WindowWidth` no longer stops on an empty `Storage.font`. Before the tag
-  (`ec918fa8`, A4): 2388 passed on 20.9, 20 R10 and 21.2, 2375 on 21 R4; the `changes.json`
+  `Fnd_Nav_WindowWidth` no longer stops on an empty `Storage.font`. Before the tag:
+  2388 passed on 20.9, 20 R10 and 21.2, 2375 on 21 R4; the `changes.json`
   entry adds two.
 - **Tested by hand** (Wayne, 30 November and 1 December): the hook review window in 4DToday
   upgraded from rc.1 (A1); FND-126 in 4DToday (A2); FPS, interpreted, on 4D 20.9 with a
@@ -76,8 +76,8 @@ Unusual:
 
 ## `v6.0.0-rc.1`
 
-- **Commit:** `451a989c` (the tagged commit; a Foundation-Shell snapshot records it in `.staged-from`)
-- **Tagged:** 2026-11-28, a re-issue. The tag first stood on `24ec5bf9` (2026-11-26); see Unusual.
+- **Commit:** in the private development history; the tag is the reference
+- **Tagged:** 2026-11-28, a re-issue. The tag first stood on an earlier commit (2026-11-26); see Unusual.
 
 | Target | Artefact | SHA-256 | Built on |
 |---|---|---|---|
@@ -95,7 +95,7 @@ is flat, as before, so only its dylib carries the signature.
 
 Unusual:
 
-- **Re-issued.** The files of 26 November, built from `24ec5bf9`, did not open a record in its
+- **Re-issued.** The files of 26 November, built from that first commit, did not open a record in its
   own window once Foundation was compiled: a second check for the input form, made in the new
   process, failed although the form exists. The check is removed; its cause was not found. The
   re-issue also carries what was merged in the two days between: `Fnd_Hook_IO_OnValidate`, the
@@ -103,8 +103,8 @@ Unusual:
   the hook comparison in a window of its own, the list window told of saved records with
   `CALL FORM`, and `Fnd_IO_DisplayRecord` taking an options object. `UPGRADING.md` marks each
   *(28 November)*. The first files are kept in `Builds/Installers/superseded-2026-11-28-rc1-first`;
-  their hashes are in this file's history.
-- **Built from `d419047d`, tagged at `451a989c`.** The commits between change `Release/UPGRADING.md`,
+  their hashes are in the private history.
+- **Built from a commit just before the tag.** The commits between change `Release/UPGRADING.md`,
   an agent note and FPS only (its start-up hook, the Products and Contacts form methods, the
   Products input form, `Fnd_Hook_IO_InputFormMethod`, and a catalog rewritten by opening FPS in
   21 R4); nothing under Foundation's own `Project/` or `Resources/` differs, so the components
@@ -132,7 +132,7 @@ Unusual:
 
 ## `v6.0.0-beta.4`
 
-- **Commit:** `fdd33214` (the tagged commit; a Foundation-Shell snapshot records it in `.staged-from`)
+- **Commit:** in the private development history; the tag is the reference
 - **Tagged:** 2026-11-22
 
 | Target | Artefact | SHA-256 | Built on |
@@ -178,7 +178,7 @@ compiled client-server with a Mac and a Windows 11 client. Not tested before rel
 
 ## `v6.0.0-beta.3`
 
-- **Commit:** `4090db5d` (the tagged commit; a Foundation-Shell snapshot records it in `.staged-from`)
+- **Commit:** in the private development history; the tag is the reference
 - **Tagged:** 2026-11-15
 
 | Target | Artefact | SHA-256 | Built on |
@@ -217,7 +217,7 @@ See `UPGRADING.md` for what a host must do.
 
 ## `v6.0.0-beta.2`
 
-- **Commit:** `4f0f6d0c` (the tagged commit; a Foundation-Shell snapshot records it in `.staged-from`)
+- **Commit:** in the private development history; the tag is the reference
 - **Tagged:** 2026-11-08
 
 | Target | Artefact | SHA-256 | Built on |
@@ -249,13 +249,13 @@ See `UPGRADING.md` for what a host must do.
 Unusual:
 
 - **Built in `f6`**, as for beta.1: each 4D opened the project in turn and the watcher ran the compile check, the unit tests and `__BuildComponent`; the 4D was then quit and the build's rewrites (InfoPlist, declaration blocks, `Documentation/Methods`) discarded with `git restore .` and `git clean`. About a minute per target; `package.sh` took four minutes for all eight artefacts.
-- **The tag did not move.** `master` was fast-forwarded to `beta-2`, so the tagged commit is the last beta-2 commit.
+- **The tag did not move.** The tagged commit is the last of the beta.2 work.
 - **Unit tests at the tag:** 1659 passed on 20.9, 20 R10 and 21.2, 1648 on 21 R4; the one failure everywhere is `Test_Fnd_Log_Assert`'s deliberate one. The 13 21 R date failures of beta.1 are gone (`Fnd_Date` fix above).
 - **The repository's `Documentation/Methods` is behind the code:** the build's documentation pass added 21 pages (the new `Fnd_Out_Search*` and font methods among them) and changed others, all discarded as build churn. The public documentation in `Builds/Docs/Foundation-6.0.0-beta.2/` comes from the build and is complete.
 
 ## `v6.0.0-beta.1`
 
-- **Commit:** `0e6ae933` (the tagged commit; a Foundation-Shell snapshot records it in `.staged-from`)
+- **Commit:** in the private development history; the tag is the reference
 - **Tagged:** 2026-11-01
 
 | Target | Artefact | SHA-256 | Built on |
@@ -290,7 +290,7 @@ See `UPGRADING.md` for what a host must do.
 
 Unusual:
 - **Built in `f6`, not a staged copy**, each 4D opening the project in turn and `__BuildComponent` choosing `Release/BuildSettings/buildApp-<target>.4DSettings`; the files each build rewrote were discarded with `git restore .` between targets. Driven unattended through the compile-check watcher's test action; a build took about one to three minutes per target, the signing stage included, because the HTML help no longer sits in `Resources`.
-- **The tag moved four times on release day** as the build tooling lost its alerts and the inline documentation pass learned to clear the folder first; every artefact comes from the final commit, `0e6ae933`.
+- **The tag moved four times on release day** as the build tooling lost its alerts and the inline documentation pass learned to clear the folder first; every artefact comes from the final commit.
 - **20L has no `Contents/` folder.** 4D 20 LTS builds a flat `.4dbase`, so only `Libraries/lib4d-arm64.dylib` carries the Developer ID signature; the other three are signed bundles.
 - **Compile-check version codes** reported by the watcher: 20.9 → `2009`, 20 R10 → `20A0`, 21.2 → `2102`, 21 R4 → `2140`.
 - **Unit tests at the tag:** 1430 passed, 5 failed on 20 and 21 LTS (four `Test_Fnd_Out` layout-menu expectations stale since FND-80, and `Test_Fnd_Log_Assert`'s deliberate failure); on 21 R4 a further 13 `Test_Fnd_Date` assertions fail where `Fnd_Date_ISOtoDate` and 4D's `Date()` disagree on `0000-00-00T00:00:00`, a 21 R behaviour to examine after the beta.

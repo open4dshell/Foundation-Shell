@@ -51,10 +51,10 @@ read, pulled apart and overridden through its hooks.
 
 ## Support
 
-Problems and questions go to GitHub Issues. During the beta that is the
-Foundation Product Sales repository; from 1 December 2026 the Foundation
-repository itself. Say which 4D version and which Foundation build you are
-using.
+Problems go to the Issues of the Foundation repository on GitHub,
+<https://github.com/open4dshell/Foundation-Shell>; questions and discussion to
+the [4D forum](https://discuss.4d.com). Say which 4D version and which
+Foundation build you are using.
 
 The method reference is generated from the headers in the source and published
 at <https://foundation.open4dshell.com/docs/>, with a history of every module

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussion
+    url: https://discuss.4d.com
+    about: Ask on the 4D forum; Issues are for problems and suggestions.
+  - name: Download, guide and method reference
+    url: https://foundation.open4dshell.com
+    about: The component for your 4D, the developer guide and the documentation.
