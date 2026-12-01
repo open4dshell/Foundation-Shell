@@ -23,6 +23,7 @@
 // ----------------------------------------------------
 
 // ==== BEGIN COMPILER TYPING BLOCK — commented out under Direct typing ====
+/*
 
 
 
@@ -1047,26 +1048,26 @@ If (False)  // So we never run this as code.
 	C_LONGINT(Fnd_Incl_FilterBackdrop; $1; $2)
 	C_BOOLEAN(Fnd_Incl_FilterBackdrop; $3)
 	C_PICTURE(Fnd_Incl_FilterBackdrop; $0)
-
+	
 	C_TEXT(Fnd_Incl_FilterLabel; $0; $1)
-
+	
 	C_LONGINT(Fnd_Incl_FilterOperators; $1)
 	C_COLLECTION(Fnd_Incl_FilterOperators; $0)
-
+	
 	C_OBJECT(Fnd_Incl_FilterQuery; $0; $1)
-
+	
 	C_TEXT(Fnd_Incl_FilterShow; $1; $2)
-
+	
 	C_COLLECTION(Fnd_Incl_LayoutPosition; $1; $2)
 	C_TEXT(Fnd_Incl_LayoutPosition; $3)
 	C_LONGINT(Fnd_Incl_LayoutPosition; $0)
-
+	
 	C_TEXT(Fnd_Incl_LayoutSave; $1)
-
+	
 	C_TEXT(Fnd_Incl_OpenModal; $1)
 	C_LONGINT(Fnd_Incl_OpenModal; $2)
 	C_COLLECTION(Fnd_Incl_OpenModal; $3)
-
+	
 	C_OBJECT(Fnd_Incl_OpenMode; $1)
 	C_TEXT(Fnd_Incl_OpenMode; $0)
 	
@@ -2068,5 +2069,6 @@ End if
 
 
 
+*/
 // ==== END COMPILER TYPING BLOCK ====
- 
+
