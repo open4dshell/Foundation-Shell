@@ -8,7 +8,7 @@
 //   Release/BuildSettings/buildApp-<target>.4DSettings (nothing is built, and nothing
 //   rewritten, if that file is missing). The built component is placed in
 //   Builds/Components/Foundation-<target>/, a path that stays the same from release to release.
-//   The Macros v2 folder is copied into the built component, which is then signed again.
+//   The Macros v2 folder is copied into the built component beside Foundation.4DZ.
 //   The project is reloaded from disk and compiled first; a compilation error stops the build.
 
 // Access: Private
