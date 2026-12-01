@@ -546,6 +546,8 @@ If (False)  // So we never run this as code.
 	C_OBJECT(Fnd_Dev_WriteDocumentation; $1)
 	C_OBJECT(Fnd_Dev_SanityCheck; $0)
 	C_TEXT(Fnd_Dev_CompilerCheck; $1)
+	C_TEXT(Fnd_Dev_Macro; $1)
+	C_TEXT(Fnd_Dev_MacroTemplate; $0; $1)
 	
 	C_TEXT(Fnd_FCS_ParseParameterLine; $1)
 	C_OBJECT(Fnd_FCS_ParseParameterLine; $0)

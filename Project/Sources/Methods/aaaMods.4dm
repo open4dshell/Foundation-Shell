@@ -57,6 +57,13 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 2 December
+
+			: ($ModDate_d=!2026-12-02!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Dev_Macro  // new, shared: inserts a code-editor macro's text, dated YYYY-MM-DD; called from Macros v2/Fnd Macros.xml
+				Fnd_Dev_MacroTemplate  // new: the text of each Foundation macro
+				Compiler_Fnd_MethodParameters  // typing for the two macro methods
+
 				//MARK: 1 December
 
 			: ($ModDate_d=!2026-12-01!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")

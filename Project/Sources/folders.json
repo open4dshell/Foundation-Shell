@@ -159,6 +159,8 @@
 			"Fnd_Dev_CompilerCheck",
 			"Fnd_Dev_ConvertOnValidate",
 			"Fnd_Dev_HookReview",
+			"Fnd_Dev_Macro",
+			"Fnd_Dev_MacroTemplate",
 			"Fnd_Dev_ResizeDesignWindows",
 			"Fnd_Dev_SanityCheck",
 			"Fnd_Dev_SchedStart",

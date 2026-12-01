@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE macros SYSTEM "http://www.4d.com/dtd/2007/macros.dtd">
+<macros>
+<macro name="Fnd AutoHeader" version="2" method_event="on_create" in_menu="false" type_ahead="false" in_toolbar="false">
+<text><method>Fnd_Dev_Macro("Auto|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+</macros>

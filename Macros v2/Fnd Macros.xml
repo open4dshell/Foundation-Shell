@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE macros SYSTEM "http://www.4d.com/dtd/2007/macros.dtd">
+<macros>
+<!-- Foundation's code-editor macros. Each one calls the project method Fnd_Dev_Macro, which inserts the text at the caret. Dates are written YYYY-MM-DD. -->
+<macro name="PHead" version="2">
+<text><method>Fnd_Dev_Macro("PHead|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+<macro name="FHead" version="2">
+<text><method>Fnd_Dev_Macro("FHead|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+<macro name="OHead" version="2">
+<text><method>Fnd_Dev_Macro("OHead|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+<macro name="FMHead" version="2">
+<text><method>Fnd_Dev_Macro("FMHead|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+<macro name="CHead" version="2">
+<text><method>Fnd_Dev_Macro("CHead|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+<macro name="CodeModif" version="2">
+<text><method>Fnd_Dev_Macro("CodeModif|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+<macro name="AutoStart" version="2">
+<text><method>Fnd_Dev_Macro("AutoStart|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+<macro name="AutoWindow" version="2">
+<text><method>Fnd_Dev_Macro("AutoWindow|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+</macros>
