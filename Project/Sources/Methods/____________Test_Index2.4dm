@@ -1,29 +1,4 @@
 //%attributes = {"invisible":true,"folder":"Fnd_Test","lang":"en"}
-// ----------------------------------------------------
-// Project Method: ____________Test_Index2
-
-// Runs itself in a new, uniquely named process.
-
-// Access: ??? Private or Shared
-
-// Created by Wayne Stewart (2/12/2026)
-// ----------------------------------------------------
-
-var $processID_i; $stackSize_i : Integer
-var $processName_t : Text
-
-$stackSize_i:=0
-$processName_t:=Current method name
-
-If (Current process name=$processName_t)
-	Fnd_Date_DateAndTimeToISO
-Else 
-	// For any number of processes, omit the * parameter
-	$processID_i:=New process(Current method name; $stackSize_i; $processName_t; *)
-	RESUME PROCESS($processID_i)
-	SHOW PROCESS($processID_i)
-	BRING TO FRONT($processID_i)
-End if 
 
 
 If (False)
