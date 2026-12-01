@@ -273,8 +273,9 @@ with `Fnd_List_AddItem`, never in `menus.json`.
 
 ## Commits and branches
 
-- One branch per change, named for its ticket or subject in lower case
-  (`fnd-92`, `dlg-objects`), from `main`.
+- One branch per change, from `main`, named `<issue>-<subject>` in lower case
+  (`12-code-editor-macros`); work with no Issue is named for its subject
+  (`dlg-objects`).
 - Commit the whole tree every time. Nothing is left uncommitted at the end of
   a change.
 - The message says what changed and why in plain sentences; the ticket number

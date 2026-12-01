@@ -21,7 +21,7 @@
 
 // Created by Wayne Stewart (2021-08-10)
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
-// Wayne Stewart (Claude) 2026-12-02 - Copies Macros v2 into the built component and signs it again
+// Wayne Stewart (Claude), 2026-12-02 - Copies Macros v2 into the built component and signs it again
 // ----------------------------------------------------
 
 #DECLARE($inVersionNumber_t : Text)->$status_o : Object
