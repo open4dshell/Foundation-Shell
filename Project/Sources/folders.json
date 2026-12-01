@@ -1065,7 +1065,6 @@
 	},
 	"Fnd_Shell": {
 		"methods": [
-			"Fnd_Shell_Storage",
 			"Fnd_FontDiscovery",
 			"Fnd_Shell_Administration",
 			"Fnd_Shell_CommandWrapper",
@@ -1096,6 +1095,7 @@
 			"Fnd_Shell_ShowAll",
 			"Fnd_Shell_Sort",
 			"Fnd_Shell_SpecialFunctions",
+			"Fnd_Shell_Storage",
 			"Fnd_Shell_WriteComments",
 			"TimetoDie"
 		],
