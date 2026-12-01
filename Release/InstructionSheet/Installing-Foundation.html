@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Installing Foundation</title>
+<style>
+	@page { size: A4; margin: 22mm 22mm 18mm 22mm; }
+	html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body { margin: 0; color: #333; font: 12.5pt/1.5 Verdana, Geneva, sans-serif; }
+	a { color: #8A5A33; }
+	header { display: flex; align-items: center; gap: 7mm; padding-bottom: 7mm; border-bottom: 1.2pt solid #A27249; }
+	header img { width: 30mm; height: 30mm; }
+	h1 { margin: 0; color: #63412D; font: normal 30pt/1.1 Georgia, "Times New Roman", serif; }
+	header p { margin: 2mm 0 0; color: #666; font-size: 11pt; }
+	.lead { margin: 9mm 0 7mm; }
+	ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+	ol li { counter-increment: step; position: relative; margin: 0 0 6mm; padding: 5mm 6mm 5mm 21mm; background: #F4F4F4; border: 0.6pt solid #d6d6d6; border-radius: 2.5mm; break-inside: avoid; }
+	ol li::before { content: counter(step); position: absolute; left: 6mm; top: 4.5mm; width: 10mm; height: 10mm; border-radius: 50%; background: #A27249; color: #fff; font: 15pt/10mm Georgia, serif; text-align: center; }
+	ol h2 { margin: 0 0 1mm; color: #63412D; font: normal 15pt/1.3 Georgia, "Times New Roman", serif; }
+	ol p { margin: 0; font-size: 11pt; }
+	code { padding: 0.3mm 1.4mm; background: #e8e8e8; border-radius: 1mm; font: 10.5pt Menlo, Consolas, monospace; }
+	.note { margin: 8mm 0 0; font-size: 11pt; }
+	footer { margin-top: 9mm; padding-top: 5mm; border-top: 0.6pt solid #d6d6d6; color: #666; font-size: 10pt; }
+	footer p { margin: 0 0 1.5mm; }
+</style>
+</head>
+<body>
+
+<header>
+	<img src="logo.png" alt="">
+	<div>
+		<h1>Installing Foundation</h1>
+		<p>Foundation 6 &middot; an open-source application shell for 4D</p>
+	</div>
+</header>
+
+<p class="lead">Four steps. Nothing is added to your database until you choose Install.</p>
+
+<ol>
+	<li>
+		<h2>Add the Foundation component</h2>
+		<p>Copy <code>Foundation.4dbase</code> from this disk image into the <code>Components</code> folder beside your project.</p>
+	</li>
+	<li>
+		<h2>Open your database</h2>
+		<p>Open it in 4D as usual, in interpreted mode. Foundation needs 4D 20 LTS or later.</p>
+	</li>
+	<li>
+		<h2>Run the method <code>Fnd_Shell_Installer</code></h2>
+		<p>Run it from the Method menu, or call it from any method of your own.</p>
+	</li>
+	<li>
+		<h2>Read, then choose Install or Cancel</h2>
+		<p>The installer lists the methods and tables it would add. Install adds them all; Cancel adds nothing. <a href="https://foundation.open4dshell.com/install/">See what it adds, and why</a>.</p>
+	</li>
+</ol>
+
+<p class="note">After installing, restart the database so the new tables are available and the new methods compile.</p>
+
+<footer>
+	<p>Guide: <a href="https://foundation.open4dshell.com/guide/">foundation.open4dshell.com/guide</a></p>
+	<p>Downloads and release notes: <a href="https://foundation.open4dshell.com/download/">foundation.open4dshell.com/download</a></p>
+	<p>Foundation is free software under the MIT licence.</p>
+</footer>
+
+</body>
+</html>

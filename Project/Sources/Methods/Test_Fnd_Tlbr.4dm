@@ -1,0 +1,187 @@
+//%attributes = {"invisible":true,"folder":"Fnd_Test","lang":"en"}
+// ----------------------------------------------------
+// Project Method: Test_Fnd_Tlbr
+
+// Characterises the toolbar's button stack as it stands, before anything is
+//   changed. What it asserts is what the module does today.
+
+// The stack only: Object_Draw, Redraw, UpdateButtons, UpdateBackground and
+//   FormMethod all want a form and a window, and none of them can be reached
+//   from a process that has neither. What can be reached is the eight parallel
+//   process arrays behind Button_Add and its family, which is also the part a
+//   modernisation would replace.
+
+// The toolbar belongs to the process, so this builds its own and clears it
+//   again at the end. Nothing outside this process sees any of it.
+
+// Access: Private
+
+// Created by Wayne Stewart (Claude) on 2026-08-15
+// ----------------------------------------------------
+
+var $result_t; $name_t : Text
+var $picture_pic : Picture
+var $count_i; $left_i; $top_i; $right_i; $bottom_i; $object_i; $drawn_i : Integer
+
+Fnd_Tlbr_Init
+
+//MARK:- Fnd_Tlbr_Info
+
+$result_t:=Fnd_Tlbr_Info("version")
+Fnd_Test_Assert($result_t="6.0"; "version should be 6.0 but is "+$result_t)
+
+$result_t:=Fnd_Tlbr_Info("name")
+Fnd_Test_Assert($result_t#""; "name should answer something but is empty")
+
+$result_t:=Fnd_Tlbr_Info("something else")
+Fnd_Test_Assert($result_t="Fnd_LabelNotRecognized"; "an unknown label should answer Fnd_LabelNotRecognized but answers "+$result_t)
+
+//MARK:- an empty toolbar
+
+Fnd_Tlbr_Clear
+
+$count_i:=Fnd_Tlbr_Button_Count
+Fnd_Test_Assert($count_i=0; "a cleared toolbar should hold nothing but holds "+String($count_i))
+
+//MARK:- adding buttons
+
+Fnd_Tlbr_Button_Add("btn_first"; "First"; "Fnd_Bttn_Address"; "SomeMethod")
+
+$count_i:=Fnd_Tlbr_Button_Count
+Fnd_Test_Assert($count_i=1; "one button should have been added but the count is "+String($count_i))
+
+$name_t:=Fnd_Tlbr_Button_Name(1)
+Fnd_Test_Assert($name_t="btn_first"; "the first button should be btn_first but is "+$name_t)
+
+Fnd_Tlbr_Button_Add("btn_second"; "Second"; "Fnd_Bttn_Address"; "SomeMethod"; "S")
+
+$count_i:=Fnd_Tlbr_Button_Count
+Fnd_Test_Assert($count_i=2; "two buttons should be there but the count is "+String($count_i))
+
+$name_t:=Fnd_Tlbr_Button_Name(2)
+Fnd_Test_Assert($name_t="btn_second"; "the second button should be btn_second but is "+$name_t)
+
+//MARK:- reading back what was set
+
+$result_t:=Fnd_Tlbr_Button_Label("btn_first")
+Fnd_Test_Assert($result_t="First"; "the label should be First but is "+$result_t)
+
+$result_t:=Fnd_Tlbr_Button_Icon("btn_first")
+Fnd_Test_Assert($result_t="Fnd_Bttn_Address"; "the icon should be Fnd_Bttn_Address but is "+$result_t)
+
+$result_t:=Fnd_Tlbr_Button_Method("btn_first")
+Fnd_Test_Assert($result_t="SomeMethod"; "the method should be SomeMethod but is "+$result_t)
+
+//MARK:- changing them
+
+$result_t:=Fnd_Tlbr_Button_Label("btn_first"; "Changed")
+Fnd_Test_Assert($result_t="Changed"; "setting the label should answer Changed but answers "+$result_t)
+
+$result_t:=Fnd_Tlbr_Button_Label("btn_first")
+Fnd_Test_Assert($result_t="Changed"; "the label should have stayed Changed but is "+$result_t)
+
+$result_t:=Fnd_Tlbr_Button_Icon("btn_first"; "Fnd_Bttn_Alarm")
+Fnd_Test_Assert($result_t="Fnd_Bttn_Alarm"; "setting the icon should answer Fnd_Bttn_Alarm but answers "+$result_t)
+
+$result_t:=Fnd_Tlbr_Button_Method("btn_first"; "AnotherMethod")
+Fnd_Test_Assert($result_t="AnotherMethod"; "setting the method should answer AnotherMethod but answers "+$result_t)
+
+// A name that was never added.
+$result_t:=Fnd_Tlbr_Button_Label("btn_never_added")
+Fnd_Test_Assert($result_t=""; "an unknown button should answer an empty label but answers "+$result_t)
+
+//MARK:- inserting before an existing button
+
+Fnd_Tlbr_Button_Insert("btn_second"; "btn_middle"; "Middle"; "Fnd_Bttn_Address"; "SomeMethod")
+
+$count_i:=Fnd_Tlbr_Button_Count
+Fnd_Test_Assert($count_i=3; "three buttons should be there but the count is "+String($count_i))
+
+$name_t:=Fnd_Tlbr_Button_Name(2)
+Fnd_Test_Assert($name_t="btn_middle"; "the inserted button should be second but position two holds "+$name_t)
+
+$name_t:=Fnd_Tlbr_Button_Name(3)
+Fnd_Test_Assert($name_t="btn_second"; "btn_second should have moved to third but position three holds "+$name_t)
+
+//MARK:- dividers take a place in the stack
+
+Fnd_Tlbr_Divider_Add
+
+$count_i:=Fnd_Tlbr_Button_Count
+Fnd_Test_Assert($count_i=4; "a divider should occupy a place, making four, but the count is "+String($count_i))
+
+//MARK:- the current button
+
+$result_t:=Fnd_Tlbr_CurrentButton("btn_middle")
+Fnd_Test_Assert($result_t="btn_middle"; "setting the current button should answer btn_middle but answers "+$result_t)
+
+$result_t:=Fnd_Tlbr_CurrentButton
+Fnd_Test_Assert($result_t="btn_middle"; "reading it back should give btn_middle but gives "+$result_t)
+
+//MARK:- the pictures the redraw composes
+
+// Setting the current button redraws, and the redraw composes one picture for each
+//   object into Fnd.Tlbr.ButtonImages_c. They were 20 separate variables, found
+//   with Get pointer by name, until FND-103.
+$count_i:=Fnd.Tlbr.ButtonImages_c.length
+Fnd_Test_Assert($count_i=20; "the picture collection should have 20 elements but has "+String($count_i))
+
+$drawn_i:=0
+For ($object_i; 1; $count_i)
+	$picture_pic:=Fnd.Tlbr.ButtonImages_c[$object_i-1]
+	If (Picture size($picture_pic)>0)
+		$drawn_i+=1
+	End if 
+End for 
+Fnd_Test_Assert($drawn_i>0; "at least one object should have a composed picture but "+String($drawn_i)+" have")
+
+//MARK:- position, which has nothing drawn to measure
+
+// Answered through pointers rather than returned. Nothing has been drawn, so
+//   what matters here is that it fills them in rather than what with.
+$left_i:=-1
+$top_i:=-1
+$right_i:=-1
+$bottom_i:=-1
+
+Fnd_Tlbr_Button_Position("btn_first"; ->$left_i; ->$top_i; ->$right_i; ->$bottom_i)
+
+Fnd_Test_Assert($left_i#-1; "the left coordinate should have been written but is still "+String($left_i))
+
+//MARK:- removing
+
+Fnd_Tlbr_Button_Remove("btn_middle")
+
+$count_i:=Fnd_Tlbr_Button_Count
+Fnd_Test_Assert($count_i=3; "removing one should leave three but the count is "+String($count_i))
+
+$result_t:=Fnd_Tlbr_Button_Label("btn_middle")
+Fnd_Test_Assert($result_t=""; "the removed button should be gone but its label is "+$result_t)
+
+$name_t:=Fnd_Tlbr_Button_Name(2)
+Fnd_Test_Assert($name_t="btn_second"; "btn_second should have moved back to second but position two holds "+$name_t)
+
+//MARK:- shortcut key names
+
+$result_t:=Fnd_Tlbr_ShortcutKeyName_Get("S")
+Fnd_Test_Assert($result_t#""; "a shortcut key should have a name but the answer is empty")
+
+//MARK:- Fnd_Tlbr_StatusMessage with no form (the form object is set by name; here there is none)
+
+$result_t:=Fnd_Tlbr_StatusMessage("3 of 9 records")
+Fnd_Test_Assert($result_t="3 of 9 records"; "the status text should be '3 of 9 records' but is '"+$result_t+"'")
+$result_t:=Fnd_Tlbr_StatusMessage
+Fnd_Test_Assert($result_t="3 of 9 records"; "reading the status again should give '3 of 9 records' but gives '"+$result_t+"'")
+$result_t:=Fnd_Tlbr_StatusMessage("")
+Fnd_Test_Assert($result_t=""; "the status text should be cleared but is '"+$result_t+"'")
+
+//MARK:- leave the process as it was found
+
+Fnd_Tlbr_Clear
+
+$count_i:=Fnd_Tlbr_Button_Count
+Fnd_Test_Assert($count_i=0; "the toolbar should have been cleared but holds "+String($count_i))
+
+//MARK:- done
+
+Fnd_Test_End

@@ -1,0 +1,1 @@
+<!--Fnd_IO_Init Does not require any parameters -->## Fnd\_IO\_InitFnd\_IO\_InitInitializes both the process and interprocess variables used by the Fnd\_IO routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

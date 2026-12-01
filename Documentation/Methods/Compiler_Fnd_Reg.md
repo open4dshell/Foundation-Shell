@@ -1,0 +1,1 @@
+<!--Compiler_Fnd_Reg Does not require any parameters -->## Compiler\_Fnd\_RegCompiler\_Fnd\_RegCompiler variables related to the Foundation registration routines.Called by Fnd\_Dlg\_Reg.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

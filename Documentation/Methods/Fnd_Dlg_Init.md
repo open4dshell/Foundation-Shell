@@ -1,0 +1,1 @@
+<!--Fnd_Dlg_Init Does not require any parameters -->## Fnd\_Dlg\_InitFnd\_Dlg\_InitInitializes the settings used by the Fnd\_Dlg routines: the shared Storage.Fnd.Dlg (fonts and the message dialog) and the per-process Fnd.Dlg (the next alert).Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

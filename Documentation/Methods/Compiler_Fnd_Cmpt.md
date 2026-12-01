@@ -1,0 +1,1 @@
+<!--Compiler_Fnd_Cmpt Does not require any parameters -->## Compiler\_Fnd\_CmptCompiler\_Fnd\_CmptCompiler variables related to the Foundation Compatibility routines.Part of the Foundation Compatibility component.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

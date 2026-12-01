@@ -1,0 +1,1 @@
+<!--Fnd_Log_WriteRecord Does not require any parameters -->## Fnd\_Log\_WriteRecordFnd\_Log\_WriteRecord // Write one host ORDA entity; failed saves preserve the entry in a file. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

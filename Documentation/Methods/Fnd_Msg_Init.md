@@ -1,0 +1,1 @@
+<!--Fnd_Msg_Init Does not require any parameters -->## Fnd\_Msg\_InitFnd\_Msg\_InitBuilds Storage.Fnd.Msg, the shared message queue and settings of the Fnd\_Msg routines. the interprocess messaging routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

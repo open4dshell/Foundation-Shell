@@ -1,0 +1,1 @@
+<!--Compiler_Fnd_Obj Does not require any parameters -->## Compiler\_Fnd\_ObjCompiler\_Fnd\_ObjCompiler declarations for the Foundation Object routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

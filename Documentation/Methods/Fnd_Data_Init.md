@@ -1,0 +1,1 @@
+<!--Fnd_Data_Init Does not require any parameters -->## Fnd\_Data\_InitFnd\_Data\_InitInitializes the state used by the data entry routines. Every Fnd\_Data method calls it, so it runs often and is safe to repeat.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

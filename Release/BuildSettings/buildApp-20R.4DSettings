@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<Preferences4D>
+
+  <BuildApp>
+    <BuildCompiled>True</BuildCompiled>
+    <IncludeAssociatedFolders>False</IncludeAssociatedFolders>
+    <BuildComponent>True</BuildComponent>
+    <BuildApplicationSerialized>False</BuildApplicationSerialized>
+    <RuntimeVL>
+      <LastDataPathLookup>ByAppName</LastDataPathLookup>
+    </RuntimeVL>
+    <SourcesFiles>
+      <RuntimeVL>
+        <RuntimeVLIncludeIt>True</RuntimeVLIncludeIt>
+      </RuntimeVL>
+      <CS>
+        <ServerIncludeIt>False</ServerIncludeIt>
+        <ClientMacIncludeIt>False</ClientMacIncludeIt>
+        <ClientWinIncludeIt>False</ClientWinIncludeIt>
+      </CS>
+    </SourcesFiles>
+    <CS>
+      <BuildServerApplication>False</BuildServerApplication>
+      <LastDataPathLookup>ByAppName</LastDataPathLookup>
+      <MacCompiledDatabaseToWinIncludeIt>False</MacCompiledDatabaseToWinIncludeIt>
+      <MacCompiledDatabaseToWin></MacCompiledDatabaseToWin>
+      <ServerEmbedsProjectDirectoryFile>False</ServerEmbedsProjectDirectoryFile>
+      <BuildCSUpgradeable>False</BuildCSUpgradeable>
+      <CurrentVers>1</CurrentVers>
+      <HardLink></HardLink>
+    </CS>
+    <BuildApplicationName>Foundation</BuildApplicationName>
+    <Licenses>
+      <AutomaticLicenseIntegration>False</AutomaticLicenseIntegration>
+      <EvaluationMode>False</EvaluationMode>
+      <ArrayLicenseMac>
+        <ItemsCount>0</ItemsCount>
+      </ArrayLicenseMac>
+    </Licenses>
+    <BuildMacDestFolder>:Builds:</BuildMacDestFolder>
+    <ArrayExcludedPluginName>
+      <ItemsCount>0</ItemsCount>
+    </ArrayExcludedPluginName>
+    <ArrayExcludedPluginID>
+      <ItemsCount>0</ItemsCount>
+    </ArrayExcludedPluginID>
+    <ArrayExcludedComponentName>
+      <ItemsCount>9</ItemsCount>
+      <Item1>4D Macros</Item1>
+      <Item2>Methods_Statistics</Item2>
+      <Item3>4D AIKit</Item3>
+      <Item4>4D NetKit</Item4>
+      <Item5>4D Progress</Item5>
+      <Item6>4D SVG</Item6>
+      <Item7>4D ViewPro</Item7>
+      <Item8>4D Widgets</Item8>
+      <Item9>4D WritePro Interface</Item9></ArrayExcludedComponentName>
+    <ArrayExcludedModuleName>
+      <ItemsCount>6</ItemsCount>
+      <Item1>CEF</Item1>
+      <Item2>SpellChecker</Item2>
+      <Item3>4D Updater</Item3>
+      <Item4>MeCab</Item4>
+      <Item5>PHP</Item5>
+      <Item6>4D Qodly Pro and Data Explorer</Item6>
+    </ArrayExcludedModuleName>
+    <SignApplication>
+      <MacSignature>True</MacSignature>
+      <MacCertificate>Developer ID Application: Mac to Basics P/L (H8FSU88B4T)</MacCertificate>
+      <AdHocSign>False</AdHocSign>
+    </SignApplication>
+  </BuildApp>
+
+
+</Preferences4D>

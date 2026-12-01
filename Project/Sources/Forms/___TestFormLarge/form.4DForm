@@ -1,0 +1,101 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"events": [
+		"onLoad",
+		"onPageChange",
+		"onValidate",
+		"onClick",
+		"onDoubleClick",
+		"onOutsideCall",
+		"onBeginDragOver",
+		"onDragOver",
+		"onDrop",
+		"onAfterKeystroke",
+		"onMenuSelect",
+		"onPluginArea",
+		"onAfterEdit",
+		"onTimer",
+		"onBoundVariableChange"
+	],
+	"windowTitle": "window title",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"Fnd_Dlg_IconButton_i": {
+					"type": "pictureButton",
+					"top": 16,
+					"left": 15,
+					"width": 64,
+					"height": 64,
+					"dataSource": "",
+					"loopBackToFirstFrame": true,
+					"events": [
+						"onClick",
+						"onHeader",
+						"onPrintingBreak",
+						"onPrintingFooter",
+						"onDisplayDetail",
+						"onPrintingDetail"
+					],
+					"picture": "/.PRODUCT_RESOURCES/4D.icns"
+				},
+				"Button": {
+					"type": "button",
+					"text": "Done",
+					"top": 294,
+					"left": 168,
+					"width": 68,
+					"height": 22,
+					"events": [
+						"onClick"
+					],
+					"defaultButton": true,
+					"action": "accept",
+					"method": "ObjectMethods/Button.4dm"
+				},
+				"Fnd_Dlg_Text1_t": {
+					"type": "input",
+					"top": 97,
+					"left": 27,
+					"width": 199,
+					"height": 177,
+					"dataSource": "Form:C1466.text",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fontWeight": "normal",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				}
+			}
+		}
+	],
+	"method": "method.4dm",
+	"inheritedForm": "",
+	"geometryStamp": 51,
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	},
+	"formSizeAnchor": "Button",
+	"rightMargin": 20,
+	"bottomMargin": 20
+}

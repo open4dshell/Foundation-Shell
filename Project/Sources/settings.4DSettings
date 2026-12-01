@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><preferences stamp="46">
+	<com.4d>
+		<interface>
+			<developper display_toolbar="true"/>
+			<user color_scheme="inherited" sdi_application="true"/>
+		</interface>
+		<compiler>
+			<options compilation_path="3" error_file="true" symbol_file="true" syntax_file="true" target="all"/>
+		</compiler>
+		<server>
+			<network>
+				<options publication_name="Foundation 6" use_legacy_network_layer="false" use_quic_network_layer="true"/>
+			</network>
+		</server>
+		<general allow_user_settings="false" component_classStore_name="fnd" execute_host_database_event="true"/>
+		<database>
+			<misc mac_use_lf="true" no_bom="false" non_blocking_printing="true" prefer_null_than_blank_values="false" split_catalog="true" standard_xpath="true"/>
+			<data_storage auto_uuid_version="7"/>
+		</database>
+	</com.4d>
+</preferences>

@@ -1,0 +1,172 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"shared": true,
+	"destination": "detailScreen",
+	"windowSizingX": "variable",
+	"windowSizingY": "fixed",
+	"rightMargin": 3,
+	"bottomMargin": 4,
+	"events": [
+		"onLoad",
+		"onTimer"
+	],
+	"method": "method.4dm",
+	"formSizeAnchor": "frame_mac",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"frame_mac": {
+					"type": "rectangle",
+					"left": 3,
+					"top": 3,
+					"width": 192,
+					"height": 24,
+					"sizingX": "grow",
+					"borderRadius": 6,
+					"fill": "automatic",
+					"stroke": "#C0C0C0"
+				},
+				"ring_mac": {
+					"type": "rectangle",
+					"left": 2,
+					"top": 2,
+					"width": 194,
+					"height": 26,
+					"sizingX": "grow",
+					"stroke": "#6495ed",
+					"strokeWidth": 3,
+					"fill": "transparent",
+					"visibility": "hidden",
+					"borderRadius": 7
+				},
+				"icon_mac": {
+					"type": "button",
+					"style": "custom",
+					"icon": "/RESOURCES/Images/Fnd_Out/Fnd_Out_Search.svg",
+					"iconFrames": 1,
+					"left": 7,
+					"top": 5,
+					"width": 20,
+					"height": 20,
+					"sizingX": "move",
+					"focusable": false
+				},
+				"input_mac": {
+					"type": "input",
+					"left": 29,
+					"top": 7,
+					"width": 140,
+					"height": 17,
+					"sizingX": "grow",
+					"dataSource": "Fnd.out.searchText",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "automatic",
+					"events": [
+						"onGettingFocus",
+						"onLosingFocus",
+						"onAfterKeystroke",
+						"onDataChange"
+					],
+					"method": "ObjectMethods/input_mac.4dm"
+				},
+				"clear_mac": {
+					"type": "button",
+					"style": "toolbar",
+					"icon": "/RESOURCES/Images/Fnd_Out/Fnd_Out_SearchClear.svg",
+					"iconFrames": 1,
+					"left": 171,
+					"top": 5,
+					"width": 20,
+					"height": 20,
+					"sizingX": "move",
+					"focusable": false,
+					"visibility": "hidden",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/clear_mac.4dm"
+				},
+				"frame_win": {
+					"type": "rectangle",
+					"left": 3,
+					"top": 3,
+					"width": 192,
+					"height": 25,
+					"sizingX": "grow",
+					"fill": "automatic",
+					"stroke": "#C0C0C0"
+				},
+				"ring_win": {
+					"type": "rectangle",
+					"left": 2,
+					"top": 2,
+					"width": 194,
+					"height": 27,
+					"sizingX": "grow",
+					"stroke": "#6495ed",
+					"strokeWidth": 3,
+					"fill": "transparent",
+					"visibility": "hidden"
+				},
+				"input_win": {
+					"type": "input",
+					"left": 7,
+					"top": 7,
+					"width": 160,
+					"height": 18,
+					"sizingX": "grow",
+					"dataSource": "Fnd.out.searchText",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "automatic",
+					"events": [
+						"onGettingFocus",
+						"onLosingFocus",
+						"onAfterKeystroke",
+						"onDataChange"
+					],
+					"method": "ObjectMethods/input_win.4dm"
+				},
+				"icon_win": {
+					"type": "button",
+					"style": "custom",
+					"icon": "/RESOURCES/Images/Fnd_Out/Fnd_Out_Search.svg",
+					"iconFrames": 1,
+					"left": 171,
+					"top": 5,
+					"width": 20,
+					"height": 20,
+					"sizingX": "move",
+					"focusable": false
+				},
+				"clear_win": {
+					"type": "button",
+					"style": "toolbar",
+					"icon": "/RESOURCES/Images/Fnd_Out/Fnd_Out_SearchClear.svg",
+					"iconFrames": 1,
+					"left": 171,
+					"top": 5,
+					"width": 20,
+					"height": 20,
+					"sizingX": "move",
+					"focusable": false,
+					"visibility": "hidden",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/clear_win.4dm"
+				}
+			}
+		}
+	],
+	"geometryStamp": 45
+}

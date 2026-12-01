@@ -1,0 +1,6460 @@
+{
+	"Fnd_Gen": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Messages",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "QuitTimeoutMessage",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "OK",
+				"ref": 3,
+				"editable": false
+			},
+			{
+				"text": "Cancel",
+				"ref": 4,
+				"editable": false
+			},
+			{
+				"text": "Save",
+				"ref": 5,
+				"editable": false
+			},
+			{
+				"text": "DontSave",
+				"ref": 6,
+				"editable": false
+			},
+			{
+				"text": "Stop",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "  ` Language",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "If",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "Else",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "EndIf",
+				"ref": 11,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Gen_Components": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "Fnd_Art",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Bttn",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Cmpt",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Data",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Date",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Dlg",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Find",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Gen",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Grid",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_IO",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_List",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Loc",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Log",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Mail",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Menu",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Msg",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Nav",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Pref",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Prnt",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Pswd",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Rec",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Reg",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_RegG",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_rVar",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Shell",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Slct",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Sort",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_SqNo",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Text",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Tlbr",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_VS",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fnd_Wnd",
+				"ref": 0,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Gen_ComponentVersions": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "6.0",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 11,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 12,
+				"editable": true
+			},
+			{
+				"text": "6.0.1",
+				"ref": 13,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 14,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 15,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 16,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 17,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 18,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 19,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 20,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 21,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 22,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 23,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 24,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 25,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 26,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 27,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 28,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 29,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 30,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 31,
+				"editable": true
+			},
+			{
+				"text": "6.0",
+				"ref": 32,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Gen_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Messages",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "The attempt to quit has been canceled because the timeout period has been reached. A process wouldn't quit.",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "OK",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "Save",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "Don’t Save",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "Stop",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "  ` Language",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "If",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "Else",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "End if",
+				"ref": 11,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Gen_FR": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Messages",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "Le retour au système a été annulé suite à un délai d'attente dépassé. Un process n'a pas pu se terminer.",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "OK",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "Annuler",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "Enregistrer",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "Ne pas enregistrer",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "Arrêter",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "  ` Language",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "Si",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "Sinon",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "Fin de si",
+				"ref": 11,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Text_CapExclude_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "a",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "after",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "an",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "and",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "at",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "before",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "both",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "but",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "by",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "during",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "either",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "for",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "from",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "in",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "into",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "is",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "near",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "neither",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "nor",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "of",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "on",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "onto",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "or",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "out of",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "since",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "some",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "the",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "through",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "till",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "to",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "until",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "with",
+				"ref": 0,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Text_CapExclude_FR": {
+		"lineHeight": 18,
+		"editable": true
+	},
+	"Fnd_Data_NameTitles_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "Dr.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Jr.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "M.D.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Mr.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Mrs.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Ms.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Ph.D.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Sr.",
+				"ref": 0,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Data_NameTitles_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "M.",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Mme",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Mlle",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Dr",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Date": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Relative Dates",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Today",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Tomorrow",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Yesterday",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Month Names",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month01",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month02",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month03",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month04",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month05",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month06",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month07",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month08",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month09",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month10",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month11",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Month12",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Day of Week Short Names",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ShortDOW01",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ShortDOW02",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ShortDOW03",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ShortDOW04",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ShortDOW05",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ShortDOW06",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ShortDOW07",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Date_EN": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Relative Dates",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Today",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Tomorrow",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Yesterday",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Month Names",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "January",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "February",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "March",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "April",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "May",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "June",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "July",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "August",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "September",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "October",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "November",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "December",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Day of Week Short Names",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Mon",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Tue",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Wed",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Thu",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Fri",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Sat",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Sun",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Date_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Relative Dates",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Aujourd'hui",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Demain",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Hier",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Month Names",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Janvier",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Février",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Mars",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Avril",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Mai",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Juin",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Juillet",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Août",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Septembre",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Octobre",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Novembre",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Décembre",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Day of Week Short Names",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "lun",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "mar",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "mer",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "jeu",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ven",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "sam",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "dim",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Dlg": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Button Labels",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DontSave",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Save",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Stop",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Dlg_EN": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Button Labels",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Don't Save",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Save",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Stop",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Dlg_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Button Labels",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Ne pas enregistrer",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Enregistrer",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Arrêter",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Annuler",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Find": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Window Title and Dialog Label",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "WindowTitle",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "FindDialogLabel",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Buttons",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "FindButton",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "CancelButton",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "EditorButton",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SearchAll",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SearchSelection",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "AddToSelection",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OmitFromSelection",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` String Operators",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "StringOpContains",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "StringOpDoesntContain",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "StringOpIs",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "StringOpIsNot",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "StringOpStartsWith",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "StringOpEndsWith",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "StringOpIsBefore",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "StringOpIsAfter",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Number Operators",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NumOpEquals",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NumOpNotEqual",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NumOpIsLessThan",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NumOpIsMoreThan",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NumOpIsLessThanOrEquals",
+				"ref": 26,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NumOpIsMoreThanOrEquals",
+				"ref": 27,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Date & Time Operators",
+				"ref": 28,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DateOpIs",
+				"ref": 29,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DateOpIsBefore",
+				"ref": 30,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DateOpIsAfter",
+				"ref": 31,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DateOpIsNot",
+				"ref": 32,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Boolean Operators",
+				"ref": 33,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "BooleanOpIsTrue",
+				"ref": 34,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "BooleanOpIsFalse",
+				"ref": 35,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Find_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Window Title and Dialog Label",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Find",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Find <<1>> records whose:",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Buttons",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Find",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Query Editor...",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Search All Records",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Search Selection",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Add To Selection",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Omit From Selection",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` String Operators",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "contains",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "doesn’t contain",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is not",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "starts with",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ends with",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is before",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is after",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Number Operators",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is not",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is less than",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is greater than",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is less than or equal to",
+				"ref": 26,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is greater than or equal to",
+				"ref": 27,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Date & Time Operators",
+				"ref": 28,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is",
+				"ref": 29,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is before",
+				"ref": 30,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is after",
+				"ref": 31,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is not",
+				"ref": 32,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Boolean Operators",
+				"ref": 33,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is True",
+				"ref": 34,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "is False",
+				"ref": 35,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Find_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Window Title and Dialog Label",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Chercher",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Chercher les enregistrements dans <<1>> dont :",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Buttons",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Rechercher",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Annuler",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Editeur de recherches...",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Chercher tous les enregistrements",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Chercher dans sélection",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Ajouter à la sélection",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Enlever de la sélection",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` String Operators",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "contient",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ne contient pas",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est égal à",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est différent de",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "commence par",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "se termine par",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est inférieur à",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est supérieur à",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Number Operators",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est égal à",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est différent de",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est inférieur à",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est supérieur à",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est inférieur ou égal à",
+				"ref": 26,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est supérieur ou égal à",
+				"ref": 27,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Date & Time Operators",
+				"ref": 28,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est égal à",
+				"ref": 29,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est inférieur à",
+				"ref": 30,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est supérieur à",
+				"ref": 31,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est différent de",
+				"ref": 32,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Boolean Operators",
+				"ref": 33,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est Vrai",
+				"ref": 34,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "est Faux",
+				"ref": 35,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_List": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` List Editor",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NewItemDefault",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "InUseMessage",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SortButton",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DeleteButton",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "AddButton",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ListItemsLabel",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ListsLabel",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "EditorWindowTitle",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Edit One Dialog",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OKButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "CancelButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "AddButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DeleteButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SortButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Messages",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "UpdatingMessage",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "WaitingForRecord",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "UnableToSaveRecord",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ListIsNotAvailable",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_List_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` List Editor",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Untitled Item",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "The List Editor is currently in use on another workstation.",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Sort",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Delete",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Add",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "List Items:",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Lists:",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "List Editor",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Edit One Dialog",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Add",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Delete",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Sort",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Messages",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Updating the Lists...",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Waiting for access to the record...",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Unable to get access to save the \"<<1>>\" list record. The list has not been saved.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "The \"<<1>>\" list is currently being edited at another workstation. Try again later.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_List_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` List Editor",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Elément sans titre",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Un autre client est en train d'utiliser l'éditeur d'énumérations.",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Trier",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Supprimer",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Ajouter",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Eléments :",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Liste des énumérations :",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Editeur d'énumérations",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Edit One Dialog",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Annuler",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Ajouter",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Supprimer",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Trier",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Messages",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Mettant à jour les énumérations...",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "En attente d'accéder à l'enregistrement...",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Impossible d'accéder à l'enregistrement d'énumération \"<<1>>\". Cette énumération n'a pas pu être enregistrée.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "L'énumération \"<<1>>\" est en train d'être modifiée par un autre client. Veuillez réessayer plus tard.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Menu": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Application Menu",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "AppAbout",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` File",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "FileMenu",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "FileOpenTable",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "FileAdministration",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "FilePrint",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "FileQuit",
+				"ref": 1,
+				"editable": false
+			},
+			{
+				"text": "  ` Edit",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EditMenu",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EditUndo",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EditCut",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EditCopy",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EditPaste",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EditClear",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EditSelectAll",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EditPreferences",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Enter",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EnterMenu",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EnterNewRecord",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EnterModifyRecords",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "EnterDeleteSubset",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Select",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectMenu",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectShowAll",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectShowSubset",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectOmitSubset",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectFind",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectQueryEditor",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectQueryFormula",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectSort",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectSortEditor",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectViewOptions",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "SelectFindRelated",
+				"ref": 40,
+				"editable": false
+			},
+			{
+				"text": "  ` Tools",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "ToolsMenu",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "ToolsNavPalette",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "ToolsSpecialFunctions",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "ToolsViewOptions",
+				"ref": 40,
+				"editable": false
+			},
+			{
+				"text": "  ` Window",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "WindowMenu",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "CloseAllWindows",
+				"ref": 0,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Menu_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Application Menu",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "About",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` File",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "File",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Open Table.../O",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Administration...",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Print.../P",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Quit/Q",
+				"ref": 1,
+				"editable": false
+			},
+			{
+				"text": "  ` Edit",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Edit",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Undo/Z",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Cut/X",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Copy/C",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Paste/V",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Clear",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Select All/A",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Preferences.../,",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Enter",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Enter",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "New Record/N",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Modify Records...",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Delete Subset",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Select",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Select",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Show All/+",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Show Subset/=",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Omit Subset/-",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Find.../F",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Query Editor.../E",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Query by Formula...",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Sort.../T",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Sort Order Editor...",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "View Options.../J",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Find Related.../R",
+				"ref": 40,
+				"editable": false
+			},
+			{
+				"text": "  ` Tools",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Tools",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Navigation Palette",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Special Functions",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Show View Options/J",
+				"ref": 40,
+				"editable": false
+			},
+			{
+				"text": "  ` Windows",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Window",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Close All Windows",
+				"ref": 0,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Menu_FR": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Application Menu",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "A propos de",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "  ` File",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "Fichier",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "Ouvrir table.../O",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "Administration...",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "Imprimer.../I",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "Quit/Q",
+				"ref": 32,
+				"editable": false
+			},
+			{
+				"text": "  ` Edit",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "Edition",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Annuler/Z",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Couper/X",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Copier/C",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Coller/V",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Effacer",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Tout sélectionner/A",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Préférences...",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "  ` Enter",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "Saisie",
+				"ref": 11,
+				"editable": true
+			},
+			{
+				"text": "Nouvel enregistrement/N",
+				"ref": 12,
+				"editable": true
+			},
+			{
+				"text": "Modifier sélection...",
+				"ref": 13,
+				"editable": true
+			},
+			{
+				"text": "Supprimer sous sélection",
+				"ref": 14,
+				"editable": true
+			},
+			{
+				"text": "  ` Select",
+				"ref": 15,
+				"editable": true
+			},
+			{
+				"text": "Sélection",
+				"ref": 16,
+				"editable": true
+			},
+			{
+				"text": "Tout montrer/+",
+				"ref": 17,
+				"editable": true
+			},
+			{
+				"text": "Sous sélection/=",
+				"ref": 18,
+				"editable": true
+			},
+			{
+				"text": "Enlever sous sélection/-",
+				"ref": 19,
+				"editable": true
+			},
+			{
+				"text": "Recherche.../R",
+				"ref": 20,
+				"editable": true
+			},
+			{
+				"text": "Editeur de recherches...",
+				"ref": 21,
+				"editable": true
+			},
+			{
+				"text": "Recherche par formule...",
+				"ref": 22,
+				"editable": true
+			},
+			{
+				"text": "Trier.../T",
+				"ref": 23,
+				"editable": true
+			},
+			{
+				"text": "Editeur de tri...",
+				"ref": 24,
+				"editable": true
+			},
+			{
+				"text": "Options de présentation.../J",
+				"ref": 24,
+				"editable": true
+			},
+			{
+				"text": "Trouver connexe...",
+				"ref": 40,
+				"editable": false
+			},
+			{
+				"text": "  ` Tools",
+				"ref": 25,
+				"editable": true
+			},
+			{
+				"text": "Outils",
+				"ref": 26,
+				"editable": true
+			},
+			{
+				"text": "Palette de navigation",
+				"ref": 27,
+				"editable": true
+			},
+			{
+				"text": "Fonctions supplémentaires",
+				"ref": 28,
+				"editable": true
+			},
+			{
+				"text": "Afficher les options de présentation/J",
+				"ref": 40,
+				"editable": false
+			},
+			{
+				"text": "  ` Window",
+				"ref": 29,
+				"editable": true
+			},
+			{
+				"text": "Fenêtre",
+				"ref": 30,
+				"editable": true
+			},
+			{
+				"text": "Fermer toutes les fenêtres",
+				"ref": 31,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Pref": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Window Title",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "PrefsWindowTitle",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Options",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OpenNavAtStartup",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Error Messages",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ErrorOpeningPrefsFile",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Pref_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Window Title",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Preferences",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Options",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Display Navigation Palette at Startup",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Error Messages",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "An error occurred while trying to read the preferences file. <<1>>Some of your preference settings may have been lost.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Pref_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Window Title",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Préférences",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Options",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Afficher la palette de navigation au démarrage",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Error Messages",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Une erreur est survenue lors de la lecture du fichier de préférences. <<1>>Quelques paramètrages de vos préférences peuvent avoir étés perdus.",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Prnt": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Messages",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SelectTableFirst",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Prnt_EN": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Messages",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "No table is available for printing. Please open a table window, then try printing again.",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Prnt_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Messages",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Aucune table n'a été spécifiée pour l'impression. Veuillez ouvrir une fenêtre de table et réessayez.",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Pswd": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Password Generator Dialog",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "WindowTitle",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "CharsAllowedGroupLabel",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "UppercaseLetters",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "LowercaseLetters",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Numbers",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Symbols",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Custom",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Exclude",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "PasswordLengthGroupLabel",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "MinimumChars",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "MaximumChars",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "GenerateButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OKButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "CancelButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Type",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Length",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "TypeRandom",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "TypePronounceable",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "TypePIN",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Strength0",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Strength1",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Strength2",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Strength3",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Strength4",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Bits",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "CopyButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Pswd_EN": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Password Generator Dialog",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Password Generator",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Characters Allowed",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Uppercase Letters (A-Z)",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Lowercase Letters (a-z)",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Numbers (0-9)",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "! @ # $ % ^ & * ( ) - + = / \\ [ ] { } ?",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Custom:",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Exclude:",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Password Length",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Minimum Characters:",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Maximum Characters:",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Generate",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Type",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Length:",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Random",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Pronounceable",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "PIN",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Very Weak",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Weak",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Reasonable",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Strong",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Very Strong",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "bits",
+				"ref": 26,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Copy",
+				"ref": 27,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Pswd_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Password Generator Dialog",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Générateur des mots de passe",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Caractères permis",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Lettres majuscules (A-Z)",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Lettres minuscules (a-z)",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Chiffres (0-9)",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "! @ # $ % ^ & * ( ) - + = / \\ [ ] { } ?",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Caractères personnalisés :",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "A exclure :",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Longueur du mot de passe",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Caractères minimum :",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Caractères maximum :",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Générer",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Annuler",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Type",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Longueur :",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Aléatoire",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Prononçable",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Code PIN",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Très faible",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Faible",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Raisonnable",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Fort",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Très fort",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "bits",
+				"ref": 26,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Copier",
+				"ref": 27,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Rec": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Displaying Records",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RecordNotFound",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Deleting Records",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "MustHighlightFirst",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ConfirmDeleteOne",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ConfirmDeleteMany",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ViewOneLocked",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ViewManyLocked",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DeleteWindowTitle",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Modify Records",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModWindowTitle",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModDialogTitle",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModFieldNameLabel",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModNewValueLabel",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModTrue",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModFalse",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModEditorButton",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModOKButton",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModCancelButton",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModFormulaTitle",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModModifyOne",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModModifyMany",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModConfirm",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModOneLocked",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModManyLocked",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModLockedTitle",
+				"ref": 26,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ModError",
+				"ref": 27,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Rec_EN": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Displaying Records",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "The record could not be found.  It may have been deleted from another window.",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Deleting Records",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "You must first highlight the records you want to delete.",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Are you sure you want to delete the highlighted record?",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Are you sure you want to delete <<1>> records?",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "A record was in use and could not be deleted. Would you like to view it?",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "<<1>> records were in use and could not be deleted. Would you like to view them?",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Delete",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Modify Records",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modify Records",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modify <<1>> <<2>> records...",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Set:",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "To:",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "True",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "False",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "By Formula...",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modify <<1>> <<2>> records by formula...",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modify one record?",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modify <<1>> records?",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Are you sure you want to modify all of the records in the current selection? This action can not be undone.",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "A record was in use and could not be updated. Would you like to view it?",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "<<1>> records were in use and could not be updated. Would you like to view them?",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Unable to modify all of the records.",
+				"ref": 26,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Error number <<1>> occurred while applying the formula. No records have been modified.",
+				"ref": 27,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Rec_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Displaying Records",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "L'enregistrement n'a pas été trouvé.  Il a été peut-être supprimé par une autre fenêtre.",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Deleting Records",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Il faut d'abord sélectionner les enregistrements que vous voulez supprimer.",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Etes-vous certain de vouloir supprimer l'enregistrement sélectionné ?",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Etes-vous certain de vouloir supprimer <<1>> enregistrements ?",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Un enregistrement est verrouillé et n'a pas pu être supprimé. Voulez-vous le visualiser ?",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "<<1>> enregistrements sont verrouillés et n'ont pas pu être supprimés. Voulez-vous les visualiser ?",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Supprimer",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Modify Records",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modifier enregistrements",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modifier <<1>> enregistrements <<2>>...",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Fixer :",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "à :",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Vrai",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Faux",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Par formule...",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Annuler",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modifier <<1>> enregistrements dans <<2>> par formule...",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modifier un enregistrement ?",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Modifier <<1>> enregistrements ?",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Voulez-vous vraiment modifier tous les enregistrements dans la sélection courante ? Cette action ne peut pas être annulée.",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Un enregistrement est verrouillé et ne peut pas être mis à jour. Voulez-vous le visualiser ?",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "<<1>> enregistrements sont verrouillés et ne peuvent pas être mis à jour. Voulez-vous les visualiser ?",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Impossible de modifier tous les enregistrements.",
+				"ref": 26,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Erreur N°<<1>> est survenue pendant l'exécution de la formule. Aucun enregistrement a été modifié.",
+				"ref": 27,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Reg": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Demo Window Title & Message",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DemoWindowTitle",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ApplicationDemoMessage",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "FeatureDemoMessage",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Demo Buttons",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DemoContinueButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DemoRegisterButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DemoBuyNowButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Demo Messages",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DemoExpiresTomorrow",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DemoHasExpired",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DemoExpiresInDays",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Window Title & Message",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RegWindowTitle",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RegMessage",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Labels",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RegUserNameLabel",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RegUnlockCodeLabel",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Buttons",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RegOKButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RegCancelButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RegBuyNowButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Alerts",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NoUserName",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NoUnlockCode",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "InvalidUnlockCode",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "UnexpectedError",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RegistrationSuccessful",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Other Messages",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "BadRegRecord",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Reg_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Demo Window Title & Message",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "This demo will remain fully functional for <<1>> days. After <<1>> days you will be able to use your existing data, but you will not be able to add any new records until you register.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "This is an optional feature that has not yet been purchased. You may try it free for <<1>> days.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Demo Buttons",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Continue",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Register",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Buy Now",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Demo Messages",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Your trial period expires tomorrow!",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Your trial period has expired. Some features have been disabled.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Your trial period expires in <<1>> days.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Window Title & Message",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Register",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Please enter your <<1>> user name and unlock code exactly as they appear on the registration message that has been sent to you.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Labels",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "User Name:",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Unlock Code:",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Buttons",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Buy Now",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Alerts",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "You must enter the user name associated with your unlock code.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "You must enter an unlock code to register.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "The user name or unlock code is not valid.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "An error has occurred.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Thank you for registering!",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Other Messages",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "The registration data could not be verified. You will need to re-enter your registration information.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Reg_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Demo Window Title & Message",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Programme totalement fonctionnel pendant <<1>> jours. Après <<1>> jours vous pourrez utiliser les données existantes, mais ne pourrez plus en créer jusqu'à sérialisation la définitive.",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "This Ceci est un module optionnel pas encore sérialisé. Vous pouvez donc l'essayer pendant <<1>> jour(s).",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Demo Buttons",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Continuer",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Enregistrer",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Acheter",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Demo Messages",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Votre période d'essai expire aujourd'hui !",
+				"ref": 9,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Votre période d'essai est expirée. Certaines fonctionnalités sont désormais désactivées.",
+				"ref": 10,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Votre période d'essai expire dans <<1>> jours.",
+				"ref": 11,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Window Title & Message",
+				"ref": 12,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Enregistrer",
+				"ref": 13,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Veuillez saisir vos nom d'utilisateur et code de déverrouillage tels qu'ils apparaissent sur le message d'enregistrement que nous vous avons envoyé.",
+				"ref": 14,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Labels",
+				"ref": 15,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Nom d'utilisateur :",
+				"ref": 16,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Code de déverrouillage :",
+				"ref": 17,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Buttons",
+				"ref": 18,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "OK",
+				"ref": 19,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Abandon",
+				"ref": 20,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Achat",
+				"ref": 21,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Register Alerts",
+				"ref": 22,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Vous devez saisir un nom d'utilisateur, associé à un code de déverrouillage.",
+				"ref": 23,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Vous devez saisir un code de déverrouillage pour enregistrer ce produit.",
+				"ref": 24,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Nom d'utilisateur ou code de déverrouillage invalide.",
+				"ref": 25,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Une erreur est survenue.",
+				"ref": 26,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Votre enregistrement a été fait avec succès. Merci !",
+				"ref": 27,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Other Messages",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Les informations que vous avez saisies n'ont pas pu être vérifiées. Il faut saisir à nouveau vos informations.",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Sort": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Window Title and Dialog Label",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "WindowTitle",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "SortDialogLabel",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "  ` Buttons",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "SortButton",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "CancelButton",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "AscendingButton",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "DescendingButton",
+				"ref": 8,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Sort_EN": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Window Title and Dialog Label",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Sort",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Sort by:",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Buttons",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Sort",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Ascending Order",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Descending Order",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Sort_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Window Title and Dialog Label",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Trier",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Trier par :",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Buttons",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Trier",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Annuler",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Ordre croissant",
+				"ref": 7,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Ordre décroissant",
+				"ref": 8,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_SqNo": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Editor Window",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "WindowTitle",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "ListTitle",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "AddButton",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "EditButton",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "DeleteButton",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "NewGroupDefault",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "  ` Edit Group Window",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "GroupWindowTitle",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "GroupNameLabel",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "NextNumberLabel",
+				"ref": 11,
+				"editable": true
+			},
+			{
+				"text": "ReuseLabel",
+				"ref": 12,
+				"editable": true
+			},
+			{
+				"text": "AutoFixButton",
+				"ref": 13,
+				"editable": true
+			},
+			{
+				"text": "AddNumButton",
+				"ref": 14,
+				"editable": true
+			},
+			{
+				"text": "DeleteNumButton",
+				"ref": 15,
+				"editable": true
+			},
+			{
+				"text": "DesignerOnlyCheckbox",
+				"ref": 16,
+				"editable": true
+			},
+			{
+				"text": "ContinueButton",
+				"ref": 17,
+				"editable": true
+			},
+			{
+				"text": "OKButton",
+				"ref": 18,
+				"editable": true
+			},
+			{
+				"text": "CancelButton",
+				"ref": 19,
+				"editable": true
+			},
+			{
+				"text": "  ` Messages",
+				"ref": 20,
+				"editable": true
+			},
+			{
+				"text": "NothingToEdit",
+				"ref": 21,
+				"editable": true
+			},
+			{
+				"text": "OtherUsersOnline",
+				"ref": 22,
+				"editable": true
+			},
+			{
+				"text": "EditWithUsersOnline",
+				"ref": 23,
+				"editable": true
+			},
+			{
+				"text": "InvalidNumber",
+				"ref": 24,
+				"editable": true
+			},
+			{
+				"text": "GreaterThanZero",
+				"ref": 25,
+				"editable": true
+			},
+			{
+				"text": "TooHigh",
+				"ref": 26,
+				"editable": true
+			},
+			{
+				"text": "AlreadyInList",
+				"ref": 27,
+				"editable": true
+			},
+			{
+				"text": "DeleteSeqNoGroup",
+				"ref": 28,
+				"editable": true
+			},
+			{
+				"text": "DeleteRecordLocked",
+				"ref": 29,
+				"editable": true
+			},
+			{
+				"text": "DeleteRecordSelect",
+				"ref": 30,
+				"editable": true
+			},
+			{
+				"text": "CannotFix",
+				"ref": 31,
+				"editable": true
+			},
+			{
+				"text": "AutoFixConfirm1",
+				"ref": 32,
+				"editable": true
+			},
+			{
+				"text": "AutoFixConfirm2",
+				"ref": 33,
+				"editable": true
+			},
+			{
+				"text": "RecordInUse",
+				"ref": 34,
+				"editable": true
+			},
+			{
+				"text": "CannotPutNumber",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Request Dialog",
+				"ref": 35,
+				"editable": true
+			},
+			{
+				"text": "AddNumberPrompt",
+				"ref": 36,
+				"editable": true
+			},
+			{
+				"text": "  ` Other",
+				"ref": 37,
+				"editable": true
+			},
+			{
+				"text": "IDFieldGroupName",
+				"ref": 38,
+				"editable": true
+			},
+			{
+				"text": "Designer",
+				"ref": 39,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_SqNo_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Editor Window",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "Sequence Number Editor",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "Groups:",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "Add",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "Edit",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "Delete",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "Untitled Group",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "  ` Edit Group Window",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "Edit Group",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "Group Name:",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "Next Number:",
+				"ref": 11,
+				"editable": true
+			},
+			{
+				"text": "Reuse:",
+				"ref": 12,
+				"editable": true
+			},
+			{
+				"text": "Auto",
+				"ref": 13,
+				"editable": true
+			},
+			{
+				"text": "Add",
+				"ref": 14,
+				"editable": true
+			},
+			{
+				"text": "Delete",
+				"ref": 15,
+				"editable": true
+			},
+			{
+				"text": "Designer Access Only",
+				"ref": 16,
+				"editable": true
+			},
+			{
+				"text": "Continue",
+				"ref": 17,
+				"editable": true
+			},
+			{
+				"text": "OK",
+				"ref": 18,
+				"editable": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 19,
+				"editable": true
+			},
+			{
+				"text": "  ` Messages",
+				"ref": 20,
+				"editable": true
+			},
+			{
+				"text": "There are no editable sequence numbers in this database.",
+				"ref": 21,
+				"editable": true
+			},
+			{
+				"text": "Are you sure you want to edit sequence numbers while other users are online?  This is not recommended.",
+				"ref": 22,
+				"editable": true
+			},
+			{
+				"text": "There are other users currently online. They will not have access to this sequence number until you close the editing dialog.",
+				"ref": 23,
+				"editable": true
+			},
+			{
+				"text": "\"<<1>>\" does not appear to be a valid number.",
+				"ref": 24,
+				"editable": true
+			},
+			{
+				"text": "The number must be greater than zero.",
+				"ref": 25,
+				"editable": true
+			},
+			{
+				"text": "The number must be less than the current Next Number value.",
+				"ref": 26,
+				"editable": true
+			},
+			{
+				"text": "The number \"<<1>>\" is already in the list.",
+				"ref": 27,
+				"editable": true
+			},
+			{
+				"text": "Are you sure you want to delete the <<1>> sequence number group?",
+				"ref": 28,
+				"editable": true
+			},
+			{
+				"text": "The record is locked and cannot be deleted at this time.",
+				"ref": 29,
+				"editable": true
+			},
+			{
+				"text": "You must first highlight the name of the group to delete.",
+				"ref": 30,
+				"editable": true
+			},
+			{
+				"text": "This does not appear to be a table group.  It cannot be automatically fixed.",
+				"ref": 31,
+				"editable": true
+			},
+			{
+				"text": "Are you sure you want to automatically fix the \"<<1>>\" sequence number?",
+				"ref": 32,
+				"editable": true
+			},
+			{
+				"text": "The change will be immediately saved and cannot be undone.",
+				"ref": 33,
+				"editable": true
+			},
+			{
+				"text": "This sequence number record is currently in use.  Please try again later.",
+				"ref": 34,
+				"editable": true
+			},
+			{
+				"text": "A sequence number (<<1>>) could not be returned to the \"<<2>>\" group.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Request Dialog",
+				"ref": 35,
+				"editable": true
+			},
+			{
+				"text": "Add Number:",
+				"ref": 36,
+				"editable": true
+			},
+			{
+				"text": "  ` Other",
+				"ref": 37,
+				"editable": true
+			},
+			{
+				"text": "Record ID: <<1>>",
+				"ref": 38,
+				"editable": true
+			},
+			{
+				"text": "Designer",
+				"ref": 39,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_SqNo_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Editor Window",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "Editeur de numérotation automatique",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "Groupes :",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "Ajouter",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "Modifier",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "Supprimer",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "Groupe sans titre",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "  ` Edit Group Window",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "Modifier groupe",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "Nom du groupe :",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "Prochain numéro :",
+				"ref": 11,
+				"editable": true
+			},
+			{
+				"text": "Réutiliser :",
+				"ref": 12,
+				"editable": true
+			},
+			{
+				"text": "Auto",
+				"ref": 13,
+				"editable": true
+			},
+			{
+				"text": "Ajouter",
+				"ref": 14,
+				"editable": true
+			},
+			{
+				"text": "Supprimer",
+				"ref": 15,
+				"editable": true
+			},
+			{
+				"text": "Accès par le Super_Utilisateur",
+				"ref": 16,
+				"editable": true
+			},
+			{
+				"text": "Continuer",
+				"ref": 17,
+				"editable": true
+			},
+			{
+				"text": "OK",
+				"ref": 18,
+				"editable": true
+			},
+			{
+				"text": "Annuler",
+				"ref": 19,
+				"editable": true
+			},
+			{
+				"text": "  ` Messages",
+				"ref": 20,
+				"editable": true
+			},
+			{
+				"text": "Il n'y a pas de numéros de séquence modifiables dans cette base.",
+				"ref": 21,
+				"editable": true
+			},
+			{
+				"text": "Etes-vous certain de vouloir modifier des numéros de séquence lorsqu'il y a des utilisateurs en ligne ?  Ceci n'est pas conseillé.",
+				"ref": 22,
+				"editable": true
+			},
+			{
+				"text": "D'autres utilisateurs sont actuellement en ligne. Ils n'auront pas d'accès à ce numéro de séquence avant que le dialogue ne soit fermé.",
+				"ref": 23,
+				"editable": true
+			},
+			{
+				"text": "\"<<1>>\" ne semble pas être un numéro de séquence valide.",
+				"ref": 24,
+				"editable": true
+			},
+			{
+				"text": "Le numéro doit être supérieur à zéro.",
+				"ref": 25,
+				"editable": true
+			},
+			{
+				"text": "Le numéro doit être inférieur à la valeur du Prochain numéro.",
+				"ref": 26,
+				"editable": true
+			},
+			{
+				"text": "Le numéro \"<<1>>\" se trouve déjà dans la liste.",
+				"ref": 27,
+				"editable": true
+			},
+			{
+				"text": "Etes-vous certain de vouloir supprimer le groupe de numérotation automatique <<1>> ?",
+				"ref": 28,
+				"editable": true
+			},
+			{
+				"text": "L'enregistrement est verrouillé et ne peut pas être supprimé.",
+				"ref": 29,
+				"editable": true
+			},
+			{
+				"text": "Il faut d'abord sélectionner le nom du groupe à supprimer.",
+				"ref": 30,
+				"editable": true
+			},
+			{
+				"text": "Cette numérotation automatique n'est pas un groupe de table. Elle ne peut pas être corrigée automatiquement.",
+				"ref": 31,
+				"editable": true
+			},
+			{
+				"text": "Etes-vous certain de vouloir corriger automatiquement la numérotation automatique \"<<1>>\" ?",
+				"ref": 32,
+				"editable": true
+			},
+			{
+				"text": "Cette modification sera enregistrée immédiatement et ne peut pas être annulée.",
+				"ref": 33,
+				"editable": true
+			},
+			{
+				"text": "Cet enregistrement de numéro de séquence est actuellement utilisé par un autre utilisateur. Veuillez essayer plus tard.",
+				"ref": 34,
+				"editable": true
+			},
+			{
+				"text": "La numérotation automatique (<<1>>) n'a pas pu être renvoyée au groupe  \"<<2>>\".",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Request Dialog",
+				"ref": 35,
+				"editable": true
+			},
+			{
+				"text": "Ajouter un numéro :",
+				"ref": 36,
+				"editable": true
+			},
+			{
+				"text": "  ` Other",
+				"ref": 37,
+				"editable": true
+			},
+			{
+				"text": "N° de référence table : <<1>>",
+				"ref": 38,
+				"editable": true
+			},
+			{
+				"text": "Super_Utilisateur",
+				"ref": 39,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_IO": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Toolbar Buttons",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NewButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "DeleteButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "ShowAllButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "FindButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SortButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "PrintButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SaveButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "CancelButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "FirstRecordButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "PreviousRecordButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "NextRecordButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "LastRecordButton",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Output Form",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SelectionDescription",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "  ` Input Form",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "WindowTitleNoRecord",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "WindowTitleNewRecord",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "WindowTitleRecord",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SaveChangesMsg1",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SaveChangesMsg2",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RecordLockedLocally",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "RecordLockedRemotely",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SearchPlaceholder",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SearchToday",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "SearchYesterday",
+				"ref": 0,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_IO_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Toolbar Buttons",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "New",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Delete",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Show All",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Find",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Sort",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Print",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Save",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Cancel",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "First",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Previous",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Next",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Last",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Output Form",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "<<1>> of <<2>> records selected, <<3>> records in table",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Input Form",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "<<1>>",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "<<1>> new record",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "<<1>> record #<<2>>",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Save changes?",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "If you don't save the record, your changes will be lost.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "This record is in use in another window and cannot be modified here.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "This record is in use by another user (<<1>>) and cannot be modified now.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Search",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Today",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Yesterday",
+				"ref": 0,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_IO_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` Toolbar Buttons",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "Ajouter",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "Supprimer",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "Tout montrer",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "Chercher",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "Trier",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "Imprimer",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "Valider",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Annuler",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Premier enregistrement",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Enregistrement précédent",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Enregistrement suivant",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Dernier enregistrement",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Output Form",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "<<1>> sur <<2>> enregistrements sélectionnés, <<3>> enregistrements dans la table",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "  ` Input Form",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "<<1>>",
+				"ref": 11,
+				"editable": true
+			},
+			{
+				"text": "<<1>> nouvel enregistrement",
+				"ref": 12,
+				"editable": true
+			},
+			{
+				"text": "<<1>> enregistrement #<<2>>",
+				"ref": 13,
+				"editable": true
+			},
+			{
+				"text": "Veuillez enregisterer les modifications apportées ?",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Si vous ne sauvegardez cet enregistrement, vos modifications seront perdues.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Cet enregistrement est affiché dans une autre fenêtre et ne peut pas être modifié ici.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Cet enregistrement est utilisé par un autre utilisateur (<<1>>) et ne peut pas être modifié maintenant.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Rechercher",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Aujourd'hui",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Hier",
+				"ref": 0,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Shell": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` General",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "AboutMenu",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "  ` Open Table Dialog",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "OpenTableWindowTitle",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "OpenTablePrompt",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "  ` Administration Dialog",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "AdministrationWindowTitle",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "PasswordEditor",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "ListEditor",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "SequenceNumberEditor",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "ImportEditor",
+				"ref": 11,
+				"editable": true
+			},
+			{
+				"text": "ExportEditor",
+				"ref": 12,
+				"editable": true
+			},
+			{
+				"text": "AccessDenied",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "AccessDeniedAdmin",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Print Dialog",
+				"ref": 13,
+				"editable": true
+			},
+			{
+				"text": "PrintWindowTitle",
+				"ref": 14,
+				"editable": true
+			},
+			{
+				"text": "ReportEditor",
+				"ref": 15,
+				"editable": true
+			},
+			{
+				"text": "LabelEditor",
+				"ref": 16,
+				"editable": true
+			},
+			{
+				"text": "  ` Special Functions Dialog",
+				"ref": 17,
+				"editable": true
+			},
+			{
+				"text": "SpecialFunctionsWindowTitle",
+				"ref": 18,
+				"editable": true
+			},
+			{
+				"text": "ChartEditor",
+				"ref": 19,
+				"editable": true
+			},
+			{
+				"text": "WordProcessor",
+				"ref": 20,
+				"editable": true
+			},
+			{
+				"text": "NoSpecialFunctions",
+				"ref": 21,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Shell_EN": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` General",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "About",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "  ` Open Table Dialog",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "Open Table",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "Select a Table...",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "  ` Administration Dialog",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "Administration",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "Password Editor",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "List Editor",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "Sequence Number Editor",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "Import Editor",
+				"ref": 11,
+				"editable": true
+			},
+			{
+				"text": "Export Editor",
+				"ref": 12,
+				"editable": true
+			},
+			{
+				"text": "Access denied.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "You are not authorized to access the Administration dialog.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Print Dialog",
+				"ref": 13,
+				"editable": true
+			},
+			{
+				"text": "Print",
+				"ref": 14,
+				"editable": true
+			},
+			{
+				"text": "Report Editor",
+				"ref": 15,
+				"editable": true
+			},
+			{
+				"text": "Label Editor",
+				"ref": 16,
+				"editable": true
+			},
+			{
+				"text": "  ` Special Functions Dialog",
+				"ref": 17,
+				"editable": true
+			},
+			{
+				"text": "Special Functions",
+				"ref": 18,
+				"editable": true
+			},
+			{
+				"text": "Chart Editor",
+				"ref": 19,
+				"editable": true
+			},
+			{
+				"text": "Word Processor",
+				"ref": 20,
+				"editable": true
+			},
+			{
+				"text": "No special functions are currently available.",
+				"ref": 21,
+				"editable": false
+			}
+		]
+	},
+	"Fnd_Shell_FR": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "  ` General",
+				"ref": 1,
+				"editable": true
+			},
+			{
+				"text": "A propos de",
+				"ref": 2,
+				"editable": true
+			},
+			{
+				"text": "  ` Open Table Dialog",
+				"ref": 3,
+				"editable": true
+			},
+			{
+				"text": "Ouvrir table",
+				"ref": 4,
+				"editable": true
+			},
+			{
+				"text": "Sélectionner une table...",
+				"ref": 5,
+				"editable": true
+			},
+			{
+				"text": "  ` Administration Dialog",
+				"ref": 6,
+				"editable": true
+			},
+			{
+				"text": "Administration",
+				"ref": 7,
+				"editable": true
+			},
+			{
+				"text": "Editeur de mots de passe",
+				"ref": 8,
+				"editable": true
+			},
+			{
+				"text": "Editeur d'énumérations",
+				"ref": 9,
+				"editable": true
+			},
+			{
+				"text": "Editeur des numéros de séquence",
+				"ref": 10,
+				"editable": true
+			},
+			{
+				"text": "Editeur d'import",
+				"ref": 11,
+				"editable": true
+			},
+			{
+				"text": "Editeur d'export",
+				"ref": 12,
+				"editable": true
+			},
+			{
+				"text": "Accès refusé.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Vous n'avez pas les autorisations nécessaires pour accéder au dialogue.",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "  ` Print Dialog",
+				"ref": 13,
+				"editable": true
+			},
+			{
+				"text": "Imprimer",
+				"ref": 14,
+				"editable": true
+			},
+			{
+				"text": "Editeur d'états rapides",
+				"ref": 15,
+				"editable": true
+			},
+			{
+				"text": "Editeur d'étiquettes",
+				"ref": 16,
+				"editable": true
+			},
+			{
+				"text": "  ` Special Functions Dialog",
+				"ref": 17,
+				"editable": true
+			},
+			{
+				"text": "Fonctions supplémentaires",
+				"ref": 18,
+				"editable": true
+			},
+			{
+				"text": "Editeur de graphe",
+				"ref": 19,
+				"editable": true
+			},
+			{
+				"text": "Traitement de texte",
+				"ref": 20,
+				"editable": true
+			},
+			{
+				"text": "No special functions are currently available.",
+				"ref": 21,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Art_FR": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Misc Labels",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "A propos de",
+				"ref": 2,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Version",
+				"ref": 3,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "À propos",
+				"ref": 4,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Foundation",
+				"ref": 5,
+				"editable": true,
+				"collapsed": true
+			},
+			{
+				"text": "Licence Foundation",
+				"ref": 6,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	},
+	"Fnd_Art": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Misc Labels",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "About",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Version",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "About tab",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Foundation tab",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Licence tab",
+				"ref": 0,
+				"editable": true
+			}
+		]
+	},
+	"Fnd_Art_EN": {
+		"lineHeight": 18,
+		"editable": true,
+		"items": [
+			{
+				"text": "  ` Misc Labels",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "About",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Version",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "About",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Foundation",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Foundation Licence",
+				"ref": 0,
+				"editable": true
+			}
+		]
+	}
+}

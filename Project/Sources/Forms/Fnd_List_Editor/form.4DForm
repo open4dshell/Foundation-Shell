@@ -1,0 +1,257 @@
+﻿{
+	"windowMinWidth": 460,
+	"windowMinHeight": 100,
+	"width": 500,
+	"height": 318,
+	"menuBar": "Fnd_Menu",
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onClick",
+		"onOutsideCall",
+		"onActivate",
+		"onCloseBox"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_List_Splitter_i": {
+					"type": "splitter",
+					"top": 18,
+					"left": 184,
+					"width": 5,
+					"height": 280,
+					"sizingY": "grow",
+					"borderStyle": "sunken",
+					"events": [
+						"onClick",
+						"onHeader",
+						"onPrintingBreak",
+						"onPrintingFooter",
+						"onDisplayDetail",
+						"onPrintingDetail"
+					]
+				},
+				"Fnd_List_ListOfLists_i": {
+					"type": "list",
+					"top": 43,
+					"left": 20,
+					"width": 145,
+					"height": 255,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"dataSource": "Form.listOfLists",
+					"enterable": false,
+					"scrollbarVertical": "visible",
+					"scrollbarHorizontal": "hidden",
+					"stroke": "#000000",
+					"fill": "#FFFFFF",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"borderStyle": "sunken",
+					"method": "ObjectMethods/Fnd_List_ListOfLists_i.4dm",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"Fnd_List_ListItems_i": {
+					"type": "list",
+					"top": 43,
+					"left": 205,
+					"width": 275,
+					"height": 215,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"dataSource": "Form.listItems",
+					"scrollbarVertical": "visible",
+					"scrollbarHorizontal": "hidden",
+					"dragging": "custom",
+					"dropping": "custom",
+					"stroke": "#000000",
+					"fill": "#FFFFFF",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"borderStyle": "sunken",
+					"method": "ObjectMethods/Fnd_List_ListItems_i.4dm",
+					"events": [
+						"onClick",
+						"onDoubleClick",
+						"onDrop",
+						"onDataChange"
+					]
+				},
+				"Fnd_List_AddButton_i": {
+					"type": "button",
+					"top": 278,
+					"left": 205,
+					"width": 62,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"text": "Add",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_List_AddButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_DeleteButton_i": {
+					"type": "button",
+					"top": 278,
+					"left": 277,
+					"width": 62,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"text": "Delete",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_List_DeleteButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_SortButton_i": {
+					"type": "button",
+					"top": 278,
+					"left": 349,
+					"width": 62,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"text": "Sort",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_List_SortButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_OffscreenButton_i": {
+					"type": "button",
+					"top": 382,
+					"left": 74,
+					"width": 90,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"shortcutKey": "[Enter]",
+					"text": "Trap Enter",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_OffscreenButton_i1": {
+					"type": "button",
+					"top": 404,
+					"left": 74,
+					"width": 90,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Trap Cmd-.",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_Label1_t": {
+					"type": "input",
+					"top": 19,
+					"left": 19,
+					"width": 148,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.label1",
+					"stroke": "#000000",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_List_Label2_t": {
+					"type": "input",
+					"top": 19,
+					"left": 206,
+					"width": 273,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.label2",
+					"stroke": "#000000",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_List_OffscreenButton_i5": {
+					"type": "button",
+					"top": 336,
+					"left": 74,
+					"width": 110,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"shortcutKey": "w",
+					"shortcutAccel": true,
+					"text": "Trap Cmd-W",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_List_OffscreenButton_i5.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_OffscreenButton_i2": {
+					"type": "button",
+					"top": 359,
+					"left": 74,
+					"width": 110,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	],
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	}
+}

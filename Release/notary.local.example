@@ -1,0 +1,6 @@
+# Copy to Release/notary.local (gitignored). KEY=value, no quotes.
+# The environment variables FND_NOTARY_APPLE_ID, FND_NOTARY_TEAM_ID and
+# FND_SIGN_IDENTITY override these. The password lives in the keychain.
+APPLE_ID=you@example.com
+TEAM_ID=ABCDE12345
+SIGN_IDENTITY=Developer ID Application: Your Name (ABCDE12345)

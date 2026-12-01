@@ -1,0 +1,1 @@
+<!--Fnd_Text_Init Does not require any parameters -->## Fnd\_Text\_InitFnd\_Text\_InitInitializes the state used by the text routines. Every Fnd\_Text method calls it, so it runs often and is safe to repeat.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

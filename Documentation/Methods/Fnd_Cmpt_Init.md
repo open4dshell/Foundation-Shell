@@ -1,0 +1,1 @@
+<!--Fnd_Cmpt_Init Does not require any parameters -->## Fnd\_Cmpt\_InitFnd\_Cmpt\_InitInitializes both the process and interprocess variables used by the Foundation compatibility routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

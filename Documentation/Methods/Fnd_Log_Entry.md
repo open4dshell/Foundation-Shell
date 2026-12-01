@@ -1,0 +1,1 @@
+<!--Fnd_Log_Entry Does not require any parameters -->## Fnd\_Log\_EntryFnd\_Log\_Entry // Build an accepted entry without modifying process selection; Null means suppressed. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

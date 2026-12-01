@@ -1,0 +1,262 @@
+{
+	"destination": "detailScreen",
+	"windowTitle": "About This Database",
+	"windowSizingX": "fixed",
+	"windowSizingY": "variable",
+	"markerHeader": 180,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onOutsideCall",
+		"onActivate",
+		"onCloseBox"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		{
+			"objects": {
+				"BG_Rectangle": {
+					"type": "rectangle",
+					"top": 0,
+					"left": 0,
+					"width": 284,
+					"height": 322,
+					"stroke": "#FFFFFF",
+					"sizingY": "grow"
+				},
+				"Fnd_Art_4DURLButton_i": {
+					"type": "button",
+					"top": 272,
+					"left": 91,
+					"width": 102,
+					"height": 40,
+					"focusable": false,
+					"icon": "/RESOURCES/Images/Powered.png",
+					"style": "custom",
+					"method": "ObjectMethods/Fnd_Art_4DURLButton_i.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move"
+				},
+				"pageTabs": {
+					"type": "tab",
+					"text": "Tab control",
+					"top": 11,
+					"left": 0,
+					"width": 284,
+					"height": 247,
+					"dataSourceTypeHint": "arrayText",
+					"action": "gotoPage",
+					"sizingY": "grow"
+				}
+			}
+		},
+		{
+			"objects": {
+				"Fnd_Art_DatabaseName_t": {
+					"type": "input",
+					"top": 36,
+					"left": 0,
+					"width": 284,
+					"height": 17,
+					"dataSource": "Form:C1466.Art_DatabaseName_t",
+					"textAlign": "center",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"fontTheme": "normal"
+				},
+				"Fnd_Art_DatabaseVersion_t": {
+					"type": "input",
+					"top": 58,
+					"left": 0,
+					"width": 284,
+					"height": 15,
+					"dataSource": "Form:C1466.Art_DatabaseVersion_t",
+					"textAlign": "center",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"Fnd_Art_DatabaseCopyright_t": {
+					"type": "input",
+					"top": 106,
+					"left": 0,
+					"width": 284,
+					"height": 15,
+					"dataSource": "Form:C1466.Art_DatabaseCopyright_t",
+					"textAlign": "center",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"Fnd_Art_OffscreenButton_i": {
+					"type": "button",
+					"top": 364,
+					"left": 0,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"shortcutKey": "[Enter]",
+					"text": "Trap Enter",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Art_OffscreenButton_i1": {
+					"type": "button",
+					"top": 412,
+					"left": 0,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutKey": "w",
+					"shortcutAccel": true,
+					"text": "Trap Cmd-W",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Art_DatabaseURL_t": {
+					"type": "input",
+					"top": 80,
+					"left": 1,
+					"width": 283,
+					"height": 15,
+					"dataSource": "Form:C1466.Art_DatabaseURL_t",
+					"stroke": "#0000FF",
+					"textAlign": "center",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional",
+					"textDecoration": "underline"
+				},
+				"Fnd_Art_URLButton_i": {
+					"type": "button",
+					"top": 79,
+					"left": 0,
+					"width": 284,
+					"height": 17,
+					"dataSource": "OK",
+					"display": false,
+					"method": "ObjectMethods/Fnd_Art_URLButton_i.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "custom",
+					"textDecoration": "underline"
+				},
+				"Fnd_Art_OffscreenButton_i2": {
+					"type": "button",
+					"top": 388,
+					"left": 0,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Trap Cmd-.",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"versionHistory": {
+					"type": "input",
+					"left": 10,
+					"top": 125,
+					"width": 250,
+					"height": 128,
+					"dataSource": "Form:C1466.Art_versionHistory",
+					"styledText": true,
+					"storeDefaultStyle": true,
+					"scrollbarVertical": "automatic",
+					"textAlign": "center",
+					"sizingY": "grow",
+					"enterable": false,
+					"focusable": true
+				}
+			}
+		},
+		{
+			"objects": {
+				"aboutFoundation": {
+					"type": "input",
+					"left": 10,
+					"top": 38,
+					"width": 250,
+					"height": 214,
+					"dataSource": "Form:C1466.aboutFoundation",
+					"fontTheme": "normal",
+					"styledText": true,
+					"storeDefaultStyle": true,
+					"scrollbarVertical": "automatic",
+					"textAlign": "center",
+					"sizingY": "grow",
+					"enterable": false
+				}
+			}
+		},
+		{
+			"objects": {
+				"MIT": {
+					"type": "input",
+					"left": 10,
+					"top": 38,
+					"width": 250,
+					"height": 214,
+					"dataSource": "Form:C1466.MIT",
+					"styledText": false,
+					"storeDefaultStyle": false,
+					"scrollbarVertical": "automatic",
+					"textAlign": "left",
+					"sizingY": "grow"
+				}
+			}
+		}
+	],
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"geometryStamp": 160,
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	},
+	"formSizeAnchor": "BG_Rectangle",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"windowMinHeight": 322
+}

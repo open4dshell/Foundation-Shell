@@ -1,0 +1,195 @@
+﻿{
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"formSizeAnchor": "Fnd_Sort_OKButton_i",
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"markerHeader": 500,
+	"markerBody": 520,
+	"markerBreak": 540,
+	"markerFooter": 560,
+	"events": [
+		"onLoad"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_Sort_Label_t": {
+					"type": "input",
+					"top": 22,
+					"left": 20,
+					"width": 48,
+					"height": 17,
+					"sizingX": "grow",
+					"dataSource": "Form.Label_t",
+					"textAlign": "right",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_Sort_FieldNames_at": {
+					"type": "dropdown",
+					"top": 20,
+					"left": 76,
+					"width": 165,
+					"height": 20,
+					"dataSource": "Form.Fields",
+					"dataSourceTypeHint": "object",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Sort_AscendingButton_i": {
+					"type": "radio",
+					"top": 64,
+					"left": 59,
+					"width": 142,
+					"height": 21,
+					"dataSource": "Form.ascending",
+					"shortcutKey": "1",
+					"shortcutAccel": true,
+					"text": "Ascending Order",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"radioGroup": "Group2",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Sort_DescendingButton_i": {
+					"type": "radio",
+					"top": 87,
+					"left": 59,
+					"width": 142,
+					"height": 21,
+					"dataSource": "Form.descending",
+					"shortcutKey": "2",
+					"shortcutAccel": true,
+					"text": "Descending Order",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"radioGroup": "Group2",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Sort_OKButton_i": {
+					"type": "button",
+					"top": 136,
+					"left": 172,
+					"width": 69,
+					"height": 20,
+					"action": "accept",
+					"shortcutKey": "[Enter]",
+					"text": "Sort",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"defaultButton": true,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Sort_CancelButton_i": {
+					"type": "button",
+					"top": 136,
+					"left": 91,
+					"width": 69,
+					"height": 20,
+					"action": "cancel",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Line1": {
+					"type": "line",
+					"top": 53,
+					"left": 19,
+					"width": 223,
+					"stroke": "#999999"
+				},
+				"Line2": {
+					"type": "line",
+					"top": 116,
+					"left": 19,
+					"width": 223,
+					"stroke": "#999999"
+				},
+				"Fnd_Sort_OffscreenButton_i1": {
+					"type": "button",
+					"top": 179,
+					"left": 0,
+					"width": 90,
+					"height": 20,
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick",
+						"onHeader",
+						"onPrintingBreak",
+						"onPrintingFooter",
+						"onDisplayDetail",
+						"onPrintingDetail"
+					]
+				},
+				"Fnd_Sort_OffscreenButton_i2": {
+					"type": "button",
+					"top": 201,
+					"left": 0,
+					"width": 90,
+					"height": 20,
+					"action": "accept",
+					"shortcutKey": "[Return]",
+					"text": "Trap Return",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick",
+						"onHeader",
+						"onPrintingBreak",
+						"onPrintingFooter",
+						"onDisplayDetail",
+						"onPrintingDetail"
+					]
+				}
+			},
+			"entryOrder": [
+				"Fnd_Sort_Label_t",
+				"Fnd_Sort_FieldNames_at",
+				"Group2",
+				"Fnd_Sort_AscendingButton_i",
+				"Fnd_Sort_DescendingButton_i",
+				"Fnd_Sort_OKButton_i",
+				"Fnd_Sort_CancelButton_i",
+				"Fnd_Sort_OffscreenButton_i1",
+				"Fnd_Sort_OffscreenButton_i2"
+			]
+		}
+	]
+}

@@ -1,0 +1,1 @@
+<!--Fnd_Dict_Init Does not require any parameters -->## Fnd\_Dict\_InitFnd\_Dict\_InitInitialises the dictionary module.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

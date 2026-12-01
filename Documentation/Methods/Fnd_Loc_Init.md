@@ -1,0 +1,1 @@
+<!--Fnd_Loc_Init Does not require any parameters -->## Fnd\_Loc\_InitFnd\_Loc\_InitMakes Storage.Fnd.Loc (the string cache and the language) and builds Fnd.Loc, the per-process state used by the localization routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

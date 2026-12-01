@@ -1,0 +1,1 @@
+<!--Fnd_Log_Timer Does not require any parameters -->## Fnd\_Log\_TimerFnd\_Log\_Timer // Poll active writers twice a second; never owns their buffers. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

@@ -1,0 +1,111 @@
+﻿{
+	"formSizeAnchor": "Fnd_Rec_OKButton_i",
+	"rightMargin": 19,
+	"bottomMargin": 20,
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_Rec_OKButton_i": {
+					"type": "button",
+					"top": 136,
+					"left": 435,
+					"width": 69,
+					"height": 20,
+					"action": "accept",
+					"text": "OK",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"defaultButton": true,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Rec_CancelButton_i": {
+					"type": "button",
+					"top": 136,
+					"left": 354,
+					"width": 69,
+					"height": 20,
+					"action": "cancel",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Rec_OffscreenButton_i": {
+					"type": "button",
+					"top": 180,
+					"left": 0,
+					"width": 110,
+					"height": 20,
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false
+				},
+				"Fnd_Rec_Formula_t": {
+					"type": "input",
+					"top": 50,
+					"left": 22,
+					"width": 479,
+					"height": 64,
+					"sizingX": "grow",
+					"dataSource": "Form.Formula_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fill": "#FFFFFF",
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"Fnd_Rec_Label_t": {
+					"type": "input",
+					"top": 17,
+					"left": 17,
+					"width": 492,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.Label_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				}
+			},
+			"entryOrder": [
+				"Fnd_Rec_OKButton_i",
+				"Fnd_Rec_CancelButton_i",
+				"Fnd_Rec_OffscreenButton_i",
+				"Fnd_Rec_Formula_t",
+				"Fnd_Rec_Label_t"
+			]
+		}
+	]
+}

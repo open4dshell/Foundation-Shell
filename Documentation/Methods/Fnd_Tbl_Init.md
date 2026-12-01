@@ -1,0 +1,1 @@
+<!--Fnd_Tbl_Init Does not require any parameters -->## Fnd\_Tbl\_InitFnd\_Tbl\_InitBuilds Storage.Fnd.Tbl, the shared table-access map of the Fnd\_Tbl routines.Method Type:    ProtectedAttributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

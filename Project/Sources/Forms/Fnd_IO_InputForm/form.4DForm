@@ -1,0 +1,234 @@
+﻿{
+	"destination": "detailScreen",
+	"rightMargin": 19,
+	"bottomMargin": 20,
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		{
+			"objects": {
+				"Form": {
+					"type": "button",
+					"top": 0,
+					"left": -1,
+					"width": 8,
+					"height": 12,
+					"fontFamily": ".SF NS Text",
+					"fontSize": 8,
+					"focusable": false,
+					"text": "F",
+					"iconFrames": 4,
+					"style": "custom",
+					"method": "ObjectMethods/Form.4dm",
+					"events": [
+						"onLoad",
+						"onClick"
+					]
+				},
+				"process": {
+					"type": "button",
+					"top": 0,
+					"left": 7,
+					"width": 8,
+					"height": 12,
+					"fontFamily": ".SF NS Text",
+					"fontSize": 8,
+					"focusable": false,
+					"text": "P",
+					"iconFrames": 4,
+					"style": "custom",
+					"method": "ObjectMethods/process.4dm",
+					"events": [
+						"onLoad",
+						"onClick"
+					]
+				},
+				"storage": {
+					"type": "button",
+					"top": 0,
+					"left": 15,
+					"width": 8,
+					"height": 12,
+					"fontFamily": ".SF NS Text",
+					"fontSize": 8,
+					"focusable": false,
+					"text": "S",
+					"iconFrames": 4,
+					"style": "custom",
+					"method": "ObjectMethods/storage.4dm",
+					"events": [
+						"onLoad",
+						"onClick"
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"Fnd_IO_CancelButton_i": {
+					"type": "button",
+					"top": 13,
+					"left": 24,
+					"width": 30,
+					"height": 28,
+					"sizingX": "move",
+					"sizingY": "move",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_IO_CancelButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_IO_OKButton_i": {
+					"type": "button",
+					"top": 13,
+					"left": 24,
+					"width": 30,
+					"height": 28,
+					"sizingX": "move",
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": "[Enter]",
+					"text": "Save",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"defaultButton": true,
+					"method": "ObjectMethods/Fnd_IO_OKButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_IO_FirstButton_i": {
+					"type": "pictureButton",
+					"top": 13,
+					"left": 24,
+					"width": 29,
+					"height": 22,
+					"sizingY": "move",
+					"action": "firstRecord",
+					"shortcutKey": "[up arrow]",
+					"shortcutAccel": true,
+					"rowCount": 3,
+					"picture": "/RESOURCES/Images/Fnd_IO_FirstRec.png",
+					"switchBackWhenReleased": true,
+					"useLastFrameAsDisabled": true,
+					"method": "ObjectMethods/Fnd_IO_FirstButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_IO_PrevButton_i": {
+					"type": "pictureButton",
+					"top": 13,
+					"left": 24,
+					"width": 28,
+					"height": 22,
+					"sizingY": "move",
+					"action": "previousRecord",
+					"shortcutKey": "[left arrow]",
+					"shortcutAccel": true,
+					"rowCount": 3,
+					"picture": "/RESOURCES/Images/Fnd_IO_PrevRec.png",
+					"switchBackWhenReleased": true,
+					"useLastFrameAsDisabled": true,
+					"method": "ObjectMethods/Fnd_IO_PrevButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_IO_NextButton_i": {
+					"type": "pictureButton",
+					"top": 13,
+					"left": 24,
+					"width": 28,
+					"height": 22,
+					"sizingY": "move",
+					"action": "nextRecord",
+					"shortcutKey": "[right arrow]",
+					"shortcutAccel": true,
+					"rowCount": 3,
+					"picture": "/RESOURCES/Images/Fnd_IO_NextRec.png",
+					"switchBackWhenReleased": true,
+					"useLastFrameAsDisabled": true,
+					"method": "ObjectMethods/Fnd_IO_NextButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_IO_LastButton_i": {
+					"type": "pictureButton",
+					"top": 13,
+					"left": 24,
+					"width": 28,
+					"height": 22,
+					"sizingY": "move",
+					"action": "lastRecord",
+					"shortcutKey": "[down arrow]",
+					"shortcutAccel": true,
+					"rowCount": 3,
+					"picture": "/RESOURCES/Images/Fnd_IO_LastRec.png",
+					"switchBackWhenReleased": true,
+					"useLastFrameAsDisabled": true,
+					"method": "ObjectMethods/Fnd_IO_LastButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_IO_EscButton_i": {
+					"type": "button",
+					"top": 13,
+					"left": 24,
+					"width": 10,
+					"height": 10,
+					"shortcutKey": "[Esc]",
+					"display": false,
+					"method": "ObjectMethods/Fnd_IO_EscButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_IO_CloseButton_i": {
+					"type": "button",
+					"top": 13,
+					"left": 24,
+					"width": 10,
+					"height": 10,
+					"shortcutKey": "w",
+					"shortcutAccel": true,
+					"display": false,
+					"method": "ObjectMethods/Fnd_IO_CloseButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_IO_HideThisPicture": {
+					"type": "picture",
+					"top": 0,
+					"left": 0,
+					"width": 70,
+					"height": 61,
+					"pictureFormat": "scaled",
+					"picture": "Images/Fnd_IO_HideThisPicture.png"
+				}
+			}
+		}
+	],
+	"geometryStamp": 1,
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	}
+}

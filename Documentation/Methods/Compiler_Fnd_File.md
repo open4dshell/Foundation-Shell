@@ -1,0 +1,1 @@
+<!--Compiler_Fnd_File Does not require any parameters -->## Compiler\_Fnd\_FileCompiler\_Fnd\_FileCompiler declarations for the Foundation File routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

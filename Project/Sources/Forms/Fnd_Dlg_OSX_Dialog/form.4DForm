@@ -1,0 +1,207 @@
+{
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"width": 500,
+	"height": 99,
+	"markerHeader": 500,
+	"markerBody": 520,
+	"markerBreak": 540,
+	"markerFooter": 560,
+	"events": [
+		"onLoad",
+		"onClick"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_Dlg_Text1_t": {
+					"type": "input",
+					"top": 17,
+					"left": 103,
+					"width": 372,
+					"height": 1259,
+					"dataSource": "Form.Text1_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fontWeight": "normal",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Dlg_OffscreenButton_i": {
+					"type": "button",
+					"top": 100,
+					"left": 0,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": "[Return]",
+					"text": "Trap Return",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Dlg_OffscreenButton_i1": {
+					"type": "button",
+					"top": 122,
+					"left": 0,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Dlg_Text2_t": {
+					"type": "input",
+					"top": 44,
+					"left": 103,
+					"width": 372,
+					"height": 1247,
+					"dataSource": "Form.Text2_t",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Dlg_OKButton_i": {
+					"type": "button",
+					"top": 59,
+					"left": 409,
+					"width": 69,
+					"height": 20,
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": "[Enter]",
+					"text": "OK",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"defaultButton": true,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Dlg_CancelButton_i": {
+					"type": "button",
+					"top": 59,
+					"left": 329,
+					"width": 69,
+					"height": 20,
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Dlg_OtherButton_i": {
+					"type": "button",
+					"top": 59,
+					"left": 105,
+					"width": 109,
+					"height": 20,
+					"sizingY": "move",
+					"action": "cancel",
+					"text": "Don’t Save",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Dlg_RequestValue_t": {
+					"type": "input",
+					"top": 21,
+					"left": 108,
+					"width": 368,
+					"height": 16,
+					"sizingY": "move",
+					"dataSource": "Form.RequestValue_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"borderStyle": "sunken",
+					"contextMenu": "none"
+				},
+				"Fnd_Dlg_IconPicture_pic": {
+					"type": "input",
+					"left": 23,
+					"top": 15,
+					"width": 66,
+					"height": 66,
+					"dataSourceTypeHint": "picture",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"borderStyle": "none",
+					"dataSource": "Form.IconPicture",
+					"pictureFormat": "scaled",
+					"fill": "transparent"
+				}
+			},
+			"entryOrder": [
+				"Fnd_Dlg_Text1_t",
+				"Fnd_Dlg_OffscreenButton_i",
+				"Fnd_Dlg_OffscreenButton_i1",
+				"Fnd_Dlg_Text2_t",
+				"Fnd_Dlg_OKButton_i",
+				"Fnd_Dlg_CancelButton_i",
+				"Fnd_Dlg_OtherButton_i",
+				"Fnd_Dlg_RequestValue_t",
+				"Fnd_Dlg_IconPicture_pic"
+			]
+		}
+	],
+	"geometryStamp": 52,
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {},
+			"Request": {
+				"visible": false,
+				"objects": [
+					"Fnd_Dlg_RequestValue_t"
+				]
+			}
+		}
+	}
+}

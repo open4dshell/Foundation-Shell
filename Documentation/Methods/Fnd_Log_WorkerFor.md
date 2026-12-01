@@ -1,0 +1,1 @@
+<!--Fnd_Log_WorkerFor Does not require any parameters -->## Fnd\_Log\_WorkerForFnd\_Log\_WorkerFor // Assign one writer to a canonical file path; first assignment owns aliases. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

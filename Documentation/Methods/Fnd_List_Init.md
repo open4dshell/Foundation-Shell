@@ -1,0 +1,1 @@
+<!--Fnd_List_Init Does not require any parameters -->## Fnd\_List\_InitFnd\_List\_InitBuilds Storage.Fnd.List (the session state) and Fnd.List (the process and editor state) used by the Fnd\_List routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

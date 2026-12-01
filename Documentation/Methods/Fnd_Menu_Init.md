@@ -1,0 +1,1 @@
+<!--Fnd_Menu_Init Does not require any parameters -->## Fnd\_Menu\_InitFnd\_Menu\_InitBuilds Storage.Fnd.Menu (the menu bar, shared by every process) and Fnd.Menu (the process state) used by the Fnd\_Menu routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

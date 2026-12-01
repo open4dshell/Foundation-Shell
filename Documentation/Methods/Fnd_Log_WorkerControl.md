@@ -1,0 +1,1 @@
+<!--Fnd_Log_WorkerControl Does not require any parameters -->## Fnd\_Log\_WorkerControlFnd\_Log\_WorkerControl // Drain buffers before closing handles; acknowledge stop then terminate this worker. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

@@ -1,0 +1,141 @@
+﻿{
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"width": 320,
+	"height": 110,
+	"markerHeader": 500,
+	"markerBody": 520,
+	"markerBreak": 540,
+	"markerFooter": 560,
+	"events": [
+		"onLoad",
+		"onOutsideCall",
+		"onMenuSelect"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_Dlg_MessageText_t": {
+					"type": "input",
+					"top": 5,
+					"left": 9,
+					"width": 300,
+					"height": 1009,
+					"dataSource": "Form.MessageText_t",
+					"stroke": "#000000",
+					"textAlign": "center",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"fontTheme": "normal"
+				},
+				"Fnd_Dlg_ProgThermo_i": {
+					"type": "progress",
+					"top": 35,
+					"left": 10,
+					"width": 300,
+					"height": 17,
+					"dataSource": "Form.ProgThermo_i",
+					"continuousExecution": false,
+					"min": 0,
+					"max": 300,
+					"graduationStep": 1,
+					"fontTheme": "additional",
+					"events": []
+				},
+				"Fnd_Dlg_CancelButton_i": {
+					"type": "button",
+					"top": 70,
+					"left": 126,
+					"width": 69,
+					"height": 20,
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Stop",
+					"stroke": "#000000",
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Dlg_EscapeButton_i": {
+					"type": "button",
+					"top": 114,
+					"left": 341,
+					"width": 110,
+					"height": 20,
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Picture2": {
+					"type": "picture",
+					"top": 0,
+					"left": 626,
+					"width": 320,
+					"height": 122,
+					"pictureFormat": "scaled",
+					"picture": "/SOURCES/Forms/Fnd_Dlg_MessageDialog/Images/Example.png"
+				},
+				"Text1": {
+					"type": "text",
+					"top": 106,
+					"left": 628,
+					"width": 316,
+					"height": 13,
+					"stroke": "#EE0000",
+					"textAlign": "center",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"text": "This is a picture of the 4D dialog we're trying to emulate."
+				},
+				"Static Picture1": {
+					"type": "picture",
+					"top": 184,
+					"left": 539,
+					"width": 495,
+					"height": 211,
+					"picture": "/SOURCES/Forms/Fnd_Dlg_MessageDialog/Images/Windows 10.png"
+				},
+				"Static Picture2": {
+					"type": "picture",
+					"top": 415,
+					"left": 531,
+					"width": 511,
+					"height": 181,
+					"picture": "/SOURCES/Forms/Fnd_Dlg_MessageDialog/Images/MacOS Modern.png"
+				},
+				"Static Picture3": {
+					"type": "picture",
+					"top": 590,
+					"left": 539,
+					"width": 495,
+					"height": 333,
+					"picture": "/SOURCES/Forms/Fnd_Dlg_MessageDialog/Images/Windows 10 Detailed.png"
+				}
+			}
+		}
+	],
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	}
+}

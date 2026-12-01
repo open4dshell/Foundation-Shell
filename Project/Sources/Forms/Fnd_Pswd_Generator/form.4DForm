@@ -1,0 +1,347 @@
+{
+	"windowTitle": "Password Generator",
+	"formSizeAnchor": "btn_ok",
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onClick",
+		"onDataChange",
+		"onValidate"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"input_password": {
+					"type": "input",
+					"top": 16,
+					"left": 20,
+					"width": 300,
+					"height": 24,
+					"dataSource": "Form.password",
+					"dataSourceTypeHint": "text",
+					"fontFamily": "System Font",
+					"fontSize": 14,
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"enterable": false,
+					"focusable": false
+				},
+				"label_strength": {
+					"type": "input",
+					"top": 46,
+					"left": 20,
+					"width": 300,
+					"height": 16,
+					"dataSource": "Form.strengthLabel",
+					"dataSourceTypeHint": "text",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none"
+				},
+				"label_type": {
+					"type": "input",
+					"top": 80,
+					"left": 20,
+					"width": 70,
+					"height": 16,
+					"dataSource": "Form.typeLabel",
+					"dataSourceTypeHint": "text",
+					"textAlign": "right",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none"
+				},
+				"dropdown_type": {
+					"type": "dropdown",
+					"top": 78,
+					"left": 98,
+					"width": 160,
+					"height": 22,
+					"dataSource": "Form.type",
+					"dataSourceTypeHint": "object",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"method": "ObjectMethods/dropdown_type.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_length": {
+					"type": "input",
+					"top": 112,
+					"left": 20,
+					"width": 70,
+					"height": 16,
+					"dataSource": "Form.lengthLabel",
+					"dataSourceTypeHint": "text",
+					"textAlign": "right",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none"
+				},
+				"input_length": {
+					"type": "input",
+					"top": 112,
+					"left": 98,
+					"width": 60,
+					"height": 16,
+					"dataSource": "Form.length",
+					"dataSourceTypeHint": "integer",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"method": "ObjectMethods/input_length.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"group_characters": {
+					"type": "groupBox",
+					"top": 146,
+					"left": 20,
+					"width": 300,
+					"height": 190,
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"text": "Characters Allowed"
+				},
+				"check_uppercase": {
+					"type": "checkbox",
+					"top": 172,
+					"left": 38,
+					"width": 268,
+					"height": 22,
+					"dataSource": "Form.useUppercase",
+					"dataSourceTypeHint": "boolean",
+					"text": "Uppercase Letters (A-Z)",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/check_uppercase.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"check_lowercase": {
+					"type": "checkbox",
+					"top": 197,
+					"left": 38,
+					"width": 268,
+					"height": 22,
+					"dataSource": "Form.useLowercase",
+					"dataSourceTypeHint": "boolean",
+					"text": "Lowercase Letters (a-z)",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/check_lowercase.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"check_numbers": {
+					"type": "checkbox",
+					"top": 222,
+					"left": 38,
+					"width": 268,
+					"height": 22,
+					"dataSource": "Form.useNumbers",
+					"dataSourceTypeHint": "boolean",
+					"text": "Numbers (0-9)",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/check_numbers.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"check_symbols": {
+					"type": "checkbox",
+					"top": 247,
+					"left": 38,
+					"width": 268,
+					"height": 22,
+					"dataSource": "Form.useSymbols",
+					"dataSourceTypeHint": "boolean",
+					"text": "! @ # $ % ^ & * ( ) - + = / \\ [ ] { } ?",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/check_symbols.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"check_custom": {
+					"type": "checkbox",
+					"top": 272,
+					"left": 38,
+					"width": 84,
+					"height": 22,
+					"dataSource": "Form.useCustom",
+					"dataSourceTypeHint": "boolean",
+					"text": "Custom:",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/check_custom.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"input_custom": {
+					"type": "input",
+					"top": 275,
+					"left": 130,
+					"width": 176,
+					"height": 16,
+					"dataSource": "Form.customCharacters",
+					"dataSourceTypeHint": "text",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"method": "ObjectMethods/input_custom.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"check_exclude": {
+					"type": "checkbox",
+					"top": 297,
+					"left": 38,
+					"width": 84,
+					"height": 22,
+					"dataSource": "Form.useExcluded",
+					"dataSourceTypeHint": "boolean",
+					"text": "Exclude:",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/check_exclude.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"input_exclude": {
+					"type": "input",
+					"top": 300,
+					"left": 130,
+					"width": 176,
+					"height": 16,
+					"dataSource": "Form.excludedCharacters",
+					"dataSourceTypeHint": "text",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"method": "ObjectMethods/input_exclude.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"btn_generate": {
+					"type": "button",
+					"top": 350,
+					"left": 20,
+					"width": 96,
+					"height": 22,
+					"text": "Generate",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false,
+					"method": "ObjectMethods/btn_generate.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_copy": {
+					"type": "button",
+					"top": 350,
+					"left": 124,
+					"width": 80,
+					"height": 22,
+					"text": "Copy",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false,
+					"method": "ObjectMethods/btn_copy.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_cancel": {
+					"type": "button",
+					"top": 392,
+					"left": 166,
+					"width": 74,
+					"height": 22,
+					"action": "cancel",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false
+				},
+				"btn_ok": {
+					"type": "button",
+					"top": 392,
+					"left": 248,
+					"width": 72,
+					"height": 22,
+					"action": "accept",
+					"shortcutKey": "[Enter]",
+					"text": "OK",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false,
+					"defaultButton": true
+				},
+				"btn_escape": {
+					"type": "button",
+					"top": 460,
+					"left": 0,
+					"width": 100,
+					"height": 20,
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false
+				}
+			}
+		}
+	]
+}

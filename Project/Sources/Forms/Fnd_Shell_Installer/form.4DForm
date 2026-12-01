@@ -1,0 +1,103 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"windowMinWidth": 620,
+	"windowMinHeight": 420,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"width": 620,
+	"height": 560,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"installerWeb": {
+					"type": "webArea",
+					"left": 0,
+					"top": 0,
+					"width": 620,
+					"height": 508,
+					"contextMenu": "automatic",
+					"webEngine": "embedded",
+					"sizingX": "grow",
+					"sizingY": "grow"
+				},
+				"OK": {
+					"type": "button",
+					"text": "Install",
+					"top": 522,
+					"left": 520,
+					"width": 80,
+					"height": 22,
+					"events": [
+						"onClick"
+					],
+					"defaultButton": true,
+					"method": "ObjectMethods/OK.4dm",
+					"sizingX": "move",
+					"sizingY": "move"
+				},
+				"Cancel": {
+					"type": "button",
+					"text": "Cancel",
+					"top": 522,
+					"left": 430,
+					"width": 80,
+					"height": 22,
+					"events": [],
+					"defaultButton": false,
+					"action": "cancel",
+					"sizingX": "move",
+					"sizingY": "move"
+				},
+				"readMore": {
+					"type": "button",
+					"text": "Read More",
+					"top": 522,
+					"left": 20,
+					"width": 88,
+					"height": 22,
+					"events": [
+						"onClick"
+					],
+					"defaultButton": false,
+					"sizingY": "move",
+					"method": "ObjectMethods/readMore.4dm"
+				},
+				"startFoundation": {
+					"type": "checkbox",
+					"text": "Start Foundation when this database opens",
+					"top": 524,
+					"left": 120,
+					"width": 300,
+					"height": 18,
+					"dataSource": "Form.startFoundation",
+					"dataSourceTypeHint": "boolean",
+					"events": [],
+					"visibility": "hidden",
+					"sizingY": "move"
+				}
+			}
+		}
+	],
+	"geometryStamp": 111,
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	}
+}

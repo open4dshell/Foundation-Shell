@@ -1,0 +1,1 @@
+<!--Fnd_Date_Init Does not require any parameters -->## Fnd\_Date\_InitFnd\_Date\_InitInitializes the state used by the Date routines. Every Fnd\_Date method that needs it calls it, so it runs often and is safe to repeat.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

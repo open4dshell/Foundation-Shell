@@ -1,0 +1,206 @@
+{
+	"windowTitle": "Manage Layouts",
+	"destination": "detailScreen",
+	"formSizeAnchor": "btn_done",
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"markerHeader": 15,
+	"markerBody": 330,
+	"markerBreak": 350,
+	"markerFooter": 370,
+	"events": [
+		"onLoad",
+		"onActivate",
+		"onCloseBox"
+	],
+	"method": "method.4dm",
+	"entryOrder": [],
+	"pages": [
+		{
+			"objects": {
+				"list_layouts": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.rows",
+					"top": 20,
+					"left": 20,
+					"width": 520,
+					"height": 270,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"movableRows": false,
+					"rowHeight": "17px",
+					"scrollbarHorizontal": "hidden",
+					"scrollbarVertical": "automatic",
+					"borderStyle": "sunken",
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"hideFocusRing": true,
+					"columns": [
+						{
+							"name": "col_tick",
+							"dataSource": "This.tick",
+							"dataSourceTypeHint": "boolean",
+							"controlType": "checkbox",
+							"width": 24,
+							"minWidth": 24,
+							"maxWidth": 24,
+							"enterable": true,
+							"method": "ObjectMethods/col_tick.4dm",
+							"events": [
+								"onDataChange"
+							],
+							"header": {
+								"name": "header_tick",
+								"text": ""
+							},
+							"footer": {
+								"name": "footer_tick"
+							}
+						},
+						{
+							"name": "col_table",
+							"dataSource": "This.table",
+							"dataSourceTypeHint": "text",
+							"width": 150,
+							"minWidth": 100,
+							"maxWidth": 32000,
+							"enterable": false,
+							"fontSize": 12,
+							"header": {
+								"name": "header_table",
+								"text": "Table",
+								"fontSize": 11
+							},
+							"footer": {
+								"name": "footer_table"
+							}
+						},
+						{
+							"name": "col_layout",
+							"dataSource": "This.layout",
+							"dataSourceTypeHint": "text",
+							"width": 220,
+							"minWidth": 120,
+							"maxWidth": 32000,
+							"enterable": false,
+							"fontSize": 12,
+							"header": {
+								"name": "header_layout",
+								"text": "Layout",
+								"fontSize": 11
+							},
+							"footer": {
+								"name": "footer_layout"
+							}
+						},
+						{
+							"name": "col_kind",
+							"dataSource": "This.kind",
+							"dataSourceTypeHint": "text",
+							"width": 70,
+							"minWidth": 60,
+							"maxWidth": 90,
+							"enterable": false,
+							"fontSize": 12,
+							"header": {
+								"name": "header_kind",
+								"text": "Kind",
+								"fontSize": 11
+							},
+							"footer": {
+								"name": "footer_kind"
+							}
+						}
+					]
+				},
+				"text_empty": {
+					"type": "text",
+					"text": "No saved layouts.",
+					"top": 146,
+					"left": 20,
+					"width": 520,
+					"height": 17,
+					"sizingX": "grow",
+					"textAlign": "center",
+					"stroke": "#808080",
+					"fontSize": 13,
+					"focusable": false,
+					"visibility": "hidden"
+				},
+				"btn_delete": {
+					"type": "button",
+					"text": "Delete…",
+					"top": 308,
+					"left": 396,
+					"width": 68,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "move",
+					"focusable": false,
+					"method": "ObjectMethods/btn_delete.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_done": {
+					"type": "button",
+					"text": "Done",
+					"top": 308,
+					"left": 472,
+					"width": 68,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "move",
+					"focusable": false,
+					"action": "accept",
+					"defaultButton": true,
+					"shortcutKey": "[Enter]"
+				},
+				"btn_trapReturn": {
+					"type": "button",
+					"text": "Trap Return",
+					"top": 352,
+					"left": 20,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": "[Return]",
+					"focusable": false
+				},
+				"btn_trapEscape": {
+					"type": "button",
+					"text": "Trap Escape",
+					"top": 374,
+					"left": 20,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"focusable": false
+				},
+				"btn_trapCancel": {
+					"type": "button",
+					"text": "Trap Cmd-.",
+					"top": 396,
+					"left": 20,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutAccel": true,
+					"shortcutKey": ".",
+					"focusable": false
+				}
+			}
+		},
+		{
+			"objects": {}
+		}
+	]
+}

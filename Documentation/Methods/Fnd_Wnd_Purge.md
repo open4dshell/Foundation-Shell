@@ -1,0 +1,1 @@
+<!--Fnd_Wnd_Purge Does not require any parameters -->## Fnd\_Wnd\_PurgeFnd\_Wnd\_PurgeRemoves from the window registry every entry whose window has closed or whose process has ended. Safe to call inside or outside a Use on the registry.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

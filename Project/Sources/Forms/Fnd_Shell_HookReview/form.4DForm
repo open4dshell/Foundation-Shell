@@ -1,0 +1,190 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"windowMinWidth": 900,
+	"windowMinHeight": 480,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"width": 1100,
+	"height": 720,
+	"events": [
+		"onLoad",
+		"onActivate"
+	],
+	"windowTitle": "",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"stateList": {
+					"type": "listbox",
+					"left": 0,
+					"top": 0,
+					"width": 360,
+					"height": 672,
+					"listboxType": "collection",
+					"dataSource": "Form.states",
+					"currentItemSource": "Form.current",
+					"currentItemPositionSource": "Form.index",
+					"events": [
+						"onDoubleClick",
+						"onSelectionChange"
+					],
+					"method": "ObjectMethods/stateList.4dm",
+					"showHeaders": true,
+					"showFooters": false,
+					"sizingX": "fixed",
+					"sizingY": "grow",
+					"scrollbarHorizontal": "hidden",
+					"sortable": false,
+					"movableRows": false,
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "20px",
+					"columns": [
+						{
+							"name": "colMethod",
+							"header": {
+								"name": "hdrMethod",
+								"text": "Method"
+							},
+							"dataSource": "This.name",
+							"width": 250,
+							"wordwrap": "none",
+							"enterable": false,
+							"resizable": true,
+							"footer": {
+								"name": "Footer1"
+							}
+						},
+						{
+							"name": "colStatus",
+							"header": {
+								"name": "hdrStatus",
+								"text": "Status"
+							},
+							"dataSource": "This.status",
+							"width": 95,
+							"wordwrap": "none",
+							"enterable": false,
+							"resizable": true,
+							"footer": {
+								"name": "Footer2"
+							}
+						}
+					]
+				},
+				"reviewWeb": {
+					"type": "webArea",
+					"left": 360,
+					"top": 0,
+					"width": 740,
+					"height": 672,
+					"contextMenu": "automatic",
+					"webEngine": "embedded",
+					"sizingX": "grow",
+					"sizingY": "grow"
+				},
+				"btnKeep": {
+					"type": "button",
+					"text": "Keep My Version",
+					"top": 686,
+					"left": 380,
+					"width": 120,
+					"height": 22,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnKeep.4dm",
+					"sizingX": "fixed",
+					"sizingY": "move"
+				},
+				"btnUpdate": {
+					"type": "button",
+					"text": "Update",
+					"top": 686,
+					"left": 510,
+					"width": 80,
+					"height": 22,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnUpdate.4dm",
+					"sizingX": "fixed",
+					"sizingY": "move"
+				},
+				"btnUpdateEdit": {
+					"type": "button",
+					"text": "Update and Edit",
+					"top": 686,
+					"left": 600,
+					"width": 120,
+					"height": 22,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnUpdateEdit.4dm",
+					"sizingX": "fixed",
+					"sizingY": "move"
+				},
+				"btnCancel": {
+					"type": "button",
+					"text": "Cancel",
+					"top": 686,
+					"left": 924,
+					"width": 68,
+					"height": 22,
+					"events": [],
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"sizingX": "move",
+					"sizingY": "move"
+				},
+				"btnOK": {
+					"type": "button",
+					"text": "OK",
+					"top": 686,
+					"left": 1012,
+					"width": 68,
+					"height": 22,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnOK.4dm",
+					"sizingX": "move",
+					"sizingY": "move",
+					"defaultButton": true
+				},
+				"btnOpenMethod": {
+					"type": "button",
+					"text": "Open",
+					"top": 686,
+					"left": 17,
+					"width": 68,
+					"height": 22,
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"method": "ObjectMethods/btnOpenMethod.4dm"
+				}
+			}
+		}
+	],
+	"geometryStamp": 38,
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	}
+}

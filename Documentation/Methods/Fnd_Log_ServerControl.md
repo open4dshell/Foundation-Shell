@@ -1,0 +1,1 @@
+<!--Fnd_Log_ServerControl Does not require any parameters -->## Fnd\_Log\_ServerControlFnd\_Log\_ServerControl // Forward client flush/close requests to server log owners. Attributes: Private, Server, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

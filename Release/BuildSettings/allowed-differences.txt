@@ -1,0 +1,4 @@
+# Lines that may differ between the four buildApp-<target>.4DSettings files.
+# One extended regular expression per line (grep -E), matched against a
+# differing line. Blank lines and lines starting with # are ignored.
+# Today the four files are identical, so there are no patterns.

@@ -1,0 +1,462 @@
+{
+	"windowTitle": "Preferences",
+	"destination": "detailScreen",
+	"formSizeAnchor": "btn_save",
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"markerHeader": 15,
+	"markerBody": 420,
+	"markerBreak": 440,
+	"markerFooter": 460,
+	"events": [
+		"onLoad",
+		"onActivate",
+		"onCloseBox"
+	],
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"input_filter": {
+					"type": "input",
+					"top": 54,
+					"left": 20,
+					"width": 300,
+					"height": 17,
+					"dataSource": "Form.filter",
+					"dataSourceTypeHint": "text",
+					"placeholder": "Filter by name",
+					"method": "ObjectMethods/input_filter.4dm",
+					"events": [
+						"onAfterEdit",
+						"onGettingFocus",
+						"onLosingFocus"
+					]
+				},
+				"list_preferences": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.preferences",
+					"currentItemSource": "Form.currentPreference",
+					"top": 84,
+					"left": 20,
+					"width": 620,
+					"height": 186,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"selectionMode": "single",
+					"showHeaders": true,
+					"movableRows": false,
+					"rowHeightAutoMin": "20px",
+					"rowHeightAutoMax": "20px",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"borderStyle": "sunken",
+					"method": "ObjectMethods/list_preferences.4dm",
+					"events": [
+						"onSelectionChange"
+					],
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"columns": [
+						{
+							"name": "col_name",
+							"dataSource": "This.name",
+							"dataSourceTypeHint": "text",
+							"width": 220,
+							"minWidth": 180,
+							"maxWidth": 32000,
+							"enterable": false,
+							"fontSize": 12,
+							"header": {
+								"name": "header_name",
+								"text": "Name",
+								"fontSize": 11
+							},
+							"footer": {
+								"name": "Footer1"
+							}
+						},
+						{
+							"name": "col_type",
+							"dataSource": "This.typeName",
+							"dataSourceTypeHint": "text",
+							"width": 80,
+							"minWidth": 70,
+							"maxWidth": 90,
+							"enterable": false,
+							"fontSize": 12,
+							"header": {
+								"name": "header_type",
+								"text": "Type",
+								"fontSize": 11
+							},
+							"footer": {
+								"name": "Footer2"
+							}
+						},
+						{
+							"name": "col_value",
+							"dataSource": "This.value",
+							"dataSourceTypeHint": "text",
+							"width": 240,
+							"minWidth": 200,
+							"maxWidth": 32000,
+							"enterable": false,
+							"fontSize": 12,
+							"header": {
+								"name": "header_value",
+								"text": "Value",
+								"fontSize": 11
+							},
+							"footer": {
+								"name": "Footer3"
+							}
+						},
+						{
+							"name": "col_scope",
+							"dataSource": "This.scopeName",
+							"dataSourceTypeHint": "text",
+							"width": 80,
+							"minWidth": 70,
+							"maxWidth": 90,
+							"enterable": false,
+							"fontSize": 12,
+							"header": {
+								"name": "header_scope",
+								"text": "Scope",
+								"fontSize": 11
+							},
+							"footer": {
+								"name": "Footer4"
+							}
+						}
+					]
+				},
+				"btn_delete": {
+					"type": "button",
+					"text": "Delete",
+					"top": 380,
+					"left": 396,
+					"width": 68,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "move",
+					"method": "ObjectMethods/btn_delete.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"btn_saveNow": {
+					"type": "button",
+					"text": "Apply",
+					"top": 380,
+					"left": 484,
+					"width": 68,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "move",
+					"method": "ObjectMethods/btn_saveNow.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"btn_cancel": {
+					"type": "button",
+					"text": "Cancel",
+					"top": 380,
+					"left": 20,
+					"width": 68,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutAccel": true,
+					"shortcutKey": ".",
+					"focusable": false
+				},
+				"btn_trapReturn": {
+					"type": "button",
+					"text": "Trap Return",
+					"top": 424,
+					"left": 20,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": "[Return]",
+					"method": "ObjectMethods/btn_trapReturn.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"btn_trapEscape": {
+					"type": "button",
+					"text": "Trap Escape",
+					"top": 446,
+					"left": 20,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"focusable": false
+				},
+				"btn_save": {
+					"type": "button",
+					"text": "Save",
+					"top": 380,
+					"left": 572,
+					"width": 68,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "move",
+					"action": "accept",
+					"defaultButton": true,
+					"method": "ObjectMethods/btn_save.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false,
+					"shortcutAccel": false,
+					"shortcutControl": false,
+					"shortcutShift": false,
+					"shortcutAlt": false,
+					"shortcutKey": "[Enter]"
+				}
+			}
+		},
+		{
+			"objects": {
+				"label_noSelection": {
+					"type": "text",
+					"text": "Select a preference to edit it.",
+					"top": 282,
+					"left": 20,
+					"width": 620,
+					"height": 20,
+					"sizingY": "move"
+				}
+			}
+		},
+		{
+			"objects": {
+				"label_valueText": {
+					"type": "text",
+					"text": "Value:",
+					"top": 290,
+					"left": 20,
+					"width": 120,
+					"height": 16,
+					"sizingY": "move",
+					"fontTheme": "normal"
+				},
+				"input_valueText": {
+					"type": "input",
+					"top": 310,
+					"left": 20,
+					"width": 620,
+					"height": 17,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"dataSource": "Form:C1466.editValue",
+					"dataSourceTypeHint": "text",
+					"method": "ObjectMethods/input_valueText.4dm",
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus"
+					]
+				},
+				"label_valueHint": {
+					"type": "text",
+					"text": "",
+					"top": 340,
+					"left": 20,
+					"width": 620,
+					"height": 16,
+					"sizingY": "move",
+					"fontSize": 11
+				}
+			}
+		},
+		{
+			"objects": {
+				"check_valueBool": {
+					"type": "checkbox",
+					"text": "True",
+					"top": 310,
+					"left": 20,
+					"width": 200,
+					"height": 25,
+					"sizingY": "move",
+					"dataSource": "Form:C1466.editBool",
+					"dataSourceTypeHint": "boolean",
+					"method": "ObjectMethods/check_valueBool.4dm",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"input_valueObject": {
+					"type": "input",
+					"top": 281,
+					"left": 20,
+					"width": 603,
+					"height": 81,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"multiline": "yes",
+					"scrollbarVertical": "automatic",
+					"dataSource": "Form:C1466.editObject",
+					"dataSourceTypeHint": "text",
+					"method": "ObjectMethods/input_valueObject.4dm",
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus"
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"input_windowTop": {
+					"type": "input",
+					"left": 265,
+					"top": 290,
+					"width": 75,
+					"height": 17,
+					"dataSource": "Form:C1466.windowTop",
+					"dataSourceTypeHint": "integer",
+					"sizingY": "move",
+					"method": "ObjectMethods/input_windowTop.4dm",
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus"
+					]
+				},
+				"input_windowBottom": {
+					"type": "input",
+					"left": 265,
+					"top": 344,
+					"width": 75,
+					"height": 17,
+					"dataSource": "Form:C1466.windowBottom",
+					"dataSourceTypeHint": "integer",
+					"sizingY": "move",
+					"method": "ObjectMethods/input_windowBottom.4dm",
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus"
+					]
+				},
+				"input_windowLeft": {
+					"type": "input",
+					"left": 189,
+					"top": 318,
+					"width": 75,
+					"height": 17,
+					"dataSource": "Form:C1466.windowLeft",
+					"dataSourceTypeHint": "integer",
+					"sizingY": "move",
+					"method": "ObjectMethods/input_windowLeft.4dm",
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus"
+					]
+				},
+				"input_windowRight": {
+					"type": "input",
+					"left": 340,
+					"top": 318,
+					"width": 75,
+					"height": 17,
+					"dataSource": "Form:C1466.windowRight",
+					"dataSourceTypeHint": "integer",
+					"sizingY": "move",
+					"method": "ObjectMethods/input_windowRight.4dm",
+					"events": [
+						"onDataChange",
+						"onGettingFocus",
+						"onLosingFocus"
+					]
+				},
+				"label_windowTop": {
+					"type": "text",
+					"text": "Top:",
+					"top": 290,
+					"left": 135,
+					"width": 120,
+					"height": 16,
+					"sizingY": "move",
+					"fontTheme": "normal",
+					"textAlign": "right"
+				},
+				"label_windowLeft": {
+					"type": "text",
+					"text": "Left:",
+					"top": 319,
+					"left": 59,
+					"width": 120,
+					"height": 16,
+					"sizingY": "move",
+					"fontTheme": "normal",
+					"textAlign": "right"
+				},
+				"label_windowBottom": {
+					"type": "text",
+					"text": "Bottom:",
+					"top": 345,
+					"left": 135,
+					"width": 120,
+					"height": 16,
+					"sizingY": "move",
+					"fontTheme": "normal",
+					"textAlign": "right"
+				},
+				"label_windowRight": {
+					"type": "text",
+					"text": "Right:",
+					"top": 318,
+					"left": 425,
+					"width": 120,
+					"height": 16,
+					"sizingY": "move",
+					"fontTheme": "normal",
+					"textAlign": "left"
+				}
+			},
+			"entryOrder": [
+				"input_windowLeft",
+				"input_windowTop",
+				"input_windowRight",
+				"input_windowBottom"
+			]
+		}
+	],
+	"entryOrder": [],
+	"geometryStamp": 96,
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	}
+}

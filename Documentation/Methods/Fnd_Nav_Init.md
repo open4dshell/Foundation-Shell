@@ -1,0 +1,1 @@
+<!--Fnd_Nav_Init Does not require any parameters -->## Fnd\_Nav\_InitFnd\_Nav\_InitBuilds Storage.Fnd.Nav (the palette's buttons, shared by every process) and Fnd.Nav (the label texts the palette form binds to) used by the Fnd\_Nav routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

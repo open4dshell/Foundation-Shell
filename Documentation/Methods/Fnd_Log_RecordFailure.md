@@ -1,0 +1,1 @@
+<!--Fnd_Log_RecordFailure Does not require any parameters -->## Fnd\_Log\_RecordFailureFnd\_Log\_RecordFailure // Preserve failed record entries centrally and alert only in an interpreted host. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

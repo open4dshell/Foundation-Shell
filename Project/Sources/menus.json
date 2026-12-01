@@ -1,0 +1,426 @@
+﻿{
+	"bars": [
+		{
+			"id": 1,
+			"name": "Bar N°1",
+			"items": [
+				{
+					"link": 32001
+				},
+				{
+					"link": 32002
+				},
+				{
+					"link": 32003
+				}
+			]
+		},
+		{
+			"id": 2,
+			"name": "Fnd_Menu",
+			"items": [
+				{
+					"link": 32000
+				},
+				{
+					"link": 32004
+				},
+				{
+					"link": 32005
+				},
+				{
+					"link": 32006
+				},
+				{
+					"link": 32007
+				},
+				{
+					"link": 32008
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"link": 32001,
+			"title": ":xliff:CommonMenuFile",
+			"items": [
+				{
+					"title": ":xliff:CommonMenuItemQuit",
+					"shortcutAccel": true,
+					"shortcutKey": "Q",
+					"action": "quit"
+				}
+			]
+		},
+		{
+			"link": 32002,
+			"title": ":xliff:CommonMenuEdit",
+			"items": [
+				{
+					"title": ":xliff:CommonMenuItemUndo",
+					"shortcutAccel": true,
+					"shortcutKey": "Z",
+					"action": "undo"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true
+				},
+				{
+					"title": ":xliff:CommonMenuItemCut",
+					"shortcutAccel": true,
+					"shortcutKey": "X",
+					"action": "cut"
+				},
+				{
+					"title": ":xliff:CommonMenuItemCopy",
+					"shortcutAccel": true,
+					"shortcutKey": "C",
+					"action": "copy"
+				},
+				{
+					"title": ":xliff:CommonMenuItemPaste",
+					"shortcutAccel": true,
+					"shortcutKey": "V",
+					"action": "paste"
+				},
+				{
+					"title": ":xliff:CommonMenuItemClear",
+					"action": "clear"
+				},
+				{
+					"title": ":xliff:CommonMenuItemSelectAll",
+					"shortcutAccel": true,
+					"shortcutKey": "A",
+					"action": "selectAll"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true
+				},
+				{
+					"title": ":xliff:CommonMenuItemShowClipboard",
+					"action": "showClipboard"
+				}
+			]
+		},
+		{
+			"link": 32003,
+			"title": ":xliff:CommonMenuMode",
+			"items": [
+				{
+					"title": ":xliff:CommonMenuItemDesign",
+					"shortcutAccel": true,
+					"shortcutKey": "D",
+					"action": "design"
+				}
+			]
+		},
+		{
+			"link": 32005,
+			"title": ":18723,4",
+			"items": [
+				{
+					"title": "New Record",
+					"method": "Fnd_Menu_NewRecord",
+					"shortcutAccel": true,
+					"shortcutKey": "N"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": "Modify Records...",
+					"method": "Fnd_Menu_ModifyRecords"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": "Delete Subset",
+					"method": "Fnd_Menu_Delete"
+				}
+			]
+		},
+		{
+			"link": 32006,
+			"title": ":18723,5",
+			"items": [
+				{
+					"title": "Show All",
+					"method": "Fnd_Menu_ShowAll",
+					"shortcutAccel": true,
+					"shortcutKey": "G"
+				},
+				{
+					"title": "Show Subset",
+					"method": "Fnd_Menu_ShowSubset",
+					"shortcutAccel": true,
+					"shortcutKey": "H"
+				},
+				{
+					"title": "Omit Subset",
+					"method": "Fnd_Menu_OmitSubset"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": "Find...",
+					"method": "Fnd_Menu_Find",
+					"shortcutAccel": true,
+					"shortcutKey": "F"
+				},
+				{
+					"title": "Query Editor...",
+					"method": "Fnd_Menu_QueryEditor",
+					"shortcutAccel": true,
+					"shortcutKey": "E"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": "Sort...",
+					"method": "Fnd_Menu_Sort",
+					"shortcutAccel": true,
+					"shortcutKey": "T"
+				},
+				{
+					"title": "Sort Order Editor...",
+					"method": "Fnd_Menu_SortOrderEditor"
+				}
+			]
+		},
+		{
+			"link": 32004,
+			"title": ":18723,3",
+			"items": [
+				{
+					"title": ":131,18",
+					"shortcutAccel": true,
+					"shortcutKey": "Z",
+					"action": "undo"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": ":131,20",
+					"shortcutAccel": true,
+					"shortcutKey": "X",
+					"action": "cut"
+				},
+				{
+					"title": ":131,21",
+					"shortcutAccel": true,
+					"shortcutKey": "C",
+					"action": "copy"
+				},
+				{
+					"title": ":131,22",
+					"shortcutAccel": true,
+					"shortcutKey": "V",
+					"action": "paste"
+				},
+				{
+					"title": ":131,23",
+					"action": "clear"
+				},
+				{
+					"title": ":131,24",
+					"shortcutAccel": true,
+					"shortcutKey": "A",
+					"action": "selectAll"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": ":131,25",
+					"action": "showClipboard"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": "Preferences...",
+					"method": "Fnd_Menu_Preferences",
+					"action": "databaseSettings"
+				}
+			]
+		},
+		{
+			"link": 32000,
+			"title": ":18723,2",
+			"items": [
+				{
+					"title": "Open Table...",
+					"method": "Fnd_Menu_OpenTable",
+					"shortcutAccel": true,
+					"shortcutKey": "O"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": "Administration...",
+					"method": "Fnd_Menu_Administration"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": "Print...",
+					"method": "Fnd_Menu_Print",
+					"shortcutAccel": true,
+					"shortcutKey": "P"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": ":131,30",
+					"method": "Fnd_Menu_Quit",
+					"shortcutAccel": true,
+					"shortcutKey": "Q",
+					"action": "quit"
+				}
+			]
+		},
+		{
+			"link": 32007,
+			"title": ":18723,6",
+			"items": [
+				{
+					"title": "Navigation Palette",
+					"method": "Fnd_Menu_NavPalette"
+				},
+				{
+					"title": "(-",
+					"isSeparator": true,
+					"enabled": false
+				},
+				{
+					"title": "Special Functions",
+					"method": "Fnd_Menu_SpecialFunctions"
+				}
+			]
+		},
+		{
+			"link": 32008,
+			"title": ":18723,7",
+			"items": [
+				{
+					"title": "Window 1",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 2",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 3",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 4",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 5",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 6",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 7",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 8",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 9",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 10",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 11",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 12",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 13",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 14",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 15",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 16",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 17",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 18",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 19",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Window 20",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "-",
+					"method": "Fnd_Menu_WindowItem"
+				},
+				{
+					"title": "Close All Windows",
+					"method": "Fnd_Menu_WindowItem"
+				}
+			]
+		}
+	]
+}

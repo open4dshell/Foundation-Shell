@@ -1,0 +1,283 @@
+{
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"width": 600,
+	"height": 210,
+	"markerHeader": 500,
+	"markerBody": 520,
+	"markerBreak": 540,
+	"markerFooter": 560,
+	"events": [
+		"onLoad",
+		"onResize"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_Find_SearchString_t": {
+					"type": "input",
+					"top": 46,
+					"left": 427,
+					"width": 151,
+					"height": 16,
+					"dataSource": "Form.SearchString_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fill": "#FFFFFF",
+					"borderStyle": "sunken",
+					"contextMenu": "none"
+				},
+				"Fnd_Find_AllRadioButton_i": {
+					"type": "radio",
+					"top": 93,
+					"left": 97,
+					"width": 150,
+					"height": 21,
+					"dataSource": "Form.all",
+					"shortcutKey": "1",
+					"shortcutAccel": true,
+					"text": "Search All Records",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"radioGroup": "Group4"
+				},
+				"Fnd_Find_SelectionRadioButton_i": {
+					"type": "radio",
+					"top": 93,
+					"left": 349,
+					"width": 136,
+					"height": 21,
+					"sizingY": "grow",
+					"dataSource": "Form.selection",
+					"shortcutKey": "2",
+					"shortcutAccel": true,
+					"text": "Search Selection",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"radioGroup": "Group4"
+				},
+				"Fnd_Find_AddRadioButton_i": {
+					"type": "radio",
+					"top": 117,
+					"left": 97,
+					"width": 136,
+					"height": 21,
+					"dataSource": "Form.add",
+					"shortcutKey": "3",
+					"shortcutAccel": true,
+					"text": "Add to Selection",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"radioGroup": "Group4"
+				},
+				"Fnd_Find_OmitRadioButton_i": {
+					"type": "radio",
+					"top": 117,
+					"left": 349,
+					"width": 162,
+					"height": 21,
+					"sizingY": "grow",
+					"dataSource": "Form.omit",
+					"shortcutKey": "4",
+					"shortcutAccel": true,
+					"text": "Omit From Selection",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"radioGroup": "Group4"
+				},
+				"Fnd_Find_OKButton_i": {
+					"type": "button",
+					"top": 170,
+					"left": 511,
+					"width": 69,
+					"height": 20,
+					"sizingX": "move",
+					"action": "accept",
+					"shortcutKey": "[Enter]",
+					"text": "Find",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"defaultButton": true,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Find_EditorButton_i": {
+					"type": "button",
+					"top": 170,
+					"left": 20,
+					"width": 129,
+					"height": 20,
+					"action": "accept",
+					"method": "ObjectMethods/Fnd_Find_EditorButton_i.4dm",
+					"text": "Query Editor...",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Find_CancelButton_i": {
+					"type": "button",
+					"top": 170,
+					"left": 430,
+					"width": 69,
+					"height": 20,
+					"sizingX": "move",
+					"action": "cancel",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Find_OffscreenButton_i": {
+					"type": "button",
+					"top": 212,
+					"left": 0,
+					"width": 90,
+					"height": 20,
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick",
+						"onHeader",
+						"onPrintingBreak",
+						"onPrintingFooter",
+						"onDisplayDetail",
+						"onPrintingDetail"
+					]
+				},
+				"Fnd_Find_OffscreenButton_i1": {
+					"type": "button",
+					"top": 234,
+					"left": 0,
+					"width": 90,
+					"height": 20,
+					"action": "accept",
+					"shortcutKey": "[Return]",
+					"text": "Trap Return",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick",
+						"onHeader",
+						"onPrintingBreak",
+						"onPrintingFooter",
+						"onDisplayDetail",
+						"onPrintingDetail"
+					]
+				},
+				"Fnd_Find_FieldNames_at": {
+					"type": "dropdown",
+					"top": 44,
+					"left": 20,
+					"width": 195,
+					"height": 20,
+					"dataSource": "Form.Fields",
+					"dataSourceTypeHint": "object",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"method": "ObjectMethods/Fnd_Find_FieldNames_at.4dm",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"Fnd_Find_OperatorStrs_at": {
+					"type": "dropdown",
+					"top": 44,
+					"left": 236,
+					"width": 178,
+					"height": 20,
+					"dataSource": "Form.Operators",
+					"dataSourceTypeHint": "object",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"method": "ObjectMethods/Fnd_Find_OperatorStrs_at.4dm",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"Fnd_Find_Line1": {
+					"type": "line",
+					"top": 79,
+					"left": 20,
+					"width": 560,
+					"sizingX": "grow",
+					"stroke": "#999999",
+					"height": 1
+				},
+				"Fnd_Find_Line2": {
+					"type": "line",
+					"top": 149,
+					"left": 20,
+					"width": 560,
+					"sizingX": "grow",
+					"stroke": "#999999",
+					"height": 1
+				},
+				"Fnd_Find_Label_t": {
+					"type": "input",
+					"top": 17,
+					"left": 17,
+					"width": 462,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.Label_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				}
+			},
+			"entryOrder": [
+				"Fnd_Find_SearchString_t",
+				"Group4",
+				"Fnd_Find_AllRadioButton_i",
+				"Fnd_Find_SelectionRadioButton_i",
+				"Fnd_Find_AddRadioButton_i",
+				"Fnd_Find_OmitRadioButton_i",
+				"Fnd_Find_OKButton_i",
+				"Fnd_Find_EditorButton_i",
+				"Fnd_Find_CancelButton_i",
+				"Fnd_Find_OffscreenButton_i",
+				"Fnd_Find_OffscreenButton_i1",
+				"Fnd_Find_FieldNames_at",
+				"Fnd_Find_OperatorStrs_at",
+				"Fnd_Find_Label_t"
+			]
+		}
+	],
+	"geometryStamp": 56,
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	}
+}

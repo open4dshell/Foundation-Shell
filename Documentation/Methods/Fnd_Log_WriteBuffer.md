@@ -1,0 +1,1 @@
+<!--Fnd_Log_WriteBuffer Does not require any parameters -->## Fnd\_Log\_WriteBufferFnd\_Log\_WriteBuffer // Write one batch using the repaired Foundation physical writer or ORDA record sink. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

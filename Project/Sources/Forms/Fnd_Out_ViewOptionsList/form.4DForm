@@ -1,0 +1,1071 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowTitle": "View Options",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "variable",
+	"windowMinWidth": 300,
+	"windowMinHeight": 300,
+	"windowMaxWidth": 300,
+	"windowMaxHeight": 32767,
+	"formSizeAnchor": "sizeMarker",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad",
+		"onActivate",
+		"onDeactivate",
+		"onCloseBox",
+		"onUnload"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		{
+			"objects": {
+				"Group Box1": {
+					"type": "groupBox",
+					"text": "Columns",
+					"top": 234,
+					"left": 10,
+					"width": 280,
+					"height": 345,
+					"sizingY": "grow"
+				},
+				"Group Box": {
+					"type": "groupBox",
+					"text": "Appearance",
+					"top": 38,
+					"left": 10,
+					"width": 280,
+					"height": 189
+				},
+				"sizeMarker": {
+					"type": "rectangle",
+					"top": 605,
+					"left": 284,
+					"width": 16,
+					"height": 17,
+					"stroke": "#ff0000",
+					"fill": "#ffff00",
+					"strokeWidth": 3,
+					"sizingX": "move",
+					"sizingY": "move",
+					"visibility": "hidden"
+				},
+				"label_layout": {
+					"type": "text",
+					"text": "Layout:",
+					"top": 14,
+					"left": 20,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"dropdown_layout": {
+					"type": "dropdown",
+					"top": 12,
+					"left": 84,
+					"width": 196,
+					"height": 19,
+					"dataSource": "Form:C1466.layoutChoice",
+					"dataSourceTypeHint": "object"
+				},
+				"btn_layout": {
+					"type": "button",
+					"display": false,
+					"top": 12,
+					"left": 84,
+					"width": 196,
+					"height": 19,
+					"method": "ObjectMethods/btn_layout.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_font": {
+					"type": "text",
+					"text": "Font:",
+					"top": 54,
+					"left": 20,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"dropdown_font": {
+					"type": "dropdown",
+					"top": 52,
+					"left": 84,
+					"width": 196,
+					"height": 19,
+					"dataSource": "Form:C1466.fontChoice",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/dropdown_font.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_textSize": {
+					"type": "text",
+					"text": "Text size:",
+					"top": 82,
+					"left": 20,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"dropdown_textSize": {
+					"type": "dropdown",
+					"top": 80,
+					"left": 84,
+					"width": 100,
+					"height": 19,
+					"dataSource": "Form:C1466.textSizeChoice",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/dropdown_textSize.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_rowHeight": {
+					"type": "text",
+					"text": "Row height:",
+					"top": 110,
+					"left": 20,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"dropdown_rowHeight": {
+					"type": "dropdown",
+					"top": 108,
+					"left": 84,
+					"width": 100,
+					"height": 19,
+					"dataSource": "Form:C1466.rowHeightChoice",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/dropdown_rowHeight.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"input_rowPixels": {
+					"type": "input",
+					"top": 109,
+					"left": 192,
+					"width": 40,
+					"height": 17,
+					"dataSource": "Form:C1466.rowPixels",
+					"dataSourceTypeHint": "integer",
+					"textAlign": "right",
+					"numberFormat": "###0;;",
+					"placeholder": "auto",
+					"contextMenu": "none",
+					"method": "ObjectMethods/input_rowPixels.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"label_rowPixels": {
+					"type": "text",
+					"text": "pixels",
+					"top": 111,
+					"left": 236,
+					"width": 44,
+					"height": 13,
+					"textAlign": "left",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"label_vAlign": {
+					"type": "text",
+					"text": "Align:",
+					"top": 138,
+					"left": 20,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"dropdown_vAlign": {
+					"type": "dropdown",
+					"top": 136,
+					"left": 84,
+					"width": 100,
+					"height": 19,
+					"dataSource": "Form:C1466.vAlignChoice",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/dropdown_vAlign.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_fill": {
+					"type": "text",
+					"text": "Background:",
+					"top": 166,
+					"left": 48,
+					"width": 68,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"rect_fill": {
+					"type": "rectangle",
+					"top": 164,
+					"left": 124,
+					"width": 32,
+					"height": 17,
+					"stroke": "#808080",
+					"fill": "#ffffff",
+					"strokeWidth": 1
+				},
+				"btn_fill": {
+					"type": "button",
+					"top": 164,
+					"left": 124,
+					"width": 32,
+					"height": 17,
+					"display": false,
+					"focusable": false,
+					"method": "ObjectMethods/btn_fill.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_altFill": {
+					"type": "text",
+					"text": "Alternate:",
+					"top": 166,
+					"left": 164,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"rect_altFill": {
+					"type": "rectangle",
+					"top": 164,
+					"left": 228,
+					"width": 32,
+					"height": 17,
+					"stroke": "#808080",
+					"fill": "#ffffff",
+					"strokeWidth": 1
+				},
+				"btn_altFill": {
+					"type": "button",
+					"top": 164,
+					"left": 228,
+					"width": 32,
+					"height": 17,
+					"display": false,
+					"focusable": false,
+					"method": "ObjectMethods/btn_altFill.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_visualDefault": {
+					"type": "button",
+					"text": "Save",
+					"top": 190,
+					"left": 209,
+					"width": 56,
+					"height": 19,
+					"method": "ObjectMethods/btn_visualDefault.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"lb_columns": {
+					"type": "listbox",
+					"listboxType": "array",
+					"top": 250,
+					"left": 20,
+					"width": 260,
+					"height": 320,
+					"sizingY": "grow",
+					"selectionMode": "single",
+					"hideSystemHighlight": false,
+					"hideFocusRing": true,
+					"showHeaders": false,
+					"showFooters": false,
+					"rowHeight": "17px",
+					"movableRows": false,
+					"scrollbarHorizontal": "hidden",
+					"scrollbarVertical": "automatic",
+					"borderStyle": "none",
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"method": "ObjectMethods/lb_columns.4dm",
+					"events": [
+						"onSelectionChange",
+						"onExpand",
+						"onCollapse"
+					],
+					"staticColumnCount": 1,
+					"alternateFill": "automaticAlternate",
+					"fontSize": 9,
+					"columns": [
+						{
+							"name": "col_section",
+							"dataSourceTypeHint": "text",
+							"width": 197,
+							"enterable": false,
+							"header": {
+								"name": "hdr_section"
+							},
+							"fontTheme": "normal",
+							"styledText": true,
+							"fontSize": 0,
+							"minWidth": 197
+						},
+						{
+							"name": "col_name",
+							"dataSourceTypeHint": "text",
+							"width": 197,
+							"enterable": false,
+							"header": {
+								"name": "hdr_name"
+							},
+							"footer": {
+								"name": "ftr_name"
+							},
+							"fontTheme": "normal",
+							"styledText": true,
+							"fontSize": 0,
+							"minWidth": 197,
+							"visibility": "hidden"
+						},
+						{
+							"name": "col_visible",
+							"dataSourceTypeHint": "boolean",
+							"controlType": "checkbox",
+							"width": 24,
+							"enterable": true,
+							"method": "ObjectMethods/col_visible.4dm",
+							"events": [
+								"onDataChange"
+							],
+							"header": {
+								"name": "hdr_visible"
+							},
+							"footer": {
+								"name": "ftr_visible"
+							},
+							"minWidth": 24,
+							"maxWidth": 24,
+							"fontTheme": "normal",
+							"fontSize": 0
+						},
+						{
+							"name": "col_offer",
+							"dataSourceTypeHint": "boolean",
+							"controlType": "checkbox",
+							"width": 24,
+							"enterable": true,
+							"method": "ObjectMethods/col_offer.4dm",
+							"events": [
+								"onDataChange"
+							],
+							"header": {
+								"name": "hdr_offer"
+							},
+							"footer": {
+								"name": "ftr_offer"
+							},
+							"minWidth": 24,
+							"maxWidth": 24,
+							"fontTheme": "normal",
+							"fontSize": 0
+						},
+						{
+							"name": "col_style",
+							"dataSourceTypeHint": "integer",
+							"width": 10,
+							"enterable": false,
+							"visibility": "hidden",
+							"header": {
+								"name": "hdr_style"
+							}
+						}
+					]
+				},
+				"btn_reset": {
+					"type": "button",
+					"text": "Reset to Standard",
+					"top": 588,
+					"left": 20,
+					"width": 120,
+					"height": 19,
+					"sizingY": "move",
+					"focusable": false,
+					"method": "ObjectMethods/btn_reset.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_options": {
+					"type": "button",
+					"text": "Advanced",
+					"top": 588,
+					"left": 155,
+					"width": 125,
+					"height": 19,
+					"sizingY": "move",
+					"focusable": false,
+					"method": "ObjectMethods/btn_options.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_visualReset": {
+					"type": "button",
+					"text": "Reset",
+					"top": 190,
+					"left": 30,
+					"width": 56,
+					"height": 19,
+					"method": "ObjectMethods/btn_visualReset.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		},
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"btn_addFormula": {
+					"type": "button",
+					"text": "Add Formula…",
+					"top": 234,
+					"left": 380,
+					"width": 180,
+					"height": 19,
+					"focusable": false,
+					"method": "ObjectMethods/btn_addFormula.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"opt_inputFormula": {
+					"type": "input",
+					"top": 262,
+					"left": 316,
+					"width": 244,
+					"height": 80,
+					"dataSource": "Form:C1466.colFormula",
+					"dataSourceTypeHint": "text",
+					"multiline": "yes",
+					"contextMenu": "none",
+					"method": "ObjectMethods/opt_inputFormula.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"opt_labelTitle": {
+					"type": "text",
+					"text": "Title:",
+					"top": 54,
+					"left": 316,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"opt_inputTitle": {
+					"type": "input",
+					"top": 52,
+					"left": 380,
+					"width": 180,
+					"height": 17,
+					"dataSource": "Form:C1466.colTitle",
+					"dataSourceTypeHint": "text",
+					"contextMenu": "none",
+					"method": "ObjectMethods/opt_inputTitle.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"opt_labelFont": {
+					"type": "text",
+					"text": "Font:",
+					"top": 82,
+					"left": 316,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"opt_dropFont": {
+					"type": "dropdown",
+					"top": 80,
+					"left": 380,
+					"width": 180,
+					"height": 19,
+					"dataSource": "Form:C1466.colFontChoice",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/opt_dropFont.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"opt_labelAlign": {
+					"type": "text",
+					"text": "Align:",
+					"top": 110,
+					"left": 316,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"opt_dropAlign": {
+					"type": "dropdown",
+					"top": 108,
+					"left": 380,
+					"width": 76,
+					"height": 19,
+					"dataSource": "Form:C1466.colAlignChoice",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/opt_dropAlign.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"opt_labelVAlign": {
+					"type": "text",
+					"text": "Vert.:",
+					"top": 110,
+					"left": 460,
+					"width": 32,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"opt_dropVAlign": {
+					"type": "dropdown",
+					"top": 108,
+					"left": 496,
+					"width": 64,
+					"height": 19,
+					"dataSource": "Form:C1466.colVAlignChoice",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/opt_dropVAlign.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"opt_chkBold": {
+					"type": "checkbox",
+					"text": "Bold",
+					"top": 137,
+					"left": 380,
+					"width": 64,
+					"height": 17,
+					"dataSource": "Form:C1466.colBold",
+					"dataSourceTypeHint": "boolean",
+					"fontTheme": "additional",
+					"method": "ObjectMethods/opt_chkBold.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"opt_chkItalic": {
+					"type": "checkbox",
+					"text": "Italic",
+					"top": 137,
+					"left": 450,
+					"width": 64,
+					"height": 17,
+					"dataSource": "Form:C1466.colItalic",
+					"dataSourceTypeHint": "boolean",
+					"fontTheme": "additional",
+					"method": "ObjectMethods/opt_chkItalic.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"opt_labelFormat": {
+					"type": "text",
+					"text": "Format:",
+					"top": 166,
+					"left": 316,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"opt_inputFormat": {
+					"type": "input",
+					"top": 164,
+					"left": 380,
+					"width": 180,
+					"height": 17,
+					"dataSource": "Form:C1466.colFormat",
+					"dataSourceTypeHint": "text",
+					"placeholder": "e.g. ###,##0.00",
+					"contextMenu": "none",
+					"method": "ObjectMethods/opt_inputFormat.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"opt_dropFormat": {
+					"type": "dropdown",
+					"top": 163,
+					"left": 380,
+					"width": 180,
+					"height": 19,
+					"dataSource": "Form:C1466.colFormatChoice",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/opt_dropFormat.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"opt_btnDefault": {
+					"type": "button",
+					"text": "Use Default",
+					"top": 192,
+					"left": 380,
+					"width": 86,
+					"height": 19,
+					"focusable": false,
+					"method": "ObjectMethods/opt_btnDefault.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"opt_btnDelete": {
+					"type": "button",
+					"text": "Delete Formula",
+					"top": 192,
+					"left": 472,
+					"width": 88,
+					"height": 19,
+					"focusable": false,
+					"method": "ObjectMethods/opt_btnDelete.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"opt_textColumn": {
+					"type": "input",
+					"top": 8,
+					"left": 316,
+					"width": 244,
+					"height": 30,
+					"dataSource": "Form:C1466.colName",
+					"dataSourceTypeHint": "text",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontWeight": "bold",
+					"fontTheme": "additional"
+				},
+				"line_panelTop": {
+					"type": "line",
+					"top": 42,
+					"left": 300,
+					"width": 280,
+					"height": 1,
+					"startPoint": "topLeft",
+					"stroke": "#696969",
+					"strokeWidth": 0
+				},
+				"line_panelMid": {
+					"type": "line",
+					"top": 222,
+					"left": 300,
+					"width": 280,
+					"height": 1,
+					"startPoint": "topLeft",
+					"stroke": "#696969",
+					"strokeWidth": 0
+				},
+				"opt_labelStyle": {
+					"type": "text",
+					"text": "Style:",
+					"top": 138,
+					"left": 316,
+					"width": 56,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"line_panelRules": {
+					"type": "line",
+					"top": 354,
+					"left": 300,
+					"width": 280,
+					"height": 1,
+					"startPoint": "topLeft",
+					"stroke": "#696969",
+					"strokeWidth": 0
+				},
+				"label_ruleHeading": {
+					"type": "text",
+					"text": "Row Styles",
+					"top": 362,
+					"left": 316,
+					"width": 244,
+					"height": 13,
+					"textAlign": "left",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional",
+					"fontWeight": "bold"
+				},
+				"lb_rowRules": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.ruleRows",
+					"top": 382,
+					"left": 316,
+					"width": 244,
+					"height": 70,
+					"selectionMode": "single",
+					"hideFocusRing": true,
+					"showHeaders": false,
+					"showFooters": false,
+					"rowHeight": "17px",
+					"movableRows": false,
+					"scrollbarHorizontal": "hidden",
+					"scrollbarVertical": "automatic",
+					"borderStyle": "sunken",
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"fontSize": 9,
+					"metaSource": "This.meta",
+					"method": "ObjectMethods/lb_rowRules.4dm",
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick"
+					],
+					"columns": [
+						{
+							"name": "col_ruleCondition",
+							"dataSource": "This.condition",
+							"dataSourceTypeHint": "text",
+							"width": 244,
+							"enterable": false,
+							"header": {
+								"name": "hdr_ruleCondition"
+							},
+							"footer": {
+								"name": "ftr_ruleCondition"
+							},
+							"fontTheme": "normal",
+							"fontSize": 0,
+							"minWidth": 244
+						}
+					]
+				},
+				"btn_addRule": {
+					"type": "button",
+					"text": "Add Rule…",
+					"top": 460,
+					"left": 316,
+					"width": 78,
+					"height": 19,
+					"focusable": false,
+					"method": "ObjectMethods/btn_addRule.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"rule_btnEdit": {
+					"type": "button",
+					"text": "Edit Rule…",
+					"top": 460,
+					"left": 399,
+					"width": 78,
+					"height": 19,
+					"focusable": false,
+					"method": "ObjectMethods/rule_btnEdit.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"rule_btnDelete": {
+					"type": "button",
+					"text": "Delete Rule",
+					"top": 460,
+					"left": 482,
+					"width": 78,
+					"height": 19,
+					"focusable": false,
+					"method": "ObjectMethods/rule_btnDelete.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_ruleStyle": {
+					"type": "text",
+					"text": "Style:",
+					"top": 491,
+					"left": 316,
+					"width": 100,
+					"height": 13,
+					"textAlign": "left",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"label_ruleColors": {
+					"type": "text",
+					"text": "Colors:",
+					"top": 533,
+					"left": 316,
+					"width": 100,
+					"height": 13,
+					"textAlign": "left",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"rule_chkBold": {
+					"type": "checkbox",
+					"text": "Bold",
+					"top": 508,
+					"left": 330,
+					"width": 64,
+					"height": 17,
+					"dataSource": "Form.ruleBold",
+					"dataSourceTypeHint": "boolean",
+					"fontTheme": "additional",
+					"method": "ObjectMethods/rule_chkBold.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"rule_chkItalic": {
+					"type": "checkbox",
+					"text": "Italic",
+					"top": 508,
+					"left": 404,
+					"width": 64,
+					"height": 17,
+					"dataSource": "Form.ruleItalic",
+					"dataSourceTypeHint": "boolean",
+					"fontTheme": "additional",
+					"method": "ObjectMethods/rule_chkItalic.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"rule_chkUnderline": {
+					"type": "checkbox",
+					"text": "Underline",
+					"top": 508,
+					"left": 478,
+					"width": 90,
+					"height": 17,
+					"dataSource": "Form.ruleUnderline",
+					"dataSourceTypeHint": "boolean",
+					"fontTheme": "additional",
+					"method": "ObjectMethods/rule_chkUnderline.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_ruleText": {
+					"type": "text",
+					"text": "Text:",
+					"top": 553,
+					"left": 330,
+					"width": 34,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"rect_ruleStroke": {
+					"type": "rectangle",
+					"top": 550,
+					"left": 368,
+					"width": 32,
+					"height": 17,
+					"stroke": "#808080",
+					"fill": "#ffffff",
+					"strokeWidth": 1
+				},
+				"rule_btnStroke": {
+					"type": "button",
+					"top": 550,
+					"left": 368,
+					"width": 32,
+					"height": 17,
+					"display": false,
+					"focusable": false,
+					"method": "ObjectMethods/rule_btnStroke.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_ruleFill": {
+					"type": "text",
+					"text": "Background:",
+					"top": 553,
+					"left": 416,
+					"width": 76,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"rect_ruleFill": {
+					"type": "rectangle",
+					"top": 550,
+					"left": 496,
+					"width": 32,
+					"height": 17,
+					"stroke": "#808080",
+					"fill": "#ffffff",
+					"strokeWidth": 1
+				},
+				"rule_btnFill": {
+					"type": "button",
+					"top": 550,
+					"left": 496,
+					"width": 32,
+					"height": 17,
+					"display": false,
+					"focusable": false,
+					"method": "ObjectMethods/rule_btnFill.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"label_ruleHint": {
+					"type": "text",
+					"text": "Option-click a swatch to clear it.",
+					"top": 577,
+					"left": 316,
+					"width": 244,
+					"height": 13,
+					"textAlign": "left",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				}
+			}
+		}
+	],
+	"geometryStamp": 179,
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	}
+}

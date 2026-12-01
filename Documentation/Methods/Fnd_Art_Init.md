@@ -1,0 +1,1 @@
+<!--Fnd_Art_Init Does not require any parameters -->## Fnd\_Art\_InitFnd\_Art\_InitInitialises the process and interprocess variables the Fnd\_Art routines use.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

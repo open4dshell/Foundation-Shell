@@ -1,0 +1,1 @@
+<!--Test_Fnd_FCS_Sanity Does not require any parameters -->## Test\_Fnd\_FCS\_SanityTest\_Fnd\_FCS\_SanityUnit tests for the sanity check: Fnd\_FCS\_SanityCheck, its checks, Fnd\_FCS\_SanityEventMap and Fnd\_FCS\_SanityEventsTested, on forms built in memory.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

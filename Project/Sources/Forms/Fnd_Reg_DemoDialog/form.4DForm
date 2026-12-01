@@ -1,0 +1,209 @@
+﻿{
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"formSizeAnchor": "Fnd_Reg_OKButton_i",
+	"rightMargin": 24,
+	"bottomMargin": 20,
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onOutsideCall",
+		"onActivate",
+		"onTimer"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Rectangle1": {
+					"type": "rectangle",
+					"top": 0,
+					"left": 0,
+					"width": 470,
+					"height": 162,
+					"fill": "automatic",
+					"stroke": "transparent"
+				},
+				"Fnd_Reg_OKButton_i": {
+					"type": "button",
+					"top": 122,
+					"left": 363,
+					"width": 83,
+					"height": 20,
+					"dataSource": "Fnd_Reg_OKButton_i",
+					"action": "accept",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Continue",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false,
+					"defaultButton": true,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Reg_CountDown_t": {
+					"type": "input",
+					"top": 124,
+					"left": 366,
+					"width": 77,
+					"height": 16,
+					"dataSource": "Fnd_Reg_CountDown_t",
+					"stroke": "#EE0000",
+					"textAlign": "center",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_Reg_Message2_t": {
+					"type": "input",
+					"top": 88,
+					"left": 126,
+					"width": 320,
+					"height": 26,
+					"dataSource": "Fnd_Reg_Message2_t",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_Reg_RegisterButton_i": {
+					"type": "button",
+					"top": 122,
+					"left": 273,
+					"width": 78,
+					"height": 20,
+					"dataSource": "Fnd_Reg_RegisterButton_i",
+					"action": "cancel",
+					"text": "Register",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Reg_BuyNowButton_i": {
+					"type": "button",
+					"top": 122,
+					"left": 128,
+					"width": 80,
+					"height": 20,
+					"dataSource": "Fnd_Reg_BuyNowButton_i",
+					"text": "Buy Now",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Reg_BuyNowButton_i.4dm",
+					"events": [
+						"onLoad",
+						"onClick"
+					]
+				},
+				"Fnd_Reg_OffscreenButton_i1": {
+					"type": "button",
+					"top": 163,
+					"left": 0,
+					"width": 119,
+					"height": 20,
+					"sizingY": "move",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"◊Fnd_Reg_FeatureName_t": {
+					"type": "input",
+					"top": 15,
+					"left": 126,
+					"width": 320,
+					"height": 16,
+					"dataSource": "Fnd_Reg_FeatureName_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_Reg_Message1_t": {
+					"type": "input",
+					"top": 39,
+					"left": 126,
+					"width": 320,
+					"height": 48,
+					"dataSource": "Fnd_Reg_Message1_t",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_Reg_OffscreenButton_i2": {
+					"type": "button",
+					"top": 185,
+					"left": 0,
+					"width": 119,
+					"height": 20,
+					"sizingY": "move",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Trap Cmd_Period",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Picture20": {
+					"type": "picture",
+					"top": 15,
+					"left": 19,
+					"width": 91,
+					"height": 128,
+					"pictureFormat": "scaled",
+					"picture": "Images/Picture20.png"
+				}
+			},
+			"entryOrder": [
+				"Fnd_Reg_OKButton_i",
+				"Fnd_Reg_CountDown_t",
+				"Fnd_Reg_Message2_t",
+				"Fnd_Reg_RegisterButton_i",
+				"Fnd_Reg_BuyNowButton_i",
+				"Fnd_Reg_OffscreenButton_i1",
+				"Fnd_Reg_OffscreenButton_i2"
+			]
+		}
+	]
+}

@@ -1,0 +1,1 @@
+<!--Fnd_Sort_Init Does not require any parameters -->## Fnd\_Sort\_InitFnd\_Sort\_InitBuilds Fnd.Sort, the per-process state used by the Fnd\_Sort routines (the session-wide Storage.Fnd.Sort only records that the strings are localised).Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

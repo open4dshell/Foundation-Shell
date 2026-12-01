@@ -1,0 +1,1 @@
+<!--Fnd_Log_DeclareServer Does not require any parameters -->## Fnd\_Log\_DeclareServerFnd\_Log\_DeclareServer // Allocate a declared dedicated server writer without accepting client paths. Attributes: Private, Server, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

@@ -1,0 +1,1 @@
+<!--Fnd_Log_Control Does not require any parameters -->## Fnd\_Log\_ControlFnd\_Log\_Control // Send flush/close/stop to the owners; no queue interrogation. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

@@ -1,0 +1,1 @@
+<!--Fnd_FCS_SuggestRestart Does not require any parameters -->## Fnd\_FCS\_SuggestRestartFnd\_FCS\_SuggestRestartOffers a restart after the constants file has been rebuilt.Call through CALL WORKER, so a startup rebuild is not held up by the dialog.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

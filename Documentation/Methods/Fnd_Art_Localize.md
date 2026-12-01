@@ -1,0 +1,1 @@
+<!--Fnd_Art_Localize Does not require any parameters -->## Fnd\_Art\_LocalizeFnd\_Art\_LocalizePasses the Fnd\_Art localization strings to the General and Localization modules.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

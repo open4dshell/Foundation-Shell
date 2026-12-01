@@ -1,0 +1,1 @@
+<!--Fnd_Log_Init Does not require any parameters -->## Fnd\_Log\_InitFnd\_Log\_InitInitializes both the process and interprocess variables used by the logging routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

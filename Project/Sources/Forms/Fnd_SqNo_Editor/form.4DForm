@@ -1,0 +1,152 @@
+﻿{
+	"windowMinWidth": 286,
+	"windowMinHeight": 150,
+	"width": 400,
+	"height": 210,
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onClick",
+		"onOutsideCall",
+		"onActivate",
+		"onDoubleClick",
+		"onCloseBox"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_SqNo_NamesList_i": {
+					"type": "list",
+					"top": 36,
+					"left": 21,
+					"width": 276,
+					"height": 153,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"dataSource": "Form.NamesList_i",
+					"dataSourceTypeHint": "integer",
+					"enterable": false,
+					"focusable": false,
+					"scrollbarVertical": "visible",
+					"scrollbarHorizontal": "hidden",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"borderStyle": "sunken",
+					"method": "ObjectMethods/Fnd_SqNo_NamesList_i.4dm",
+					"events": [
+						"onClick",
+						"onDoubleClick"
+					]
+				},
+				"Fnd_SqNo_AddGroupButton_i": {
+					"type": "button",
+					"top": 35,
+					"left": 318,
+					"width": 62,
+					"height": 20,
+					"sizingX": "move",
+					"text": "Add",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_SqNo_AddGroupButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_EditGroupButton_i": {
+					"type": "button",
+					"top": 65,
+					"left": 318,
+					"width": 62,
+					"height": 20,
+					"sizingX": "move",
+					"text": "Edit",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_SqNo_EditGroupButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_DeleteGroupButton_i": {
+					"type": "button",
+					"top": 95,
+					"left": 318,
+					"width": 62,
+					"height": 20,
+					"sizingX": "move",
+					"text": "Delete",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_SqNo_DeleteGroupButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_Label1_t": {
+					"type": "input",
+					"top": 13,
+					"left": 19,
+					"width": 368,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.Label1_t",
+					"stroke": "#000000",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_SqNo_OffscreenButton_i": {
+					"type": "button",
+					"top": 211,
+					"left": 0,
+					"width": 90,
+					"height": 20,
+					"sizingY": "move",
+					"shortcutKey": "[Enter]",
+					"text": "Trap Enter",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_OffscreenButton_i1": {
+					"type": "button",
+					"top": 233,
+					"left": 0,
+					"width": 90,
+					"height": 20,
+					"sizingY": "move",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Trap Cmd-.",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,1 @@
+<!--Test_Fnd_Dlg Does not require any parameters -->## Test\_Fnd\_DlgTest\_Fnd\_DlgUnit tests for Fnd\_Dlg: the click-to-copy setting (FND-95). No dialog is opened, so the click itself is not tested here.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

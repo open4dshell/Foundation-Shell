@@ -1,0 +1,584 @@
+﻿{
+	"destination": "detailScreen",
+	"windowMinWidth": 700,
+	"windowMinHeight": 469,
+	"formSizeAnchor": "Fnd_Loc_EditorStringXX_t",
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"menuBar": "Bar N°1",
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onClick",
+		"onActivate",
+		"onCloseBox"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Text10": {
+					"type": "text",
+					"top": 477,
+					"left": 0,
+					"width": 45,
+					"height": 15,
+					"sizingY": "move",
+					"textAlign": "center",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"text": "Import"
+				},
+				"Fnd_Loc_EditorModules_at": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"top": 34,
+					"left": 20,
+					"width": 146,
+					"height": 384,
+					"sizingY": "grow",
+					"resizingMode": "legacy",
+					"focusable": false,
+					"movableRows": false,
+					"rowHeightAutoMin": "20px",
+					"rowHeightAutoMax": "20px",
+					"showHeaders": false,
+					"selectionMode": "single",
+					"scrollbarHorizontal": "hidden",
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"borderStyle": "sunken",
+					"method": "ObjectMethods/Fnd_Loc_EditorModules_at.4dm",
+					"events": [
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "Fnd_Loc_EditorModules_at_Column1",
+							"dataSource": "This.value",
+							"width": 131,
+							"minWidth": 10,
+							"maxWidth": 32000,
+							"enterable": false,
+							"fontFamily": "System Font",
+							"fontSize": 12,
+							"events": [
+								"onClick"
+							],
+							"header": {
+								"name": "Header1",
+								"text": "Header1",
+								"fontFamily": "System Font",
+								"fontSize": 12
+							},
+							"footer": {
+								"name": "Footer1",
+								"timeFormat": "hh_mm_ss",
+								"fontFamily": "System Font",
+								"fontSize": 12
+							},
+							"dataSourceTypeHint": "text"
+						}
+					],
+					"dataSource": "Form.Modules_c",
+					"currentItemPositionSource": "Form.ModulePos_i"
+				},
+				"Fnd_Loc_EditorGroups_at": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"top": 34,
+					"left": 168,
+					"width": 146,
+					"height": 384,
+					"sizingY": "grow",
+					"resizingMode": "legacy",
+					"focusable": false,
+					"movableRows": false,
+					"rowHeightAutoMin": "20px",
+					"rowHeightAutoMax": "20px",
+					"showHeaders": false,
+					"selectionMode": "single",
+					"scrollbarHorizontal": "hidden",
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"borderStyle": "sunken",
+					"method": "ObjectMethods/Fnd_Loc_EditorGroups_at.4dm",
+					"events": [
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "Fnd_Loc_EditorGroups_at_Column1",
+							"dataSource": "This.value",
+							"width": 131,
+							"minWidth": 10,
+							"maxWidth": 32000,
+							"enterable": false,
+							"fontFamily": "System Font",
+							"fontSize": 12,
+							"events": [
+								"onClick"
+							],
+							"header": {
+								"name": "Header2",
+								"text": "Header2",
+								"fontFamily": "System Font",
+								"fontSize": 12
+							},
+							"footer": {
+								"name": "Footer2",
+								"timeFormat": "hh_mm_ss",
+								"fontFamily": "System Font",
+								"fontSize": 12
+							},
+							"dataSourceTypeHint": "text"
+						}
+					],
+					"dataSource": "Form.Groups_c",
+					"currentItemPositionSource": "Form.GroupPos_i"
+				},
+				"Fnd_Loc_EditorCodes_at": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"top": 34,
+					"left": 316,
+					"width": 146,
+					"height": 384,
+					"sizingY": "grow",
+					"resizingMode": "legacy",
+					"focusable": false,
+					"movableRows": false,
+					"rowHeightAutoMin": "20px",
+					"rowHeightAutoMax": "20px",
+					"showHeaders": false,
+					"selectionMode": "single",
+					"scrollbarHorizontal": "hidden",
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"borderStyle": "sunken",
+					"method": "ObjectMethods/Fnd_Loc_EditorCodes_at.4dm",
+					"events": [
+						"onClick"
+					],
+					"columns": [
+						{
+							"name": "Fnd_Loc_EditorCodes_at_Column1",
+							"dataSource": "This.value",
+							"width": 131,
+							"minWidth": 10,
+							"maxWidth": 32000,
+							"enterable": false,
+							"fontFamily": "System Font",
+							"fontSize": 12,
+							"events": [
+								"onClick"
+							],
+							"header": {
+								"name": "Header3",
+								"text": "Header3",
+								"fontFamily": "System Font",
+								"fontSize": 12
+							},
+							"footer": {
+								"name": "Footer3",
+								"timeFormat": "hh_mm_ss",
+								"fontFamily": "System Font",
+								"fontSize": 12
+							},
+							"dataSourceTypeHint": "text"
+						}
+					],
+					"dataSource": "Form.Codes_c",
+					"currentItemPositionSource": "Form.CodePos_i"
+				},
+				"Fnd_Loc_EditorModuleName_t": {
+					"type": "input",
+					"top": 13,
+					"left": 577,
+					"width": 123,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.ModuleName_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "sunken",
+					"enterable": false,
+					"contextMenu": "none",
+					"entryFilter": "Fnd_Loc_CodeFilter",
+					"method": "ObjectMethods/Fnd_Loc_EditorModuleName_t.4dm",
+					"events": [
+						"onDataChange",
+						"onAfterKeystroke"
+					],
+					"dataSourceTypeHint": "text"
+				},
+				"Fnd_Loc_EditorGroupName_t": {
+					"type": "input",
+					"top": 70,
+					"left": 478,
+					"width": 222,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.GroupName_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"method": "ObjectMethods/Fnd_Loc_EditorGroupName_t.4dm",
+					"events": [
+						"onDataChange",
+						"onAfterKeystroke"
+					],
+					"dataSourceTypeHint": "text"
+				},
+				"Fnd_Loc_EditorLookupCode_t": {
+					"type": "input",
+					"top": 127,
+					"left": 478,
+					"width": 222,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.LookupCode_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"entryFilter": {
+						"$ref": "/SOURCES/filters.json#/Fnd_Loc_CodeFilter"
+					},
+					"method": "ObjectMethods/Fnd_Loc_EditorLookupCode_t.4dm",
+					"events": [
+						"onDataChange",
+						"onAfterKeystroke"
+					],
+					"dataSourceTypeHint": "text"
+				},
+				"Fnd_Loc_EditorStringEN_t": {
+					"type": "input",
+					"top": 184,
+					"left": 478,
+					"width": 222,
+					"height": 112,
+					"sizingX": "grow",
+					"dataSource": "Form.StringEN_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"method": "ObjectMethods/Fnd_Loc_EditorStringEN_t.4dm",
+					"events": [
+						"onDataChange"
+					],
+					"dataSourceTypeHint": "text"
+				},
+				"Fnd_Loc_EditorStringXX_t": {
+					"type": "input",
+					"top": 337,
+					"left": 478,
+					"width": 222,
+					"height": 112,
+					"sizingX": "grow",
+					"dataSource": "Form.StringXX_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"method": "ObjectMethods/Fnd_Loc_EditorStringXX_t.4dm",
+					"events": [
+						"onDataChange"
+					],
+					"dataSourceTypeHint": "text"
+				},
+				"Text1": {
+					"type": "text",
+					"top": 48,
+					"left": 478,
+					"width": 162,
+					"height": 16,
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"text": "Group Description:"
+				},
+				"Text2": {
+					"type": "text",
+					"top": 105,
+					"left": 478,
+					"width": 162,
+					"height": 16,
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"text": "Lookup Code:"
+				},
+				"Text3": {
+					"type": "text",
+					"top": 162,
+					"left": 478,
+					"width": 162,
+					"height": 16,
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"text": "English Text:"
+				},
+				"Text4": {
+					"type": "text",
+					"top": 13,
+					"left": 20,
+					"width": 142,
+					"height": 16,
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"text": "Modules:"
+				},
+				"Text5": {
+					"type": "text",
+					"top": 13,
+					"left": 168,
+					"width": 142,
+					"height": 16,
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"text": "Groups:"
+				},
+				"Text6": {
+					"type": "text",
+					"top": 13,
+					"left": 316,
+					"width": 142,
+					"height": 16,
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"text": "Lookup Codes:"
+				},
+				"Text7": {
+					"type": "text",
+					"top": 13,
+					"left": 478,
+					"width": 102,
+					"height": 16,
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"text": "Module Name:"
+				},
+				"Fnd_Loc_EditorAddModuleButton_i": {
+					"type": "button",
+					"top": 429,
+					"left": 20,
+					"width": 20,
+					"height": 20,
+					"sizingY": "move",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Loc_EditorAddModuleButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Loc_EditorDeleteModButton_i": {
+					"type": "button",
+					"top": 429,
+					"left": 43,
+					"width": 20,
+					"height": 20,
+					"sizingY": "move",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Loc_EditorDeleteModButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Text8": {
+					"type": "text",
+					"top": 315,
+					"left": 478,
+					"width": 162,
+					"height": 16,
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"text": "French Text:"
+				},
+				"Fnd_Loc_EditorAddGroupButton_i": {
+					"type": "button",
+					"top": 429,
+					"left": 168,
+					"width": 20,
+					"height": 20,
+					"sizingY": "move",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Loc_EditorAddGroupButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Loc_EditorDeleteGroupButton": {
+					"type": "button",
+					"top": 429,
+					"left": 191,
+					"width": 20,
+					"height": 20,
+					"sizingY": "move",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Loc_EditorDeleteGroupButton.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Loc_EditorAddCodeButton_i": {
+					"type": "button",
+					"top": 429,
+					"left": 316,
+					"width": 20,
+					"height": 20,
+					"sizingY": "move",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Loc_EditorAddCodeButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Loc_EditorDeleteCodeButton_": {
+					"type": "button",
+					"top": 429,
+					"left": 339,
+					"width": 20,
+					"height": 20,
+					"sizingY": "move",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Loc_EditorDeleteCodeButton_.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"◊Fnd_Loc_EditorExportButton_i": {
+					"type": "button",
+					"top": 429,
+					"left": 66,
+					"width": 45,
+					"height": 20,
+					"sizingY": "move",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/◊Fnd_Loc_EditorExportButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Loc_EditorImportButton_i": {
+					"type": "button",
+					"top": 475,
+					"left": 1,
+					"width": 45,
+					"height": 20,
+					"sizingY": "move",
+					"fontFamily": "Lucida Grande",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Loc_EditorImportButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Picture1": {
+					"type": "picture",
+					"top": 434,
+					"left": 173,
+					"width": 10,
+					"height": 10,
+					"sizingY": "move",
+					"pictureFormat": "scaled",
+					"picture": "Images/Picture1.png"
+				},
+				"Picture2": {
+					"type": "picture",
+					"top": 434,
+					"left": 25,
+					"width": 10,
+					"height": 10,
+					"sizingY": "move",
+					"pictureFormat": "scaled",
+					"picture": "Images/Picture2.png"
+				},
+				"Picture3": {
+					"type": "picture",
+					"top": 438,
+					"left": 48,
+					"width": 10,
+					"height": 2,
+					"sizingY": "move",
+					"pictureFormat": "scaled",
+					"picture": "Images/Picture3.png"
+				},
+				"Picture4": {
+					"type": "picture",
+					"top": 438,
+					"left": 196,
+					"width": 10,
+					"height": 2,
+					"sizingY": "move",
+					"pictureFormat": "scaled",
+					"picture": "Images/Picture4.png"
+				},
+				"Picture5": {
+					"type": "picture",
+					"top": 434,
+					"left": 321,
+					"width": 10,
+					"height": 10,
+					"sizingY": "move",
+					"pictureFormat": "scaled",
+					"picture": "Images/Picture5.png"
+				},
+				"Picture6": {
+					"type": "picture",
+					"top": 438,
+					"left": 344,
+					"width": 10,
+					"height": 2,
+					"sizingY": "move",
+					"pictureFormat": "scaled",
+					"picture": "Images/Picture6.png"
+				},
+				"Text9": {
+					"type": "text",
+					"top": 431,
+					"left": 65,
+					"width": 45,
+					"height": 15,
+					"sizingY": "move",
+					"textAlign": "center",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"text": "Export"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,1 @@
+<!--Compiler_Fnd_Art Does not require any parameters -->## Compiler\_Fnd\_ArtCompiler\_Fnd\_ArtCompiler variables related to the Foundation Art routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

@@ -1,0 +1,1 @@
+<!--Fnd_Wnd_Init Does not require any parameters -->## Fnd\_Wnd\_InitFnd\_Wnd\_InitBuilds the shared window registry (Storage.Fnd.Wnd) and the per-process settings (Fnd.Wnd) used by the Fnd\_Wnd routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

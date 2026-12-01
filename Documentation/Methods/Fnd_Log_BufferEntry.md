@@ -1,0 +1,1 @@
+<!--Fnd_Log_BufferEntry Does not require any parameters -->## Fnd\_Log\_BufferEntryFnd\_Log\_BufferEntry // Buffer routed entries inside their owning worker; immediate and size triggers flush here. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

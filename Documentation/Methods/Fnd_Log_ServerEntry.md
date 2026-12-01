@@ -1,0 +1,1 @@
+<!--Fnd_Log_ServerEntry Does not require any parameters -->## Fnd\_Log\_ServerEntryFnd\_Log\_ServerEntry // Route server files/records using server-owned paths and worker registry. Attributes: Private, Server, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

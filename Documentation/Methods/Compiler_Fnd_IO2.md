@@ -1,0 +1,1 @@
+<!--Compiler_Fnd_IO2 Does not require any parameters -->## Compiler\_Fnd\_IO2Compiler\_Fnd\_IO2Compiler variables related to the Foundation Dialog routines.Called by Fnd\_IO\_Init.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

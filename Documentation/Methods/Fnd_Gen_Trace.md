@@ -1,0 +1,1 @@
+<!--Fnd_Gen_Trace Does not require any parameters -->## Fnd\_Gen\_TraceFnd\_Gen\_TraceCall anywhere a developer-triggered breakpoint is wanted. Opens the debugger while Caps Lock is down, and does nothing once compiled.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

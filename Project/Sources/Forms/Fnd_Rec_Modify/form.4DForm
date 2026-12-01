@@ -1,0 +1,193 @@
+﻿{
+	"formSizeAnchor": "Fnd_Rec_OKButton_i",
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onClick",
+		"onDataChange"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_Rec_FieldNames_at": {
+					"type": "dropdown",
+					"top": 48,
+					"left": 74,
+					"width": 55,
+					"height": 20,
+					"dataSource": "Form.Fields",
+					"dataSourceTypeHint": "object",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"method": "ObjectMethods/Fnd_Rec_FieldNames_at.4dm",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"Fnd_Rec_Values_at": {
+					"type": "dropdown",
+					"top": 81,
+					"left": 74,
+					"width": 55,
+					"height": 20,
+					"dataSource": "Form.Values",
+					"dataSourceTypeHint": "object",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"Fnd_Rec_OKButton_i": {
+					"type": "button",
+					"top": 121,
+					"left": 290,
+					"width": 69,
+					"height": 20,
+					"action": "accept",
+					"text": "OK",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"defaultButton": true
+				},
+				"Fnd_Rec_EditorButton_i": {
+					"type": "button",
+					"top": 121,
+					"left": 20,
+					"width": 109,
+					"height": 20,
+					"action": "cancel",
+					"method": "ObjectMethods/Fnd_Rec_EditorButton_i.4dm",
+					"text": "By Formula...",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Rec_CancelButton_i": {
+					"type": "button",
+					"top": 121,
+					"left": 209,
+					"width": 69,
+					"height": 20,
+					"action": "cancel",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false
+				},
+				"Fnd_Rec_OffscreenButton_i": {
+					"type": "button",
+					"top": 165,
+					"left": 0,
+					"width": 110,
+					"height": 28,
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false
+				},
+				"Fnd_Rec_Value_t": {
+					"type": "input",
+					"top": 83,
+					"left": 76,
+					"width": 261,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.Value_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fill": "#FFFFFF",
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"Fnd_Rec_Label_t": {
+					"type": "input",
+					"top": 17,
+					"left": 17,
+					"width": 342,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.Label_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_Rec_FieldNameLabel_t": {
+					"type": "input",
+					"top": 50,
+					"left": 40,
+					"width": 27,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.FieldNameLabel_t",
+					"textAlign": "right",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_Rec_NewValueLabel_t": {
+					"type": "input",
+					"top": 83,
+					"left": 40,
+					"width": 27,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.NewValueLabel_t",
+					"textAlign": "right",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				}
+			},
+			"entryOrder": [
+				"Fnd_Rec_FieldNames_at",
+				"Fnd_Rec_Values_at",
+				"Fnd_Rec_OKButton_i",
+				"Fnd_Rec_EditorButton_i",
+				"Fnd_Rec_CancelButton_i",
+				"Fnd_Rec_OffscreenButton_i",
+				"Fnd_Rec_Value_t",
+				"Fnd_Rec_Label_t",
+				"Fnd_Rec_FieldNameLabel_t",
+				"Fnd_Rec_NewValueLabel_t"
+			]
+		}
+	]
+}

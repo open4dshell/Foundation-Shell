@@ -1,0 +1,310 @@
+﻿{
+	"formSizeAnchor": "Fnd_SqNo_OKButton_i",
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onClick"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_SqNo_DisableField": {
+					"type": "input",
+					"top": 37,
+					"left": 21,
+					"width": 218,
+					"height": 16,
+					"dataSource": "Form.GroupName_t",
+					"stroke": "#000000",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fill": "#FFFFFF",
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"method": "ObjectMethods/Fnd_SqNo_DisableField.4dm",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"Fnd_SqNo_EditNextNumber_i": {
+					"type": "input",
+					"top": 89,
+					"left": 21,
+					"width": 80,
+					"height": 16,
+					"dataSource": "Form.NextNumber_i",
+					"dataSourceTypeHint": "number",
+					"stroke": "#000000",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fill": "#FFFFFF",
+					"borderStyle": "sunken",
+					"contextMenu": "none",
+					"numberFormat": "##############0; ; ",
+					"entryFilter": "~\"0-9\"",
+					"method": "ObjectMethods/Fnd_SqNo_EditNextNumber_i.4dm",
+					"events": [
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"Fnd_SqNo_AutoFixButton_i": {
+					"type": "button",
+					"top": 87,
+					"left": 123,
+					"width": 62,
+					"height": 20,
+					"sizingY": "move",
+					"text": "Auto",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_SqNo_AutoFixButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_AddNumButton_i": {
+					"type": "button",
+					"top": 140,
+					"left": 123,
+					"width": 62,
+					"height": 20,
+					"text": "Add",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_SqNo_AddNumButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_DeleteNumButton_i": {
+					"type": "button",
+					"top": 170,
+					"left": 123,
+					"width": 62,
+					"height": 20,
+					"text": "Delete",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_SqNo_DeleteNumButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_DesignerOnlyCheckbox_": {
+					"type": "checkbox",
+					"top": 237,
+					"left": 18,
+					"width": 166,
+					"height": 19,
+					"sizingY": "move",
+					"dataSource": "Form.DesignerOnly_i",
+					"text": "Designer Access Only",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_SqNo_DesignerOnlyCheckbox_.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_OKButton_i": {
+					"type": "button",
+					"top": 274,
+					"left": 171,
+					"width": 69,
+					"height": 20,
+					"action": "accept",
+					"shortcutKey": "[Enter]",
+					"text": "OK",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false,
+					"defaultButton": true
+				},
+				"Fnd_SqNo_CancelButton_i": {
+					"type": "button",
+					"top": 274,
+					"left": 90,
+					"width": 69,
+					"height": 20,
+					"action": "cancel",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false
+				},
+				"Fnd_SqNo_OffScreenButton_i1": {
+					"type": "button",
+					"top": 318,
+					"left": 0,
+					"width": 90,
+					"height": 20,
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_OffScreenButton_i2": {
+					"type": "button",
+					"top": 341,
+					"left": 0,
+					"width": 90,
+					"height": 20,
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": "[Return]",
+					"text": "Trap Return",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_SqNo_DisableList": {
+					"type": "listbox",
+					"top": 141,
+					"left": 21,
+					"width": 81,
+					"height": 84,
+					"listboxType": "collection",
+					"dataSource": "Form.Reuse",
+					"currentItemPositionSource": "Form.ReusePos",
+					"resizingMode": "legacy",
+					"focusable": false,
+					"movableRows": false,
+					"showHeaders": false,
+					"selectionMode": "single",
+					"scrollbarHorizontal": "hidden",
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"borderStyle": "sunken",
+					"events": [
+						"onClick",
+						"onDataChange"
+					],
+					"columns": [
+						{
+							"name": "Fnd_SqNo_DisableList_Column1",
+							"dataSource": "This.value",
+							"width": 10,
+							"minWidth": 10,
+							"maxWidth": 32000,
+							"enterable": false,
+							"fontFamily": "System Font",
+							"fontSize": 12,
+							"events": [
+								"onClick",
+								"onDataChange"
+							],
+							"header": {
+								"name": "Header1",
+								"text": "Header1",
+								"fontFamily": "System Font",
+								"fontSize": 12
+							},
+							"footer": {
+								"name": "Footer1",
+								"timeFormat": "hh_mm_ss",
+								"fontFamily": "System Font",
+								"fontSize": 12
+							}
+						}
+					]
+				},
+				"Fnd_SqNo_Label2_t1": {
+					"type": "input",
+					"top": 13,
+					"left": 19,
+					"width": 241,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.Label2_t",
+					"stroke": "#000000",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_SqNo_Label3_t": {
+					"type": "input",
+					"top": 66,
+					"left": 19,
+					"width": 241,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.Label3_t",
+					"stroke": "#000000",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_SqNo_Label4_t": {
+					"type": "input",
+					"top": 118,
+					"left": 19,
+					"width": 241,
+					"height": 16,
+					"sizingX": "grow",
+					"dataSource": "Form.Label4_t",
+					"stroke": "#000000",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_SqNo_SizingButton_i": {
+					"type": "button",
+					"top": 364,
+					"left": 0,
+					"width": 292,
+					"height": 21,
+					"text": "This button used for sizing objects above",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_SqNo_SizingButton_i.4dm"
+				}
+			}
+		}
+	]
+}

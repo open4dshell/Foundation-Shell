@@ -1,0 +1,1 @@
+<!--Fnd_Log_DispatchEntry Does not require any parameters -->## Fnd\_Log\_DispatchEntryFnd\_Log\_DispatchEntry // Dispatch local/server files and host records; missing records always produce a fallback. Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

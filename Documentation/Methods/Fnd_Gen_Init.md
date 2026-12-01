@@ -1,0 +1,1 @@
+<!--Fnd_Gen_Init Does not require any parameters -->## Fnd\_Gen\_InitFnd\_Gen\_InitBuilds Storage.Fnd.Gen (the session state) and the per-process variables used by the Fnd\_Gen routines.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

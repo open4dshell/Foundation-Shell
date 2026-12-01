@@ -1,0 +1,177 @@
+﻿{
+	"windowTitle": "List Editor",
+	"windowMinWidth": 270,
+	"windowMinHeight": 100,
+	"formSizeAnchor": "Fnd_List_OKButton_i",
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onClick",
+		"onDoubleClick"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "612pt",
+		"paperHeight": "792pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_List_EditOneListItems_i": {
+					"type": "list",
+					"top": 17,
+					"left": 21,
+					"width": 229,
+					"height": 179,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"dataSource": "Form.editOneListItems",
+					"scrollbarVertical": "visible",
+					"scrollbarHorizontal": "hidden",
+					"dragging": "custom",
+					"dropping": "custom",
+					"stroke": "#000000",
+					"fill": "#FFFFFF",
+					"fontFamily": "System Font",
+					"fontSize": 12,
+					"borderStyle": "sunken",
+					"method": "ObjectMethods/Fnd_List_EditOneListItems_i.4dm",
+					"events": [
+						"onClick",
+						"onDoubleClick",
+						"onDrop",
+						"onDataChange"
+					]
+				},
+				"Fnd_List_AddButton_i": {
+					"type": "button",
+					"top": 16,
+					"left": 270,
+					"width": 63,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"text": "Add",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_List_AddButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_DeleteButton_i": {
+					"type": "button",
+					"top": 48,
+					"left": 270,
+					"width": 63,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"text": "Delete",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_List_DeleteButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_SortButton_i": {
+					"type": "button",
+					"top": 80,
+					"left": 270,
+					"width": 63,
+					"height": 20,
+					"sizingY": "move",
+					"dataSource": "",
+					"text": "Sort",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_List_SortButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_OKButton_i": {
+					"type": "button",
+					"top": 216,
+					"left": 264,
+					"width": 69,
+					"height": 20,
+					"dataSource": "",
+					"action": "accept",
+					"shortcutKey": "[Enter]",
+					"text": "OK",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false,
+					"defaultButton": true
+				},
+				"Fnd_List_CancelButton_i": {
+					"type": "button",
+					"top": 216,
+					"left": 183,
+					"width": 69,
+					"height": 20,
+					"dataSource": "",
+					"action": "cancel",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"stroke": "#000000",
+					"focusable": false
+				},
+				"Fnd_List_OffscreenButton_i1": {
+					"type": "button",
+					"top": 250,
+					"left": 39,
+					"width": 90,
+					"height": 20,
+					"dataSource": "",
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_List_OffscreenButton_i2": {
+					"type": "button",
+					"top": 273,
+					"left": 39,
+					"width": 90,
+					"height": 20,
+					"dataSource": "",
+					"shortcutKey": "[Return]",
+					"text": "Trap Return",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_List_OffscreenButton_i2.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	],
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	}
+}
