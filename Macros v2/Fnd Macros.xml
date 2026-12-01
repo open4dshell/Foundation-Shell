@@ -26,4 +26,10 @@
 <macro name="AutoWindow_f" version="2">
 <text><method>Fnd_Dev_Macro("AutoWindow|<method_name/>|<user_os/>|<method_path/>")</method></text>
 </macro>
+<macro name="AccessStorage_f" version="2">
+<text><method>Fnd_Dev_Macro("AccessStorage|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
+<macro name="AccessSingleton_f" version="2">
+<text><method>Fnd_Dev_Macro("AccessSingleton|<method_name/>|<user_os/>|<method_path/>")</method></text>
+</macro>
 </macros>

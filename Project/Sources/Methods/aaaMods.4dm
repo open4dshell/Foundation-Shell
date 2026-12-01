@@ -62,6 +62,7 @@ Case of
 			: ($ModDate_d=!2026-12-02!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
 				Fnd_Dev_Macro  // new, shared: inserts a code-editor macro's text, dated YYYY-MM-DD; called from Macros v2/Fnd Macros.xml
 				Fnd_Dev_MacroTemplate  // new: the text of each Foundation macro
+				Fnd_Dev_MacroTemplate  // AccessStorage and AccessSingleton: getter/setter templates backed by Storage or a shared singleton
 				Compiler_Fnd_MethodParameters  // typing for the two macro methods and Fnd_FCS_BuildAddMacros
 				Fnd_FCS_BuildAddMacros  // new: copies Macros v2 into the built component and signs it again (BUILD APPLICATION copies neither)
 				Fnd_FCS_BuildComponent  // calls Fnd_FCS_BuildAddMacros once the component is staged
