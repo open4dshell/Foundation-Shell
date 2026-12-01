@@ -540,6 +540,9 @@ If (False)  // So we never run this as code.
 	C_OBJECT(Fnd_FCS_BuildComponent; $0)
 	C_TEXT(Fnd_FCS_BuildComponent; $1)
 	C_BOOLEAN(Fnd_FCS_BuildSetAside; $1)
+	C_OBJECT(Fnd_FCS_BuildAddMacros; $1)
+	C_TEXT(Fnd_FCS_BuildAddMacros; $2)
+	C_BOOLEAN(Fnd_FCS_BuildAddMacros; $0)
 	
 	C_VARIANT(Fnd_FCS_WriteDocumentation; $1)  // An options object, or the method name as text
 	C_BOOLEAN(Fnd_FCS_WriteDocumentation; $2; $3; $4; $5)

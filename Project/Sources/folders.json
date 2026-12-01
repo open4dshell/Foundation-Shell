@@ -261,6 +261,7 @@
 	"Fnd_FCS": {
 		"methods": [
 			"Compiler_Fnd_FCS",
+			"Fnd_FCS_BuildAddMacros",
 			"Fnd_FCS_BuildSetAside",
 			"Fnd_FCS_CommandTableUpdate",
 			"Fnd_FCS_CompilationPath",

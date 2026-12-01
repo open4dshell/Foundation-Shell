@@ -8,6 +8,7 @@
 //   Release/BuildSettings/buildApp-<target>.4DSettings (nothing is built, and nothing
 //   rewritten, if that file is missing). The built component is placed in
 //   Builds/Components/Foundation-<target>/, a path that stays the same from release to release.
+//   The Macros v2 folder is copied into the built component, which is then signed again.
 //   The project is reloaded from disk and compiled first; a compilation error stops the build.
 
 // Access: Private
@@ -20,6 +21,7 @@
 
 // Created by Wayne Stewart (2021-08-10)
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude) 2026-12-02 - Copies Macros v2 into the built component and signs it again
 // ----------------------------------------------------
 
 #DECLARE($inVersionNumber_t : Text)->$status_o : Object
@@ -142,13 +144,16 @@ If (OK=1)  // If any of the previous steps failed OK will be 0
 			$staged_folder.create()
 			$built_folder.moveTo($staged_folder)
 			$built_b:=$staged_folder.folder("Foundation.4dbase").exists  // Only a component this build produced counts, not the last build's
-		End if 
+		End if
 		If ($built_b)
-			$status_o.path:=$staged_folder.folder("Foundation.4dbase").platformPath
-			Fnd_Log_AddEntry("Fnd_FCS_BuildComponent"; "Built "+$token_t+" into "+$buildFolderPath_t)  // Silent: a build may run unattended
-		Else 
+			$built_b:=Fnd_FCS_BuildAddMacros($staged_folder.folder("Foundation.4dbase"); $buildSettingsPath_t)  // Alerts its own failure
+			If ($built_b)
+				$status_o.path:=$staged_folder.folder("Foundation.4dbase").platformPath
+				Fnd_Log_AddEntry("Fnd_FCS_BuildComponent"; "Built "+$token_t+" into "+$buildFolderPath_t)  // Silent: a build may run unattended
+			End if
+		Else
 			ALERT("Component Build Failed: BUILD APPLICATION produced no component")
-		End if 
+		End if
 	Else 
 		ALERT("Component Build Failed"+$failure_t)  // Failure still stops for a human
 	End if 
