@@ -36,6 +36,7 @@
 				},
 				"OK": {
 					"type": "button",
+					"focusable": false,
 					"text": "Install",
 					"top": 522,
 					"left": 520,
@@ -51,6 +52,7 @@
 				},
 				"Cancel": {
 					"type": "button",
+					"focusable": false,
 					"text": "Cancel",
 					"top": 522,
 					"left": 430,
@@ -64,6 +66,7 @@
 				},
 				"readMore": {
 					"type": "button",
+					"focusable": false,
 					"text": "Read More",
 					"top": 522,
 					"left": 20,

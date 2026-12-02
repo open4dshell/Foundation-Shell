@@ -95,6 +95,7 @@
 				},
 				"btnKeep": {
 					"type": "button",
+					"focusable": false,
 					"text": "Keep My Version",
 					"top": 686,
 					"left": 380,
@@ -109,6 +110,7 @@
 				},
 				"btnUpdate": {
 					"type": "button",
+					"focusable": false,
 					"text": "Update",
 					"top": 686,
 					"left": 510,
@@ -121,9 +123,10 @@
 					"sizingX": "fixed",
 					"sizingY": "move"
 				},
-				"btnUpdateEdit": {
+				"btnMerge": {
 					"type": "button",
-					"text": "Update and Edit",
+					"focusable": false,
+					"text": "Merge by Hand",
 					"top": 686,
 					"left": 600,
 					"width": 120,
@@ -131,12 +134,13 @@
 					"events": [
 						"onClick"
 					],
-					"method": "ObjectMethods/btnUpdateEdit.4dm",
+					"method": "ObjectMethods/btnMerge.4dm",
 					"sizingX": "fixed",
 					"sizingY": "move"
 				},
 				"btnCancel": {
 					"type": "button",
+					"focusable": false,
 					"text": "Cancel",
 					"top": 686,
 					"left": 924,
@@ -150,6 +154,7 @@
 				},
 				"btnOK": {
 					"type": "button",
+					"focusable": false,
 					"text": "OK",
 					"top": 686,
 					"left": 1012,
@@ -165,6 +170,7 @@
 				},
 				"btnOpenMethod": {
 					"type": "button",
+					"focusable": false,
 					"text": "Open",
 					"top": 686,
 					"left": 17,

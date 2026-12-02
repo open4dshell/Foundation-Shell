@@ -411,6 +411,7 @@
 			"Fnd_Gen_HookBackupTidy",
 			"Fnd_Gen_HookIsOpen",
 			"Fnd_Gen_HookLines",
+			"Fnd_Gen_HookMerge",
 			"Fnd_Gen_HookNormalise",
 			"Fnd_Gen_HookPropose",
 			"Fnd_Gen_HookReview",

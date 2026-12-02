@@ -1,6 +1,6 @@
 //%attributes = {"invisible":true,"folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
-// Project Method: Fnd_Gen_HookApply ($update_o : Object {; $mode_t : Text}) --> Boolean
+// Project Method: Fnd_Gen_HookApply ($update_o : Object {; $mode_t : Text {; $code_t : Text}}) --> Boolean
 
 // Writes an update Fnd_Gen_HookUpdate classified for a hook into the host: the current template
 //   ("replace") or the merged code ("merge"). Without $mode_t the update's own offer decides, so
@@ -8,7 +8,7 @@
 //   "replace", the current template is written whatever the offer, which lets a hook with a
 //   conflict, or with no known origin, take Foundation's version; with "merge" the offer must be
 //   "merge"; with "proposed" the update's proposedText is written (see Fnd_Gen_HookPropose), whatever
-//   the offer. The host's present code is first saved to
+//   the offer; with "code" the text in $code_t is written, whatever the offer. The host's present code is first saved to
 //   <host database folder>/Foundation Backups/<name> <yyyy-mm-dd hh-mm-ss>.4dm (UTF-8); if that
 //   cannot be done, nothing is written. The backup folder is then tidied (see
 //   Fnd_Gen_HookBackupTidy). The method keeps its attributes. Returns True only if
@@ -19,15 +19,17 @@
 
 // Parameters:
 //   $update_o : Object : A result of Fnd_Gen_HookUpdate
-//   $mode_t   : Text   : "replace", "merge" or "proposed" (optional, default the update's offer)
+//   $mode_t   : Text   : "replace", "merge", "proposed" or "code" (optional, default the update's offer)
+//   $code_t   : Text   : The code to write, for "code" (optional)
 
 // Returns:
 //   $applied_b : Boolean : True if the hook was updated
 
 // Created by Wayne Stewart (Claude) on 2026-11-23
+// Wayne Stewart (Claude), 2026-12-02 - New mode "code" writes the text in $code_t
 // ----------------------------------------------------
 
-#DECLARE($update_o : Object; $mode_t : Text)->$applied_b : Boolean
+#DECLARE($update_o : Object; $mode_t : Text; $code_t : Text)->$applied_b : Boolean
 
 var $oldHandler_t; $hostCode_t; $newCode_t; $attributes_t; $stamp_t; $readBack_t; $firstLine_t; $cr_t : Text
 var $backup_file : 4D.File
@@ -40,7 +42,7 @@ If (($update_o#Null) && (Length($mode_t)=0))
 	$mode_t:=String($update_o.offer)
 End if
 
-If (($update_o#Null) && Fnd_Gen_RunningInHost && (Not(Is compiled mode(*))) && (($mode_t="replace") || ($mode_t="proposed") || (($mode_t="merge") && ($update_o.offer="merge"))))
+If (($update_o#Null) && Fnd_Gen_RunningInHost && (Not(Is compiled mode(*))) && (($mode_t="replace") || ($mode_t="proposed") || ($mode_t="code") || (($mode_t="merge") && ($update_o.offer="merge"))))
 
 	Case of
 		: ($mode_t="replace")
@@ -48,6 +50,9 @@ If (($update_o#Null) && Fnd_Gen_RunningInHost && (Not(Is compiled mode(*))) && (
 
 		: ($mode_t="proposed")
 			$newCode_t:=String($update_o.proposedText)
+
+		: ($mode_t="code")
+			$newCode_t:=$code_t
 			
 		: ($update_o.merge#Null)
 			$newCode_t:=String($update_o.merge.text)

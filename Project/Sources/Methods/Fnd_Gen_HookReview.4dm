@@ -7,9 +7,11 @@
 //   code and that Foundation would change (see Fnd_Gen_HookStates), each with its code now beside
 //   the code proposed for it (see Fnd_Gen_HookPropose). Keep My Version and Update only mark the
 //   highlighted method; OK writes every method marked Update and records every one marked Keep
-//   My Version, which is not offered again until Foundation changes its template; Update and Edit
-//   writes the highlighted method at once and opens it in the Method Editor. Cancel, Escape and
-//   the close box write and record nothing. Every method changed is backed up first (see
+//   My Version, which is not offered again until Foundation changes its template; Merge by Hand
+//   writes the highlighted method at once and opens it beside a temporary copy of the developer's
+//   code (see Fnd_Gen_HookMerge). When the window closes, the temporary method is deleted unless
+//   a merge is unfinished, which is reported. Cancel, Escape and the close box write and record
+//   nothing more. Every method changed is backed up first (see
 //   Fnd_Gen_HookApply). Called while the window is open, brings it to the front.
 //   Opens nothing when there is no such method, in a compiled host, or when Foundation is not
 //   running in a host.
@@ -19,11 +21,12 @@
 // Parameters: None
 
 // Created by Wayne Stewart (Claude) on 2026-11-27, after Dani Beaubien's CodeAnalysis method-differences window
+// Wayne Stewart (Claude), 2026-12-02 - Initial status says which hooks need Merge by Hand; the temporary merge method is cleaned up on close
 // ----------------------------------------------------
 
 var $window_i; $process_i : Integer
-var $processName_t; $json_t; $language_t; $key_t : Text
-var $states_c : Collection
+var $processName_t; $json_t; $language_t; $key_t; $names_t; $result_t : Text
+var $states_c; $merging_c : Collection
 var $all_o; $strings_o; $form_o; $state_o : Object
 
 $processName_t:="$Fnd_Gen_HookReview"
@@ -55,13 +58,36 @@ Else
 		
 		For each ($state_o; $states_c)
 			$state_o.decision:=""
-			$state_o.status:=""
+			$state_o.status:=String($strings_o.hookStatus_toReview)
+			
+			// Update is not offered for these, so the status says what to do
+			If (Bool($state_o.commentedOut) || (($state_o.warnings#Null) && ($state_o.warnings.query("code = :1"; "params").length>0) && (Position("#DECLARE"; String($state_o.currentText))>0)))
+				$state_o.status:=String($strings_o.hookStatus_mergeByHand)
+			End if 
 		End for each 
 		
 		$form_o:=New object("states"; $states_c; "current"; $states_c[0]; "strings"; $strings_o; "index"; 1)
+		$form_o.tempUsed:=False
 		
 		$window_i:=Open form window("Fnd_Shell_HookReview"; Plain form window; Horizontally centered; Vertically centered)
 		DIALOG("Fnd_Shell_HookReview"; $form_o)
 		CLOSE WINDOW  // No reference: one raises error 69 for a window opened by Open form window
+		
+		$merging_c:=$states_c.query("decision = :1"; "merging")
+		
+		If ($merging_c.length>0)
+			$names_t:=$merging_c.extract("name").join(", ")
+			ALERT(Replace string($strings_o.hookMergeUnfinished; "{{names}}"; $names_t; *))
+			
+		Else 
+			
+			If (Bool($form_o.tempUsed))
+				$result_t:=Fnd_Gen_HookMerge(Null; "cleanup")
+				
+				If (($result_t="manual") || ($result_t="open"))
+					ALERT(String($strings_o.hookTempDeleteByHand))
+				End if 
+			End if 
+		End if 
 	End if 
 End if 

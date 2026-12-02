@@ -64,7 +64,7 @@ End if
 $hostKeys_c:=Fnd_Gen_HookLines($hostCode_t; True)
 
 If (($versions_c#Null) && ($versions_c.length>0) && ($hostKeys_c.length>0))
-	$today_t:=String(Current date; Internal date abbreviated)
+	$today_t:=Substring(String(Current date; ISO date); 1; 10)
 	$currentText_t:=Replace string($versions_c[0].text; "{{date}}"; $today_t; *)
 	$update_o.currentText:=$currentText_t
 	$update_o.currentRelease:=String($versions_c[0].releases[0])

@@ -8,38 +8,46 @@
 //     "keep"       : Keep My Version: mark the hook "keep"; nothing is written or recorded yet
 //     "update"     : Update: mark the hook "update"; nothing is written yet. Not available for a
 //                    hook whose proposal has the developer's code commented out (commentedOut)
-//     "updateedit" : Update and Edit: the one action at once. Unless the hook is open in the
-//                    Method Editor (see Fnd_Gen_HookIsOpen), asks, then writes the proposed code
-//                    and opens the hook in the Method Editor; Cancel does not undo it
+//     "merge"      : Merge by Hand: the one action at once. Unless the hook or the temporary
+//                    method is open in the Method Editor, asks, then writes Foundation's template
+//                    into the hook, with the developer's code in a temporary method, and opens
+//                    both side by side (see Fnd_Gen_HookMerge); Cancel does not undo it. One hook
+//                    at a time. The hook's status is "Needs your code" until both windows are
+//                    closed, then "Merged"
 //     "ok"         : OK: write every hook marked "update" and record, in the update record's
 //                    hooksNotUpdated, every hook marked "keep", so it is not offered again until
 //                    Foundation changes its template (see Fnd_Gen_HookStates). Hooks not decided
-//                    are left alone. Closes the window (ACCEPT) if every write succeeded; if
-//                    one failed, says which, and leaves the window open
+//                    are left alone. First finishes every hook being merged, if its Method Editor
+//                    windows are closed (a hook still open, or one with no code of the developer's
+//                    after confirmation, keeps the window open). Closes the window (ACCEPT) if
+//                    every write succeeded; if one failed, says which, and leaves the window open
 //     "open"       : open the selected hook in the Method Editor, at any stage; nothing is
 //                    written or marked
 //     "activate"   : the window has come to the front: read every hook again, and treat one
-//                    changed in the meantime as dealt with
+//                    changed in the meantime as dealt with; finish a merge whose two Method
+//                    Editor windows have been closed
 //   Cancel and the close box need no action: nothing is written or recorded. A write goes
 //   through Fnd_Gen_HookApply, which backs the hook up first. After Keep My Version or Update
 //   the next hook still undecided is selected. A hook that has been dealt with shows the same
-//   code on both sides, and its three buttons are disabled.
+//   code on both sides, and its buttons are disabled. Update is also disabled for a hook with
+//   its code commented out, or whose code uses $0 or $1 where the template has a #DECLARE.
 
 // Access: Private
 
 // Parameters:
-//   $action_t : Text : show, keep, update, updateedit, ok, open or activate
+//   $action_t : Text : show, keep, update, merge, ok, open or activate
 
 // Created by Wayne Stewart (Claude) on 2026-11-27, after Dani Beaubien's CodeAnalysis method-differences window
+// Wayne Stewart (Claude), 2026-12-02 - Update and Edit replaced by Merge by Hand; finishes merges on activate and OK
 // ----------------------------------------------------
 
 #DECLARE($action_t : Text)
 
 var $count_i; $oldIndex_i; $index_i; $i; $probe_i : Integer
-var $url_t; $code_t; $oldHandler_t; $before_t; $names_t : Text
-var $reshow_b; $changeable_b; $closing_b; $opened_b : Boolean
+var $url_t; $code_t; $oldHandler_t; $before_t; $names_t; $result_t; $mergingName_t : Text
+var $reshow_b; $changeable_b; $closing_b; $opened_b; $notFinished_b; $blocked_b : Boolean
 var $state_o; $each_o; $record_o : Object
-var $failed_c; $kept_c : Collection
+var $failed_c; $kept_c; $open_c : Collection
 var $page_file : 4D.File
 
 $count_i:=Form.states.length
@@ -62,6 +70,26 @@ If ($count_i>0)
 			$opened_b:=True
 			
 		: ($action_t="activate")
+			
+			// A merge whose two windows have been closed is finished
+			For each ($each_o; Form.states)
+				
+				If ($each_o.decision="merging")
+					$result_t:=Fnd_Gen_HookMerge($each_o; "finish")
+					
+					If ($result_t="finished")
+						$each_o.decision:="merged"
+						$each_o.status:=String(Form.strings.hookDecision_merged)
+						$code_t:=""
+						$oldHandler_t:=Method called on error
+						ON ERR CALL("Fnd_Gen_SilentError")
+						METHOD GET CODE($each_o.name; $code_t; 0; *)
+						ON ERR CALL($oldHandler_t)
+						$each_o.hostText:=$code_t
+						$reshow_b:=($reshow_b || ($each_o.name=$state_o.name))
+					End if 
+				End if 
+			End for each 
 			
 			For each ($each_o; Form.states)
 				$code_t:=""
@@ -88,35 +116,89 @@ If ($count_i>0)
 		: (($action_t="update") && $changeable_b && (Not(Bool($state_o.commentedOut))))
 			$state_o.decision:="update"
 			
-		: (($action_t="updateedit") && $changeable_b)
+		: (($action_t="merge") && $changeable_b)
+			$mergingName_t:=""
 			
-			If (Fnd_Gen_HookIsOpen($state_o.name))
-				ALERT(Replace string(Form.strings.hookCloseFirst; "{{name}}"; $state_o.name; *))
+			For each ($each_o; Form.states)
+				
+				If ($each_o.decision="merging")
+					$mergingName_t:=$each_o.name
+				End if 
+			End for each 
+			
+			If ($mergingName_t#"")
+				ALERT(Replace string(Form.strings.hookMergeOneAtATime; "{{name}}"; $mergingName_t; *))
 				
 			Else 
-				CONFIRM(Replace string(Form.strings.hookConfirmNow; "{{name}}"; $state_o.name; *))
+				CONFIRM(Replace string(Form.strings.hookConfirmMerge; "{{name}}"; $state_o.name; *))
 				
 				If (OK=1)
+					$result_t:=Fnd_Gen_HookMerge($state_o; "open")  // Opens the two windows itself
 					
-					If (Fnd_Gen_HookApply($state_o; "proposed"))
-						$state_o.decision:="updated"
-						$state_o.hostText:=$state_o.proposedText
-						$opened_b:=True
-						
-					Else 
-						ALERT(Replace string(Form.strings.hookNotWritten; "{{name}}"; $state_o.name; *))
-					End if 
+					Case of 
+						: ($result_t="opened")
+							$state_o.decision:="merging"
+							$code_t:=""
+							$oldHandler_t:=Method called on error
+							ON ERR CALL("Fnd_Gen_SilentError")
+							METHOD GET CODE($state_o.name; $code_t; 0; *)
+							ON ERR CALL($oldHandler_t)
+							$state_o.hostText:=$code_t
+							Form.tempUsed:=True
+							
+						: ($result_t="busy")
+							ALERT(Replace string(Form.strings.hookMergeCloseFirst; "{{name}}"; $state_o.name; *))
+							
+						Else 
+							ALERT(Replace string(Form.strings.hookNotWritten; "{{name}}"; $state_o.name; *))
+					End case 
 				End if 
 			End if 
 			
 		: ($action_t="ok")
 			$failed_c:=New collection
 			$kept_c:=New collection
+			$open_c:=New collection
 			$reshow_b:=True
+			
+			// Hooks being merged are finished first
+			For each ($each_o; Form.states)
+				
+				If ($each_o.decision="merging")
+					$result_t:=Fnd_Gen_HookMerge($each_o; "finish")
+					
+					If ($result_t="empty")
+						CONFIRM(Replace string(Form.strings.hookMergeEmpty; "{{name}}"; $each_o.name; *))
+						
+						If (OK=1)
+							$result_t:=Fnd_Gen_HookMerge($each_o; "strip")
+							
+						Else 
+							$notFinished_b:=True
+						End if 
+					End if 
+					
+					Case of 
+						: ($result_t="finished")
+							$each_o.decision:="merged"
+							$each_o.status:=String(Form.strings.hookDecision_merged)
+							
+						: ($result_t="open")
+							$open_c.push($each_o.name)
+					End case 
+				End if 
+			End for each 
+			
+			If ($open_c.length>0)
+				ALERT(Replace string(Form.strings.hookMergeStillOpen; "{{names}}"; $open_c.join(", "); *))
+			End if 
 			
 			For each ($each_o; Form.states)
 				
 				Case of 
+					: (($open_c.length>0) || $notFinished_b)
+						// Not proceeding: the window stays open
+						
 					: ($each_o.decision="update")
 						
 						If ((Not(Fnd_Gen_HookIsOpen($each_o.name))) && Fnd_Gen_HookApply($each_o; "proposed"))
@@ -135,7 +217,7 @@ If ($count_i>0)
 				
 			End for each 
 			
-			If ($failed_c.length=0)
+			If (($open_c.length=0) && Not($notFinished_b) && ($failed_c.length=0))
 				// Recorded only now, so a Cancel after a failed OK leaves no trace of the Keep choices
 				If ($kept_c.length>0)
 					$record_o:=Fnd_Gen_UpdateRecord
@@ -159,8 +241,11 @@ If ($count_i>0)
 				ACCEPT
 				
 			Else 
-				$names_t:=$failed_c.join(", ")
-				ALERT(Replace string(Form.strings.hookNotWrittenList; "{{names}}"; $names_t; *))
+				
+				If ($failed_c.length>0)
+					$names_t:=$failed_c.join(", ")
+					ALERT(Replace string(Form.strings.hookNotWrittenList; "{{names}}"; $names_t; *))
+				End if 
 			End if 
 	End case 
 	
@@ -214,7 +299,10 @@ If ($count_i>0)
 		
 		$changeable_b:=(($state_o.decision="") || ($state_o.decision="keep") || ($state_o.decision="update"))
 		OBJECT SET ENABLED(*; "btnKeep"; $changeable_b)
-		OBJECT SET ENABLED(*; "btnUpdate"; $changeable_b && (Not(Bool($state_o.commentedOut))))
-		OBJECT SET ENABLED(*; "btnUpdateEdit"; $changeable_b)
+		
+		// Update is not offered where the old code uses $0 or $1 and the template has a #DECLARE
+		$blocked_b:=(($state_o.warnings#Null) && ($state_o.warnings.query("code = :1"; "params").length>0) && (Position("#DECLARE"; String($state_o.currentText))>0))
+		OBJECT SET ENABLED(*; "btnUpdate"; $changeable_b && (Not(Bool($state_o.commentedOut))) && Not($blocked_b))
+		OBJECT SET ENABLED(*; "btnMerge"; $changeable_b)
 	End if 
 End if 

@@ -59,6 +59,15 @@ Case of
 
 				//MARK: 2 December
 
+			: ($ModDate_d=!2026-12-02!) & ($Developer_t="WBS") & ($agent_t="Claude Sonnet 5.5")
+				Fnd_Gen_HookMerge  // new: Merge by Hand for the hook review; writes the template and a temporary method, opens both side by side, finishes and cleans up
+				Fnd_Gen_HookApply  // new mode "code" writes the text passed as a third parameter
+				Fnd_Gen_HookReviewAct  // Update and Edit replaced by Merge by Hand; merges finished on activate and OK; Update disabled when old $0/$1 code meets a #DECLARE
+				Fnd_Gen_HookReview  // initial status, temporary method cleanup, unfinished-merge alert
+				Fnd_Gen_HookReviewPage  // decisions merging and merged
+				Fnd_Gen_HookUpdate  // proposal date is ISO
+				Compiler_Fnd_MethodParameters  // typing for Fnd_Gen_HookMerge and Fnd_Gen_HookApply $3
+
 			: ($ModDate_d=!2026-12-02!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
 				Fnd_List_SetLoadedList  // new, shared (FND-103): the host's formula hands a loaded list reference back; stored in Fnd.List.loadedListRef
 				Fnd_List_EditOne2  // gets the list reference through Fnd_List_SetLoadedList, not a pointer to listRef_i

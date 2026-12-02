@@ -5,10 +5,10 @@
 // Builds the HTML page the hook review window shows for one hook: its name, one line saying
 //   what Foundation changed, anything to check before accepting, then the hook's code now on
 //   the left and the code proposed for it on the right, with the differences marked. For a
-//   hook already dealt with (decision "updated" or "edited") both sides are the code as it is
-//   now. The page is Resources/Fnd_Shell_Installer/review.html with diff.css. $state_o is a
+//   hook already dealt with (decision "updated", "edited", "merging" or "merged") both sides are
+//   the code as it is now. The page is Resources/Fnd_Shell_Installer/review.html with diff.css. $state_o is a
 //   result of Fnd_Gen_HookUpdate that Fnd_Gen_HookPropose has completed, optionally with a
-//   decision ("keep", "update", "updated" or "edited"); a hook whose proposal has the developer's code
+//   decision ("keep", "update", "updated", "edited", "merging" or "merged"); a hook whose proposal has the developer's code
 //   commented out carries the "commented" warning, and its lines are matched with their comment
 //   marks removed (Fnd_Gen_HookUncommentKeys), so the host's code lines up with its commented copy; $strings_o is the installer's strings (Resources/Fnd_Shell_Installer/strings.json)
 //   with the language code in lang.
@@ -23,6 +23,7 @@
 //   $html_t : Text : The page
 
 // Created by Wayne Stewart (Claude) on 2026-11-27, after Dani Beaubien's CodeAnalysis method-differences window
+// Wayne Stewart (Claude), 2026-12-02 - Decisions "merging" and "merged" show the hook as it is now
 // ----------------------------------------------------
 
 #DECLARE($state_o : Object; $strings_o : Object)->$html_t : Text
@@ -33,7 +34,7 @@ var $hostLines_c; $hostKeys_c; $afterLines_c; $afterKeys_c : Collection
 var $warning_o : Object
 
 $decision_t:=String($state_o.decision)
-$done_b:=(($decision_t="updated") || ($decision_t="edited"))
+$done_b:=(($decision_t="updated") || ($decision_t="edited") || ($decision_t="merging") || ($decision_t="merged"))
 
 $hostLines_c:=Fnd_Gen_HookLines($state_o.hostText)
 $hostKeys_c:=Fnd_Gen_HookLines($state_o.hostText; True)
@@ -53,6 +54,9 @@ If (Bool($state_o.commentedOut) && Not($done_b))
 End if 
 
 Case of 
+	: ($decision_t="merging")
+		$verdict_t:=$strings_o.hookVerdict_merging
+		
 	: ($done_b)
 		$verdict_t:=$strings_o.hookVerdict_done
 		

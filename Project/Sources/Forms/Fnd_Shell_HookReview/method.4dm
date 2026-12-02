@@ -11,7 +11,7 @@ Case of
 		OBJECT SET TITLE(*; "hdrStatus"; Form.strings.hookReviewStatus)
 		OBJECT SET TITLE(*; "btnKeep"; Form.strings.hookKeep)
 		OBJECT SET TITLE(*; "btnUpdate"; Form.strings.hookUpdate)
-		OBJECT SET TITLE(*; "btnUpdateEdit"; Form.strings.hookUpdateEdit)
+		OBJECT SET TITLE(*; "btnMerge"; Form.strings.hookMerge)
 		OBJECT SET TITLE(*; "btnOpenMethod"; Form.strings.hookOpen)
 		OBJECT SET TITLE(*; "btnCancel"; Form.strings.hookCancel)
 		OBJECT SET TITLE(*; "btnOK"; Form.strings.hookOK)
@@ -57,8 +57,10 @@ Case of
 		
 		$top_i:=$top_i+Menu bar height
 		SET WINDOW RECT($left_i; $top_i; $left_i+$width_i; $top_i+$height_i)
+		BRING TO FRONT(Current process)
 		
 		// Selects the first hook and shows it; the pages are local files for the reason given in the Fnd_Shell_Installer form method
+		LISTBOX SELECT ROW(*; "stateList"; 1)
 		Fnd_Gen_HookReviewAct("show")
 		
 	: (Form event code=On Activate)
