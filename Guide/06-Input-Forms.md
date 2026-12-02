@@ -234,7 +234,7 @@ one child (layout values are only an example; ids come from the catalog):
 					"currentItemPositionSource": "FPS.lineItemsCurrItemPos",
 					"selectedItemsSource": "FPS.lineItemsHighlighted",
 					"headerHeight": "1em", "scrollbarHorizontal": "automatic", "scrollbarVertical": "automatic",
-					"alternateFill": "#EDF3FE", "horizontalLineStroke": "transparent", "verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate", "horizontalLineStroke": "transparent", "verticalLineStroke": "transparent",
 					"events": ["onDoubleClick"], "method": "ObjectMethods/LineItems-List.4dm",
 					"columns": [
 						{"name": "LineItems-product", "dataSource": "This.product.ProductName", "dataSourceTypeHint": "text",

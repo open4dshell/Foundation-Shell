@@ -103,6 +103,15 @@ session; one argument reads it back. Tags are the constants `Fnd_Out_FontName`,
 `Fnd_Hook_Shell_Setup` or at the top of `Fnd_Hook_IO_DisplayTable`, as FPS sets
 `Fnd_Out_Default("allowPublish"; True)`.
 
+**Dark mode needs automatic colours.** The list follows the dark colour scheme
+only if its list box's Alternate Background Color is **Automatic Alternate** in
+the form editor (`"alternateFill": "automaticAlternate"` in the form's JSON).
+Foundation's own forms are set that way; a host copy of the output form made
+before 6.0.0 has a fixed light blue, which glares in the dark scheme. Leave
+`Fnd_Out_Fill` and `Fnd_Out_AltFill` unset for the same reason: a fixed colour
+stays fixed in both schemes. The toolbar strip above the list stays light for
+now.
+
 ## What the user sees
 
 **Select > View Options…** opens one floating palette that follows whichever
