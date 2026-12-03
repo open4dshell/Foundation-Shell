@@ -407,6 +407,7 @@
 			"Fnd_Gen_GetDatabaseInfo",
 			"Fnd_Gen_GetString",
 			"Fnd_Gen_HasTypingEntries",
+			"Fnd_Gen_HookAliases",
 			"Fnd_Gen_HookApply",
 			"Fnd_Gen_HookBackupTidy",
 			"Fnd_Gen_HookIsOpen",

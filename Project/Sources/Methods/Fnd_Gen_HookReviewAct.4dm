@@ -39,11 +39,13 @@
 
 // Created by Wayne Stewart (Claude) on 2026-11-27, after Dani Beaubien's CodeAnalysis method-differences window
 // Wayne Stewart (Claude), 2026-12-02 - Update and Edit replaced by Merge by Hand; finishes merges on activate and OK
+// Wayne Stewart (Claude), 2026-12-03 - Merge confirmation offers "Don't Tell Me Again" for the rest of the review
+// Wayne Stewart (Claude), 2026-12-03 - A merge left with an empty gap asks whether to finish it when the window comes back, not only at OK
 // ----------------------------------------------------
 
 #DECLARE($action_t : Text)
 
-var $count_i; $oldIndex_i; $index_i; $i; $probe_i : Integer
+var $count_i; $oldIndex_i; $index_i; $i; $probe_i; $answer_i : Integer
 var $url_t; $code_t; $oldHandler_t; $before_t; $names_t; $result_t; $mergingName_t : Text
 var $reshow_b; $changeable_b; $closing_b; $opened_b; $notFinished_b; $blocked_b : Boolean
 var $state_o; $each_o; $record_o : Object
@@ -76,6 +78,16 @@ If ($count_i>0)
 				
 				If ($each_o.decision="merging")
 					$result_t:=Fnd_Gen_HookMerge($each_o; "finish")
+					
+					// Nothing pasted, perhaps because Foundation's version needs nothing: asked once here, again at OK
+					If (($result_t="empty") && Not(Bool($each_o.emptyAsked)))
+						$each_o.emptyAsked:=True  // Set first: closing the confirmation brings the window to the front again
+						CONFIRM(Replace string(Form.strings.hookMergeEmpty; "{{name}}"; $each_o.name; *))
+						
+						If (OK=1)
+							$result_t:=Fnd_Gen_HookMerge($each_o; "strip")
+						End if 
+					End if 
 					
 					If ($result_t="finished")
 						$each_o.decision:="merged"
@@ -130,9 +142,20 @@ If ($count_i>0)
 				ALERT(Replace string(Form.strings.hookMergeOneAtATime; "{{name}}"; $mergingName_t; *))
 				
 			Else 
-				CONFIRM(Replace string(Form.strings.hookConfirmMerge; "{{name}}"; $state_o.name; *))
+				$answer_i:=1
 				
-				If (OK=1)
+				If (Not(Bool(Form.skipMergeConfirm)))
+					Fnd_Dlg_SetText(Replace string(Form.strings.hookConfirmMerge; "{{name}}"; $state_o.name; *))
+					Fnd_Dlg_SetButtons("*"; "*"; Form.strings.hookMergeDontAsk)
+					$answer_i:=Fnd_Dlg_Display  // 1 OK, 0 Cancel, 2 OK and don't ask again during this review
+					
+					If ($answer_i=2)
+						Form.skipMergeConfirm:=True
+						$answer_i:=1
+					End if 
+				End if 
+				
+				If ($answer_i=1)
 					$result_t:=Fnd_Gen_HookMerge($state_o; "open")  // Opens the two windows itself
 					
 					Case of 

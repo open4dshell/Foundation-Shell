@@ -1,0 +1,6 @@
+{
+	"6.1.0": {
+		"Fnd_Hook_Shell_Administration": "Explains how to offer only your own commands: call Fnd_List_Clear at the start of your code. Arrows now mark the gap for your code.",
+		"Fnd_Hook_Shell_Print": "Explains how to offer only your own commands: call Fnd_List_Clear at the start of your code. Arrows now mark the gap for your code."
+	}
+}

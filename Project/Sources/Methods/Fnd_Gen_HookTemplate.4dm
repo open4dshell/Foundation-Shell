@@ -15,6 +15,8 @@
 //   $template_t : Text : The template, or "" for an unknown name
 
 // Created by Wayne Stewart (Claude) on 2026-11-23
+// Wayne Stewart (Claude), 2026-12-03 - Administration and Print templates say how to offer only your own commands (Fnd_List_Clear)
+// Wayne Stewart (Claude), 2026-12-03 - Every gap for the developer's code carries its arrow lines (//▼▼▼ above, //▲▲▲ below)
 // ----------------------------------------------------
 
 #DECLARE($name_t : Text)->$template_t : Text
@@ -59,9 +61,11 @@ Case of
 		$lines_c.push("//End case ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -104,9 +108,11 @@ Case of
 		$lines_c.push("Fnd_Out_Active(True)  // Lists open in the Fnd_Out form; call Fnd_Out_Active(False) below for each table's own Output form")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -145,9 +151,11 @@ Case of
 		$lines_c.push("$allow_b:=True  // True = let Foundation handle the button normally.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -181,9 +189,11 @@ Case of
 		$lines_c.push("//End if ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -245,9 +255,11 @@ Case of
 		$lines_c.push("//End case ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 
 
@@ -280,9 +292,11 @@ Case of
 		$lines_c.push("//End if ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -314,9 +328,11 @@ Case of
 		$lines_c.push("//End if ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -345,9 +361,11 @@ Case of
 		$lines_c.push("//Fnd_List_AddToListEditor(\"My List\")")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -376,9 +394,11 @@ Case of
 		$lines_c.push("//Fnd_Menu_SetMenuItem(1; 5; \"Print.../P\")")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -432,9 +452,11 @@ Case of
 		$lines_c.push("Fnd_Out_ContextMenuPrepare")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		$lines_c.push("")
 		$lines_c.push("Fnd_Out_ContextMenuExecute  // Shows the menu and runs the item chosen")
@@ -483,9 +505,11 @@ Case of
 		$lines_c.push("$style_o:=New object  // An empty object leaves the row as it is. Font name and size belong to the list as a whole.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -537,9 +561,11 @@ Case of
 		$lines_c.push("//End case ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -587,9 +613,11 @@ Case of
 		$lines_c.push("$result_o:=Null  // Null = search the declared fields.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -628,9 +656,11 @@ Case of
 		$lines_c.push("$allow_b:=True  // True = let Foundation display the warning and delete the records.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -668,9 +698,11 @@ Case of
 		$lines_c.push("$allow_b:=True  // True = let Foundation handle it.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -712,7 +744,9 @@ Case of
 		$lines_c.push("//   every user. Move anything that should not be in every user's hands (passwords,")
 		$lines_c.push("//   renumbering records, importing data and the like) inside the If, and wrap")
 		$lines_c.push("//   sensitive commands in your own code below in the same test.")
-		$lines_c.push("// Comment out any command you don't want offered at all.")
+		$lines_c.push("// Comment out any command you don't want offered at all. To offer only your own")
+		$lines_c.push("//   commands, leave this section as it is and call Fnd_List_Clear at the start of your")
+		$lines_c.push("//   code below: it drops every command added here.")
 		$lines_c.push("")
 		$lines_c.push("If ((Current user=\"Designer\") || (Current user=\"Administrator\") || (User in group(Current user; \"Administration\")))  // Administrators only")
 		$lines_c.push("\t// 4D's Password Editor:")
@@ -734,9 +768,11 @@ Case of
 		$lines_c.push("//MARK:- End of Foundation's commands")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -795,9 +831,11 @@ Case of
 		$lines_c.push("//End case ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		$lines_c.push("")
 		$lines_c.push("If ($doAction_b)")
@@ -829,9 +867,11 @@ Case of
 		$lines_c.push("// ----------------------------------------------------")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -867,9 +907,11 @@ Case of
 		$lines_c.push("$doAction_b:=True  // Foundation's action, after your code, runs while this is True.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		$lines_c.push("")
 		$lines_c.push("If ($doAction_b)")
@@ -909,9 +951,11 @@ Case of
 		$lines_c.push("//Fnd_Nav_AddButtonMethod(\"MyMethod\"; \"My Button Title\"; 0x00FFFFFF; 0x00336699)  // White text on blue")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		$lines_c.push("")
 		$lines_c.push("Fnd_Nav_Display  // Display the Navigation Palette.")
@@ -943,9 +987,11 @@ Case of
 		$lines_c.push("//Fnd_Shell_OpenTableAdd(->[MyTable]; ->[MyOtherTable])  // ...or several at once.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -987,7 +1033,9 @@ Case of
 		$lines_c.push("//   anything that should not be in every user's hands (a report that shows salaries,")
 		$lines_c.push("//   say, or the editors themselves) inside the If, and wrap sensitive commands in")
 		$lines_c.push("//   your own code below in the same test.")
-		$lines_c.push("// Comment out any command you don't want offered at all.")
+		$lines_c.push("// Comment out any command you don't want offered at all. To offer only your own")
+		$lines_c.push("//   commands, leave this section as it is and call Fnd_List_Clear at the start of your")
+		$lines_c.push("//   code below: it drops every command added here.")
 		$lines_c.push("")
 		$lines_c.push("If ((Current user=\"Designer\") || (Current user=\"Administrator\") || (User in group(Current user; \"Administration\")))  // Administrators only")
 		$lines_c.push("\t// Nothing here yet: Foundation offers both editors to every user.")
@@ -1004,9 +1052,11 @@ Case of
 		$lines_c.push("//MARK:- End of Foundation's commands")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -1045,9 +1095,11 @@ Case of
 		$lines_c.push("$doAction_b:=True  // Foundation's action, after your code, runs while this is True.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		$lines_c.push("")
 		$lines_c.push("If ($doAction_b)")
@@ -1086,9 +1138,11 @@ Case of
 		$lines_c.push("$quitIsOK_b:=True  // True = allow the application to quit.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -1120,9 +1174,11 @@ Case of
 		$lines_c.push("//Fnd_Gen_SetDatabaseInfo(\"DatabaseURL\"; \"https://www.example.com\")")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -1174,9 +1230,11 @@ Case of
 		$lines_c.push("//End case ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		$lines_c.push("")
 		$lines_c.push("If ($doAction_b)")
@@ -1217,9 +1275,11 @@ Case of
 		$lines_c.push("//Fnd_List_SortList(\"asc\")  // Sort the commands: \"asc\", \"desc\" or \"none\" (the order they were added)")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -1251,9 +1311,11 @@ Case of
 		$lines_c.push("//End if ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -1284,9 +1346,11 @@ Case of
 		$lines_c.push("//Fnd_VS_SetFieldTitle(->[MyTable]MyField; \"My Field Title\")")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -1324,9 +1388,11 @@ Case of
 		$lines_c.push("//End case ")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 
@@ -1365,9 +1431,11 @@ Case of
 		$lines_c.push("$canDisplay_b:=True  // Every table, for every user.")
 		$lines_c.push("")
 		$lines_c.push("//MARK:- Your code")
+		$lines_c.push("//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼")
 		$lines_c.push("")
 		$lines_c.push("")
 		$lines_c.push("")
+		$lines_c.push("//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲")
 		$lines_c.push("//MARK:- End of your code")
 		
 	Else 

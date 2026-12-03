@@ -22,6 +22,7 @@
 
 // Created by Wayne Stewart (Claude) on 2026-11-27, after Dani Beaubien's CodeAnalysis method-differences window
 // Wayne Stewart (Claude), 2026-12-02 - Initial status says which hooks need Merge by Hand; the temporary merge method is cleaned up on close
+// Wayne Stewart (Claude), 2026-12-03 - The review process has Foundation's menu bar, so its text can be copied, and a Window menu item
 // ----------------------------------------------------
 
 var $window_i; $process_i : Integer
@@ -37,6 +38,7 @@ If (Current process name#$processName_t)
 	
 Else 
 	Fnd_Gen_Init
+	Fnd_Gen_MenuBar  // A process has no menu bar of its own: without it there is no Edit menu, so no copying from the window
 	Fnd_Shell_ExcludeFromQuit($processName_t)
 	
 	$states_c:=Fnd_Gen_HookStates.query("offer # :1"; "replace").orderBy("name asc")
@@ -68,9 +70,12 @@ Else
 		
 		$form_o:=New object("states"; $states_c; "current"; $states_c[0]; "strings"; $strings_o; "index"; 1)
 		$form_o.tempUsed:=False
+		$form_o.skipMergeConfirm:=False
 		
 		$window_i:=Open form window("Fnd_Shell_HookReview"; Plain form window; Horizontally centered; Vertically centered)
+		Fnd_Menu_Window_Add(String($strings_o.hookReviewTitle))
 		DIALOG("Fnd_Shell_HookReview"; $form_o)
+		Fnd_Menu_Window_Remove
 		CLOSE WINDOW  // No reference: one raises error 69 for a window opened by Open form window
 		
 		$merging_c:=$states_c.query("decision = :1"; "merging")

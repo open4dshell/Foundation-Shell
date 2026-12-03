@@ -32,9 +32,11 @@ $currentTable_ptr:=Fnd_Gen_CurrentTable
 $doAction_b:=True  // Foundation's action, after your code, runs while this is True.
 
 //MARK:- Your code
+//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
 
 
 
+//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 //MARK:- End of your code
 
 If ($doAction_b)

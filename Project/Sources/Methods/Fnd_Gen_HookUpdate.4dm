@@ -21,6 +21,10 @@
 //     currentText    : Text   : the current template (CR line ends, today's date)
 //     merge          : Object : the Fnd_Gen_DiffMerge3 result, for "merge" and "conflict", else Null
 //     hostText       : Text   : the code passed in
+//     changeNotes    : Collection : what Foundation changed since the template the hook started from:
+//                               {release; note} for each shipped version newer than it that has a
+//                               note (HookTemplates.json "note"), newest first; empty if the hook is
+//                               current or its base is unknown
 //   Texts are compared normalised (see
 //   Fnd_Gen_HookNormalise). The template the hook started from is the shipped
 //   version with the fewest changed lines against the hook, accepted only if at least half of its
@@ -36,17 +40,19 @@
 //   $update_o : Object : The classification
 
 // Created by Wayne Stewart (Claude) on 2026-11-23
+// Wayne Stewart (Claude), 2026-12-03 - A host hook is compared as Fnd_Gen_HookNormalise gives it, so its arrow lines do not matter
+// Wayne Stewart (Claude), 2026-12-03 - changeNotes: the notes of the versions newer than the one the hook began from
 // ----------------------------------------------------
 
 #DECLARE($name_t : Text; $hostCode_t : Text)->$update_o : Object
 
 var $oldHandler_t; $today_t; $normHost_t; $normVersion_t; $baseText_t; $currentText_t; $key_t : Text
-var $i; $exact_i; $changed_i; $bestChanged_i; $bestIndex_i; $common_i; $nonEmpty_i; $bestCommon_i; $bestNonEmpty_i; $k : Integer
+var $i; $exact_i; $baseIndex_i; $changed_i; $bestChanged_i; $bestIndex_i; $common_i; $nonEmpty_i; $bestCommon_i; $bestNonEmpty_i; $k : Integer
 var $versions_c; $hostKeys_c; $hostLines_c; $versionKeys_c; $hunks_c; $deleted_c; $baseKeys_c; $baseLines_c; $currentKeys_c; $currentLines_c : Collection
 var $archive_o; $hunk_o; $keys_o; $merge_o : Object
 var $archive_file : 4D.File
 
-$update_o:=New object("name"; $name_t; "state"; "unknown"; "offer"; "none"; "baseRelease"; ""; "currentRelease"; ""; "baseText"; ""; "currentText"; ""; "merge"; Null; "hostText"; $hostCode_t)
+$update_o:=New object("name"; $name_t; "state"; "unknown"; "offer"; "none"; "baseRelease"; ""; "currentRelease"; ""; "baseText"; ""; "currentText"; ""; "merge"; Null; "hostText"; $hostCode_t; "changeNotes"; New collection)
 
 $archive_file:=File("/RESOURCES/Fnd_Shell_Installer/HookTemplates.json")
 
@@ -68,10 +74,11 @@ If (($versions_c#Null) && ($versions_c.length>0) && ($hostKeys_c.length>0))
 	$currentText_t:=Replace string($versions_c[0].text; "{{date}}"; $today_t; *)
 	$update_o.currentText:=$currentText_t
 	$update_o.currentRelease:=String($versions_c[0].releases[0])
-	$normHost_t:=$hostKeys_c.join(Char(Line feed))
+	$normHost_t:=Fnd_Gen_HookNormalise($hostCode_t)  // Not the keys joined: Fnd_Gen_HookNormalise also drops the arrow lines
 
 	// Is it exactly a shipped template? Index 0 is the current one.
 	$exact_i:=-1
+	$baseIndex_i:=-1
 	$i:=0
 
 	While (($exact_i<0) && ($i<$versions_c.length))
@@ -90,6 +97,7 @@ If (($versions_c#Null) && ($versions_c.length>0) && ($hostKeys_c.length>0))
 
 		: ($exact_i>0)
 			$update_o.state:="superseded"
+			$baseIndex_i:=$exact_i
 			$update_o.offer:="replace"
 			$update_o.baseRelease:=$versions_c[$exact_i].releases.join(", ")
 			$update_o.baseText:=Replace string($versions_c[$exact_i].text; "{{date}}"; $today_t; *)
@@ -142,6 +150,7 @@ If (($versions_c#Null) && ($versions_c.length>0) && ($hostKeys_c.length>0))
 			End for
 
 			If (($bestIndex_i>=0) && ($bestNonEmpty_i>0) && (($bestCommon_i*2)>=$bestNonEmpty_i))
+				$baseIndex_i:=$bestIndex_i
 				$update_o.baseRelease:=$versions_c[$bestIndex_i].releases.join(", ")
 				$baseText_t:=Replace string($versions_c[$bestIndex_i].text; "{{date}}"; $today_t; *)
 				$update_o.baseText:=$baseText_t
@@ -186,4 +195,13 @@ If (($versions_c#Null) && ($versions_c.length>0) && ($hostKeys_c.length>0))
 				$update_o.baseRelease:=""
 			End if
 	End case
+
+	// The versions newer than the base, newest first (index 0 is the newest); the release a version arrived in is its last
+	For ($i; 0; $baseIndex_i-1)
+
+		If (Length(String($versions_c[$i].note))>0)
+			$update_o.changeNotes.push(New object("release"; String($versions_c[$i].releases[$versions_c[$i].releases.length-1]); "note"; String($versions_c[$i].note)))
+		End if
+
+	End for
 End if

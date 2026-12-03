@@ -108,12 +108,19 @@ proposal is a best guess. Expect to see:
   after the markers. A Foundation 5 Find hook, for instance, usually calls
   `Fnd_Find_Display` itself; Foundation 6 calls it for you, after your code.
 * Your declarations clashing with the variables Foundation's lines now set.
+* `$0`, `$1` and so on in your code, where Foundation 6 names them in `#DECLARE`. A hook
+  that copies `$1` into a local and returns a local through `$0` needs only those two
+  lines changed, and the `C_` declarations of `$0` and `$1` removed. In
+  `Fnd_Hook_IO_InputFormButton`, `$0:=$OKToProceed_b` becomes `$allow_b:=$OKToProceed_b`,
+  and `$Button_t:=$1` is deleted: 4D ignores case in variable names, so `$Button_t` is
+  already the template's `$button_t`. The review window lists the new names for each hook,
+  and Merge by Hand repeats them above the gap. Neither changes your code.
 
 There are two ways through it.
 
-**In the review window.** Choose **Update and Edit** for every hook, not Update, and
-tidy each one in the Method Editor as it opens. Foundation backs each method up first, in
-the Foundation Backups folder of your database, for 30 days.
+**In the review window.** Choose **Merge by Hand** for every hook, not Update, and
+move your code across in the Method Editor as each pair of windows opens. Foundation backs
+each method up first, in the Foundation Backups folder of your database, for 30 days.
 
 **Side by side (recommended).**
 

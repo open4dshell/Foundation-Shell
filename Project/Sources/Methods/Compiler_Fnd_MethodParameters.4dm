@@ -23,6 +23,7 @@
 // ----------------------------------------------------
 
 // ==== BEGIN COMPILER TYPING BLOCK — commented out under Direct typing ====
+/*
 
 
 
@@ -858,6 +859,8 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Gen_HookReviewPage; $0)
 	C_OBJECT(Fnd_Gen_HookReviewPage; $1; $2)
 	C_TEXT(Fnd_Gen_HookReviewAct; $1)
+	C_COLLECTION(Fnd_Gen_HookAliases; $0)
+	C_TEXT(Fnd_Gen_HookAliases; $1; $2)
 	C_TEXT(Fnd_Gen_HookMerge; $0; $2)
 	C_OBJECT(Fnd_Gen_HookMerge; $1)
 	C_BOOLEAN(Fnd_Gen_HookIsOpen; $0)
@@ -2077,5 +2080,6 @@ End if
 
 
 
+*/
 // ==== END COMPILER TYPING BLOCK ====
 

@@ -29,9 +29,11 @@
 //Fnd_Nav_AddButtonMethod("MyMethod"; "My Button Title"; 0x00FFFFFF; 0x00336699)  // White text on blue
 
 //MARK:- Your code
+//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
 
 
 
+//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 //MARK:- End of your code
 
 Fnd_Nav_Display  // Display the Navigation Palette.

@@ -35,7 +35,9 @@
 //   anything that should not be in every user's hands (a report that shows salaries,
 //   say, or the editors themselves) inside the If, and wrap sensitive commands in
 //   your own code below in the same test.
-// Comment out any command you don't want offered at all.
+// Comment out any command you don't want offered at all. To offer only your own
+//   commands, leave this section as it is and call Fnd_List_Clear at the start of your
+//   code below: it drops every command added here.
 
 If ((Current user="Designer") || (Current user="Administrator") || (User in group(Current user; "Administration")))  // Administrators only
 	// Nothing here yet: Foundation offers both editors to every user.
@@ -52,7 +54,9 @@ Fnd_List_AddItem(Fnd_Loc_GetString("Fnd_Shell"; "LabelEditor"); "Fnd_Prnt_LabelE
 //MARK:- End of Foundation's commands
 
 //MARK:- Your code
+//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
 
 
 
+//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 //MARK:- End of your code

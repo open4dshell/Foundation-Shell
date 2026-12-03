@@ -14,6 +14,8 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-11-23
+// Wayne Stewart (Claude), 2026-12-03 - Fnd_Gen_HookAliases cases
+// Wayne Stewart (Claude), 2026-12-03 - Arrow lines: Fnd_Gen_HookNormalise ignores them, Fnd_Gen_HookPropose keeps one pair
 // ----------------------------------------------------
 
 var $cr_t; $lf_t; $tab_t; $name_t; $beta3_t; $beta4_t; $current_t; $hostText_t; $reindented_t; $line_t; $hostLine_t; $findText_t : Text
@@ -26,10 +28,17 @@ var $found_c; $propLines_c; $hostBody_c : Collection
 var $commented_o : Object
 var $rewritten_t : Text
 var $inside_b; $allComments_b; $allKept_b : Boolean
+var $aliasTemplate_t; $aliasCode_t : Text
+var $aliases_c : Collection
+var $down_t; $up_t; $arrowTemplate_t; $arrowHost_t : Text
+var $down_i; $up_i; $code_i; $end_i : Integer
+var $arrowLines_c : Collection
 
 $cr_t:=Char(Carriage return)
 $lf_t:=Char(Line feed)
 $tab_t:=Char(Tab)
+$down_t:=("//"+("▼"*48))
+$up_t:=("//"+("▲"*48))
 
 //MARK:- Fnd_Gen_HookNormalise
 Fnd_Test_Assert(Compare strings(Fnd_Gen_HookNormalise("//%attributes = {\"shared\":true}"+$cr_t+"a"+$cr_t+"b"); "a"+$lf_t+"b"; sk char codes)=0; "the //%attributes line should be dropped but the result was "+Fnd_Gen_HookNormalise("//%attributes = {\"shared\":true}"+$cr_t+"a"+$cr_t+"b"))
@@ -47,6 +56,11 @@ Fnd_Test_Assert(Compare strings(Fnd_Gen_HookNormalise("a"+$cr_t+"b"); Fnd_Gen_Ho
 Fnd_Test_Assert(Compare strings(Fnd_Gen_HookNormalise("a"+$cr_t+"b"); Fnd_Gen_HookNormalise("a"+$cr_t+$lf_t+"b"); sk char codes)=0; "CR and CRLF should be equal")
 Fnd_Test_Assert(Compare strings(Fnd_Gen_HookNormalise("abc"); Fnd_Gen_HookNormalise("ABC"); sk char codes)#0; "the comparison should be case-sensitive")
 Fnd_Test_Assert(Fnd_Gen_HookLines("").length=0; "empty code (a hook with no base) should give no lines")  // Raised error 15 interpreted until the && operand was parenthesised
+
+//MARK:- Fnd_Gen_HookNormalise: arrow lines
+Fnd_Test_Assert(Compare strings(Fnd_Gen_HookNormalise("a"+$cr_t+"//MARK:- Your code"+$cr_t+$down_t+$cr_t+$cr_t+$cr_t+$cr_t+$up_t+$cr_t+"//MARK:- End of your code"); Fnd_Gen_HookNormalise("a"+$cr_t+"//MARK:- Your code"+$cr_t+$cr_t+$cr_t+$cr_t+"//MARK:- End of your code"); sk char codes)=0; "a gap with and without arrow lines should normalise to the same text but gave "+Fnd_Gen_HookNormalise("a"+$cr_t+"//MARK:- Your code"+$cr_t+$down_t+$cr_t+$cr_t+$cr_t+$cr_t+$up_t+$cr_t+"//MARK:- End of your code"))
+Fnd_Test_Assert(Compare strings(Fnd_Gen_HookNormalise("a"+$cr_t+$tab_t+$down_t+"  "+$cr_t+"b"); Fnd_Gen_HookNormalise("a"+$cr_t+"b"); sk char codes)=0; "an indented arrow line should be ignored too")
+Fnd_Test_Assert(Compare strings(Fnd_Gen_HookNormalise("a"+$cr_t+"//▼ my note"+$cr_t+"b"); Fnd_Gen_HookNormalise("a"+$cr_t+"b"); sk char codes)#0; "a comment that merely starts with an arrow is not an arrow line")
 
 //MARK:- template drift guard
 // A template edited in Fnd_Gen_HookTemplate without rebuilding HookTemplates.json would leave the
@@ -77,6 +91,7 @@ $update_o:=Fnd_Gen_HookUpdate("Fnd_Hook_IO_DisplayTable"; $reindented_t)
 Fnd_Test_Assert($update_o.state="current"; "the current template, re-indented, should be current but is "+$update_o.state)
 Fnd_Test_Assert($update_o.offer="none"; "the current template should offer nothing but offers "+$update_o.offer)
 Fnd_Test_Assert(Length($update_o.currentRelease)>0; "the current release should be set")
+Fnd_Test_Assert($update_o.changeNotes.length=0; "a current hook should have no change notes")
 
 //MARK:- Fnd_Gen_HookUpdate: superseded
 // [1] is the beta.4 template and [2] the beta.3 one (shared by beta.1 and beta.2): both are older than the rc.1 layout
@@ -93,6 +108,13 @@ Fnd_Test_Assert($update_o.state="superseded"; "the beta.3 text should be superse
 Fnd_Test_Assert($update_o.offer="replace"; "the beta.3 text should offer replace but offers "+$update_o.offer)
 Fnd_Test_Assert(Position("beta.3"; $update_o.baseRelease)>0; "the base release should name beta.3 but is "+$update_o.baseRelease)
 
+//MARK:- Fnd_Gen_HookUpdate: changeNotes
+// Administration's 6.0.0 template is superseded by the 6.1.0 one, which carries a note (HookTemplates.json)
+$update_o:=Fnd_Gen_HookUpdate("Fnd_Hook_Shell_Administration"; Replace string($archive_o.Fnd_Hook_Shell_Administration[1].text; "{{date}}"; "Mon, 1 Jan 2024"; *))
+Fnd_Test_Assert($update_o.state="superseded"; "Administration's earlier template should be superseded but is "+$update_o.state)
+Fnd_Test_Assert($update_o.changeNotes.length>0; "a superseded Administration hook should have a change note")
+Fnd_Test_Assert(Length(String($update_o.changeNotes[0].note))>0; "the change note should have text")
+
 //MARK:- Fnd_Gen_HookUpdate: edited, base unknown
 $update_o:=Fnd_Gen_HookUpdate("Fnd_Hook_IO_DisplayTable"; "// my own hook"+$cr_t+"ALERT(\"hello\")"+$cr_t)
 Fnd_Test_Assert($update_o.state="edited"; "an unrelated text should be edited but is "+$update_o.state)
@@ -100,6 +122,7 @@ Fnd_Test_Assert($update_o.offer="compare"; "an unrelated text should offer compa
 Fnd_Test_Assert(Length($update_o.baseRelease)=0; "an unrelated text should have no base release but has "+$update_o.baseRelease)
 
 $update_o:=Fnd_Gen_HookUpdate("Fnd_Hook_NoSuchHook"; "ALERT(\"hello\")")
+Fnd_Test_Assert($update_o.changeNotes.length=0; "a hook with no template should have no change notes")
 Fnd_Test_Assert($update_o.state="unknown"; "a hook with no template should be unknown but is "+$update_o.state)
 Fnd_Test_Assert($update_o.offer="none"; "a hook with no template should offer nothing")
 
@@ -299,6 +322,36 @@ End for
 
 Fnd_Test_Assert($allKept_b; "every body line of the host should appear in the commented proposal")
 
+//MARK:- Fnd_Gen_HookPropose: arrow lines
+// The developer's lines go between the template's arrows, and each arrow line appears once
+$arrowTemplate_t:=Fnd_Gen_HookTemplate("Fnd_Hook_IO_DisplayTable")
+$state_o:=Fnd_Gen_HookUpdate("Fnd_Hook_IO_DisplayTable"; Replace string($current_t; "//MARK:- Your code"+$cr_t; "//MARK:- Your code"+$cr_t+$hostLine_t+$cr_t; *))
+$state_o.currentText:=$arrowTemplate_t  // HookTemplates.json carries no arrows until it is rebuilt at release
+Fnd_Gen_HookPropose($state_o)
+$arrowLines_c:=Split string($state_o.proposedText; $cr_t)
+Fnd_Test_Assert(($arrowLines_c.indexOf($down_t)>=0) && ($arrowLines_c.indexOf($down_t)=$arrowLines_c.lastIndexOf($down_t)); "a proposal from a hook without arrows should have the down arrow line once but it is at "+String($arrowLines_c.indexOf($down_t))+" and "+String($arrowLines_c.lastIndexOf($down_t)))
+Fnd_Test_Assert(($arrowLines_c.indexOf($up_t)>=0) && ($arrowLines_c.indexOf($up_t)=$arrowLines_c.lastIndexOf($up_t)); "a proposal from a hook without arrows should have the up arrow line once but it is at "+String($arrowLines_c.indexOf($up_t))+" and "+String($arrowLines_c.lastIndexOf($up_t)))
+$open_i:=$arrowLines_c.indexOf("//MARK:- Your code")
+$down_i:=$arrowLines_c.indexOf($down_t)
+$code_i:=$arrowLines_c.indexOf($hostLine_t)
+$up_i:=$arrowLines_c.indexOf($up_t)
+$end_i:=$arrowLines_c.indexOf("//MARK:- End of your code")
+Fnd_Test_Assert(($open_i<$down_i) && ($down_i<$code_i) && ($code_i<$up_i) && ($up_i<$end_i); "the developer's line should sit between the arrows but the lines are at "+String($open_i)+", "+String($down_i)+", "+String($code_i)+", "+String($up_i)+", "+String($end_i))
+
+// A hook that already has arrows: still once each, the code between them
+$arrowHost_t:=Replace string($arrowTemplate_t; $down_t+$cr_t; $down_t+$cr_t+$hostLine_t+$cr_t; *)
+$state_o:=Fnd_Gen_HookUpdate("Fnd_Hook_IO_DisplayTable"; $arrowHost_t)
+$state_o.currentText:=$arrowTemplate_t
+Fnd_Gen_HookPropose($state_o)
+$arrowLines_c:=Split string($state_o.proposedText; $cr_t)
+Fnd_Test_Assert(($arrowLines_c.indexOf($down_t)>=0) && ($arrowLines_c.indexOf($down_t)=$arrowLines_c.lastIndexOf($down_t)); "a proposal from a hook with arrows should have the down arrow line once but it is at "+String($arrowLines_c.indexOf($down_t))+" and "+String($arrowLines_c.lastIndexOf($down_t)))
+Fnd_Test_Assert(($arrowLines_c.indexOf($up_t)>=0) && ($arrowLines_c.indexOf($up_t)=$arrowLines_c.lastIndexOf($up_t)); "a proposal from a hook with arrows should have the up arrow line once but it is at "+String($arrowLines_c.indexOf($up_t))+" and "+String($arrowLines_c.lastIndexOf($up_t)))
+$down_i:=$arrowLines_c.indexOf($down_t)
+$code_i:=$arrowLines_c.indexOf($hostLine_t)
+$up_i:=$arrowLines_c.indexOf($up_t)
+Fnd_Test_Assert(($down_i<$code_i) && ($code_i<$up_i); "the developer's line should stay between the arrows but the lines are at "+String($down_i)+", "+String($code_i)+", "+String($up_i))
+Fnd_Test_Assert(Compare strings(Fnd_Gen_HookNormalise($arrowTemplate_t); Fnd_Gen_HookNormalise(Replace string($arrowTemplate_t; $down_t+$cr_t; ""; *)); sk char codes)=0; "a hook with and without its arrows should compare as the same")
+
 //MARK:- Fnd_Gen_HookReviewPage
 $strings_o:=JSON Parse(File("/RESOURCES/Fnd_Shell_Installer/strings.json").getText("UTF-8")).en
 $strings_o.lang:="en"
@@ -322,6 +375,45 @@ $page_t:=Fnd_Gen_HookReviewPage($state_o; $strings_o)
 Fnd_Test_Assert(Position(Fnd_Gen_DiffEsc($strings_o.hookVerdict_done); $page_t)>0; "an updated hook's page should say so")
 Fnd_Test_Assert(Position("ul class=\"warn\""; $page_t)=0; "an updated hook's page should show no warnings")
 Fnd_Test_Assert((Position(" fnd-diff-add\""; $page_t)=0) && (Position(" fnd-diff-del\""; $page_t)=0); "an updated hook's page should show no differences")
+
+//MARK:- Fnd_Gen_HookAliases
+$aliasTemplate_t:="#DECLARE($button_t : Text)->$allow_b : Boolean"
+
+// The host's old InputFormButton: $Button_t is $button_t in 4D (names ignore case), so $1 is flagged same
+$aliasCode_t:="//%attributes = {}"+$cr_t+"C_BOOLEAN($0; $OKToProceed_b; $ShowCancelDialog_b)"+$cr_t+"C_TEXT($1; $Button_t)"+$cr_t+"$Button_t:=$1"+$cr_t+"$OKToProceed_b:=True"+$cr_t+"$0:=$OKToProceed_b"
+$aliases_c:=Fnd_Gen_HookAliases($aliasCode_t; $aliasTemplate_t)
+Fnd_Test_Assert($aliases_c.length=2; "$1 and $0 should both be listed but there were "+String($aliases_c.length))
+Fnd_Test_Assert(($aliases_c.length=2) && (Compare strings(String($aliases_c[0].param); "$1"; sk char codes)=0) && (Compare strings(String($aliases_c[0].local); "$Button_t"; sk char codes)=0) && (Compare strings(String($aliases_c[0].name); "$button_t"; sk char codes)=0) && Bool($aliases_c[0].same); "$1 should map to $button_t with the local $Button_t, flagged same")
+Fnd_Test_Assert(($aliases_c.length=2) && (Compare strings(String($aliases_c[1].param); "$0"; sk char codes)=0) && (Compare strings(String($aliases_c[1].local); "$OKToProceed_b"; sk char codes)=0) && (Compare strings(String($aliases_c[1].name); "$allow_b"; sk char codes)=0) && Not(Bool($aliases_c[1].same)); "$0 should map to $allow_b with the local $OKToProceed_b, not flagged same")
+
+// Two entries, $1 first and $0 last, with LF line ends and a trailing comment
+$aliasCode_t:="C_TEXT($1)"+$lf_t+"$btn_t:=$1  // the button"+$lf_t+"// $0:=$ignored"+$lf_t+"$0:=$ok_b"
+$aliases_c:=Fnd_Gen_HookAliases($aliasCode_t; $aliasTemplate_t)
+Fnd_Test_Assert($aliases_c.length=2; "$1 and $0 should both be listed but there were "+String($aliases_c.length))
+Fnd_Test_Assert(($aliases_c.length=2) && (Compare strings(String($aliases_c[0].param); "$1"; sk char codes)=0) && (Compare strings(String($aliases_c[0].name); "$button_t"; sk char codes)=0) && (Compare strings(String($aliases_c[0].local); "$btn_t"; sk char codes)=0); "$1 should come first, as $button_t, with the local $btn_t")
+Fnd_Test_Assert(($aliases_c.length=2) && (Compare strings(String($aliases_c[1].param); "$0"; sk char codes)=0) && (Compare strings(String($aliases_c[1].name); "$allow_b"; sk char codes)=0) && (Compare strings(String($aliases_c[1].local); "$ok_b"; sk char codes)=0); "$0 should come last, as $allow_b, with the local $ok_b")
+
+// $1 used directly, with CRLF line ends: no local
+$aliasCode_t:="If ($1=\"save\")"+$cr_t+$lf_t+"End if"
+$aliases_c:=Fnd_Gen_HookAliases($aliasCode_t; $aliasTemplate_t)
+Fnd_Test_Assert(($aliases_c.length=1) && (Length(String($aliases_c[0].local))=0) && (Compare strings(String($aliases_c[0].name); "$button_t"; sk char codes)=0); "$1 used directly should be listed with no local")
+
+// $10 is not $1, and a comment is not use
+$aliasCode_t:="ALERT($10)"+$cr_t+"// $1 is the button"+$cr_t+"$x:=$1x"
+$aliases_c:=Fnd_Gen_HookAliases($aliasCode_t; $aliasTemplate_t)
+Fnd_Test_Assert($aliases_c.length=0; "$10, $1x and a comment should not count as $1 but there were "+String($aliases_c.length))
+
+// No return name in the template: no $0 entry, and none without parameters
+$aliases_c:=Fnd_Gen_HookAliases("$0:=$ok_b"; "#DECLARE($button_t : Text)")
+Fnd_Test_Assert($aliases_c.length=0; "a template without -> should give no $0 entry")
+$aliases_c:=Fnd_Gen_HookAliases("$1:=2"+$cr_t+"$0:=$ok_b"; "#DECLARE()->$allow_b:Boolean")
+Fnd_Test_Assert(($aliases_c.length=1) && (Compare strings(String($aliases_c[0].param); "$0"; sk char codes)=0) && (Compare strings(String($aliases_c[0].name); "$allow_b"; sk char codes)=0); "a #DECLARE with no parameters and ->$name:Type should give only $0")
+
+// A local that already has the declared name: nothing to say
+$aliases_c:=Fnd_Gen_HookAliases("$0:=$allow_b"; $aliasTemplate_t)
+Fnd_Test_Assert(($aliases_c.length=1) && Bool($aliases_c[0].same) && (Compare strings(String($aliases_c[0].local); "$allow_b"; sk char codes)=0); "a local with the declared name should be kept and flagged same")
+$aliases_c:=Fnd_Gen_HookAliases("$1:=$1"; "")
+Fnd_Test_Assert($aliases_c.length=0; "a template with no #DECLARE should give nothing")
 
 //MARK:- Fnd_Gen_HookBackupTidy
 $stageParent_folder:=Folder(Temporary folder; fk platform path).folder("Test_Fnd_Gen_Hook "+String(Random))

@@ -35,7 +35,9 @@
 //   every user. Move anything that should not be in every user's hands (passwords,
 //   renumbering records, importing data and the like) inside the If, and wrap
 //   sensitive commands in your own code below in the same test.
-// Comment out any command you don't want offered at all.
+// Comment out any command you don't want offered at all. To offer only your own
+//   commands, leave this section as it is and call Fnd_List_Clear at the start of your
+//   code below: it drops every command added here.
 
 If ((Current user="Designer") || (Current user="Administrator") || (User in group(Current user; "Administration")))  // Administrators only
 	// 4D's Password Editor:
@@ -57,7 +59,9 @@ Fnd_List_AddItem(Fnd_Loc_GetString("Fnd_Shell"; "ExportEditor"); Command name(66
 //MARK:- End of Foundation's commands
 
 //MARK:- Your code
+//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
 
 
 
+//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 //MARK:- End of your code

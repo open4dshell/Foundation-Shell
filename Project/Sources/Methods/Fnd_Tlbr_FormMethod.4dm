@@ -26,6 +26,7 @@
 //   Now we call Fnd_Tlbr_StatusMessage to hide the status line in case it was previously set to blank.
 // Modified by Ed Heckman, October 27, 2015
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-03 - Buttons are laid out again on every resize, whatever the style
 // ----------------------------------------------------
 
 var $objectNumber_i : Integer
@@ -75,9 +76,9 @@ Case of
 		
 		
 	: (Form event code=On Resize)
-		If (Fnd.Tlbr.Style_t="Small@")  // Buttons may need to resize.
-			Fnd.Tlbr.ButtonsAreValid_b:=False
-		End if 
+		// Every style, not just Small: 4D stretches a button that crosses the form's design
+		//   width and pushes the ones beyond it right, so they must be put back each time.
+		Fnd.Tlbr.ButtonsAreValid_b:=False
 		Fnd_Tlbr_UpdateButtons
 		
 		If (Application version>="0800")  // DB050321 - Are we using 4D 2004?

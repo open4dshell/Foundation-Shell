@@ -27,7 +27,7 @@ Every hook Foundation creates has the same shape:
    held down when the command was chosen), `$currentTable_ptr` and `$doAction_b`; the
    Modify Records hook sets `$currentTable_ptr` and `$doAction_b`.
 3. Example code, commented out.
-4. Your code, between `//MARK:- Your code` and `//MARK:- End of your code`.
+4. Your code, between `//MARK:- Your code` and `//MARK:- End of your code`, on the blank lines between the two rows of arrows (`//▼▼▼…` and `//▲▲▲…`) that mark the gap. Leave the arrows in place.
 5. In some hooks, what Foundation does after your code: display its dialog, or 4D's
    editor when `$option_b` is True. It runs only while `$doAction_b` is True, so set it
    to False in your code to do something else instead, such as show your own dialog.
@@ -106,12 +106,13 @@ starts:
   * **Keep My Version**: leave it as it is. You are not asked again until its template
     changes.
   * **Update**: write the right-hand side when you click OK.
-  * **Update and Edit**: write it at once and open it in the Method Editor, so you can
-    check it. Cancel does not undo this.
+  * **Merge by Hand**: write Foundation's new version at once and open it beside a
+    temporary copy of your old code, so you can move your lines between the arrows
+    yourself. Close both windows when you are done; the temporary copy is deleted.
+    Cancel does not undo this.
 
   If you had changed Foundation's own lines, the proposal holds your whole method
-  between the markers, commented out, and Update is unavailable: move your code by
-  hand. Every method is backed up before it is written, in the Foundation Backups folder
+  between the markers, commented out, and Update is unavailable: use Merge by Hand. Every method is backed up before it is written, in the Foundation Backups folder
   of your database, for 30 days. `Fnd_Dev_HookReview` reopens the window.
 * **A hook whose parameters no longer match** what Foundation passes is reported at
   startup, not rewritten; update its `#DECLARE` yourself. `Release/UPGRADING.md` lists

@@ -57,6 +57,22 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 3 December
+
+			: ($ModDate_d=!2026-12-03!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Gen_HookAliases  // new: finds where old $0/$1 code meets the template's #DECLARE names, notes only
+				Fnd_Gen_HookPropose  // aliases property; the params warning also shows for a commented-out proposal that has aliases; the developer's lines go between the template's arrows, arrow lines in them are not carried
+				Fnd_Gen_HookMerge  // banner lists the new names of $0, $1 etc. and the simplest edit; the template's own arrows are kept, only the banner is removed
+				Compiler_Fnd_MethodParameters  // typing for Fnd_Gen_HookAliases
+				Fnd_Gen_HookReviewAct  // merge confirmation is a three-button Fnd_Dlg with OK, Don't Tell Me Again; empty merge asked about on activate
+				Fnd_Gen_HookTemplate  // Administration and Print: Fnd_List_Clear to offer only your own commands; every gap carries its arrow lines (//▼▼▼ above, //▲▲▲ below)
+				Fnd_Gen_HookUpdate  // the host is normalised the same way as the templates, so arrows do not make a current hook look edited; changeNotes lists the notes of the versions newer than the hook's base
+				Fnd_Gen_HookNormalise  // arrow lines are ignored in comparisons (also build-hooktemplates.py)
+				Test_Fnd_Gen_Hook  // normalise ignores arrows; proposals keep one pair of arrows
+				Fnd_Gen_HookReview  // skipMergeConfirm starts False; menu bar and Window menu item for the review process
+				Fnd_Gen_HookReviewPage  // a merged hook has its own verdict line; lists changeNotes under the verdict; the comments verdict adds "Update is safe" when nothing needs checking
+				Fnd_Tlbr_FormMethod  // On Resize lays the buttons out again for every style, not only Small: a toolbar wider than the host form's design width no longer stretches or loses buttons
+
 				//MARK: 2 December
 
 			: ($ModDate_d=!2026-12-02!) & ($Developer_t="WBS") & ($agent_t="Claude Sonnet 5.5")
