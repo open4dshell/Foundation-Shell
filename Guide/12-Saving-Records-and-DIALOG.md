@@ -74,7 +74,7 @@ still makes sense in a method called from outside the form.
 
 ## 2. Showing a form with DIALOG
 
-A form opened by `MODIFY RECORD` has no `Form` object (chapter 6, section 2).
+A form opened by `MODIFY RECORD` has no `Form` object.
 Shown with `DIALOG` it has one, and so can use everything in 4D that is built
 on `Form`: bound expressions, form classes, data passed in and read back.
 
