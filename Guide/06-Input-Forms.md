@@ -256,6 +256,9 @@ Case of
 	: ($formEvent_o.code=On Load)
 		SET WINDOW TITLE(Gen_WindowTitle)
 		Fnd_Menu_Window_Add  // Update the Window menu
+		If (Is new record([Invoices]))
+			Fnd_SqNo_SetRecordID(->[Invoices])  // A new record's key, from Foundation's sequence numbers
+		End if
 		RELATE ONE([Invoices]Contact_ID)  // One per foreign key: loads the parent display field
 		Fnd_Incl_Attach("Invoices-LineItems"; "lineItem"; New collection("product.ProductName"; "Quantity"; "SellPrice"); New object("orderBy"; "product.ProductName asc"))
 End case
@@ -278,6 +281,14 @@ the user's column widths, order and sort. Per-table
 setup that must happen **before the window opens** (window type, title, nav
 buttons) goes in the `Case of` on the table pointer in
 `Fnd_Hook_IO_DisplayRecord`, as FPS does for `[CompanyInfo]` and `[Invoices]`.
+
+**A new record gets its key at `On Load`.** Foundation's sequence numbers
+(`Fnd_SqNo`) number every table's key: `Fnd_SqNo_SetRecordID` fills it when
+it is still 0, from a counter kept per table in `[Fnd_SqNo]`. The key is the
+table's first field unless `Fnd_Hook_SqNo_SetIDField` names another, and it
+is a longint with no `autosequence` of its own, so 4D and Foundation do not
+both number it. A table that already holds records starts its counter above
+the highest key once, with `Fnd_SqNo_Fix(->[Invoices])`.
 
 **Window titles come from `Gen_WindowTitle`** (in `Toolkit/`), never from a
 hand-built string: it reads the current table and record, says "Invoices: New
