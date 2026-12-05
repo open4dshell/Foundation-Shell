@@ -288,9 +288,7 @@ opened from an included list included:
 
 ```4d
 If (Form event code=On Load)
-	If (Is new record(Fnd_Gen_CurrentTable->))
-		Fnd_SqNo_SetRecordID(Fnd_Gen_CurrentTable)
-	End if
+	Fnd_SqNo_SetRecordID  // The form's table; a key already set is left alone
 End if
 ```
 
