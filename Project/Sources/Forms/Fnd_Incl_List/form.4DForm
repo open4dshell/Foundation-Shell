@@ -25,10 +25,10 @@
 					"height": 200,
 					"sizingX": "grow",
 					"sizingY": "grow",
-					"dataSource": "Form.records",
-					"currentItemSource": "Form.currentItem",
-					"currentItemPositionSource": "Form.position",
-					"selectedItemsSource": "Form.highlighted",
+					"dataSource": "Form:C1466.records",
+					"currentItemSource": "Form:C1466.currentItem",
+					"currentItemPositionSource": "Form:C1466.position",
+					"selectedItemsSource": "Form:C1466.highlighted",
 					"selectionMode": "multiple",
 					"headerHeight": "1em",
 					"scrollbarHorizontal": "automatic",
@@ -334,10 +334,24 @@
 	],
 	"geometryStamp": 11,
 	"editor": {
-		"activeView": "View 1",
+		"groups": {
+			"Group": [
+				"Fnd_Incl_HideThisBack",
+				"Fnd_Incl_HideThisHeader",
+				"Fnd_Incl_HideThisPicture",
+				"Fnd_Incl_HideThisTitle",
+				"Fnd_Incl_HideThisSubtitle"
+			]
+		},
+		"activeView": "Decoration",
 		"defaultView": "View 1",
 		"views": {
-			"View 1": {}
+			"View 1": {},
+			"Decoration": {
+				"objects": [
+					"Group"
+				]
+			}
 		}
 	}
 }

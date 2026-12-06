@@ -1016,6 +1016,8 @@ If (False)  // So we never run this as code.
 	C_COLLECTION(Fnd_Incl_Attach; $3)
 	C_OBJECT(Fnd_Incl_Attach; $4)
 	
+	C_OBJECT(Fnd_Incl_ButtonMethod; $1)
+	
 	C_TEXT(Fnd_Incl_Callback; $1)
 	C_OBJECT(Fnd_Incl_Callback; $2)
 	C_BOOLEAN(Fnd_Incl_Callback; $0)
