@@ -431,7 +431,7 @@ The options, all optional:
 | `open` | Text | How rows open (below) |
 | `buttons` | Text | The buttons to show under the list, any of `"add edit delete"` |
 | `onCellChange` | Text | Host method called before a changed cell is saved |
-| `onAddRow` | Text | Host method called with a new row before its first save |
+| `onAddRow` | Text | Host method called with a row added in place before its first save |
 | `onDeleteRow` | Text | Host method called with a row before it is deleted |
 | `onSaveError` | Text | Host method called when a save, an add or a delete fails |
 
@@ -528,16 +528,17 @@ Fnd_Incl greys them when they cannot act. `Fnd_Incl_AddRow` and
 
 - **Add** on a list with an enterable column creates the row in place, linked to
   this record, at the end of the list, and puts the cursor in its first enterable
-  cell. On a list with none, it opens a new child in its input form, in front.
-  Alt-click (Option-click) does the other one. Add is greyed until the record has
-  been saved once.
+  cell; Alt-click (Option-click) opens a new child in its input form instead. On a
+  list with no enterable column, Add always opens the input form, in front. Add is
+  greyed until the record has been saved once.
 - **Delete** asks once, then deletes the highlighted rows.
 
-`onAddRow` gets each new row before its first save, to fill in what the table
-needs (its key, if the table does not assign one); `onDeleteRow` gets each row
-before it is deleted. Either can return False to stop. `onSaveError` gets
-`{entity; status; list}` when a save, an add or a delete fails; without one, an
-alert gives the reason. Either way the row is read again from disk.
+`onAddRow` gets each row added in place before its first save, to fill in what the
+table needs (its key, if the table does not assign one); a child added in its input
+form is numbered there, so a list with no enterable column needs none.
+`onDeleteRow` gets each row before it is deleted. Either can return False to stop.
+`onSaveError` gets `{entity; status; list}` when a save, an add or a delete fails;
+without one, an alert gives the reason. Either way the row is read again from disk.
 
 ### The transaction an enterable list needs
 

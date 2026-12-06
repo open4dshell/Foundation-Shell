@@ -10,8 +10,9 @@
 //   enterable cell. On a list without one, opens a new child, linked
 //   the same way, in its input form, in a modal window in front: that is how a new row
 //   opens whatever the list's open option, so the link can be set before the form shows.
-//   Option-click (Alt-click) on the Add button does the other one; where there is no
-//   other (the children's table has no input form), it is ignored.
+//   Option-click (Alt-click) on the Add button of a list with an enterable column opens
+//   the input form too; it makes no difference on a list without one. Where the children's
+//   table has no input form to open, the click is ignored.
 
 // Rows cannot be added to a self-join, or to a list attached across more than one
 //   relation. A record that is not saved yet has to have its key assigned (at On Load)
@@ -25,6 +26,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-11-30
+// Wayne Stewart (Claude), 2026-12-07 - Option-click on a list with no enterable column opens the input form, not a blank row
 // ----------------------------------------------------
 
 #DECLARE($list_t : Text)
@@ -66,7 +68,7 @@ Else
 					End if
 				End for each
 				$enterable_b:=($column_t#"")
-				$inPlace_b:=($enterable_b # Macintosh option down)  // Option-click: the other way
+				$inPlace_b:=$enterable_b & Not(Macintosh option down)  // A row nobody can type into is no use: a read-only list always opens the form
 
 				Case of
 					: ($inPlace_b)
@@ -86,9 +88,7 @@ Else
 									LISTBOX SELECT ROW(*; "List"; $index_i+1; lk replace selection)
 									$state_o.highlighted:=$state_o.records.slice($index_i; $index_i+1)
 									Fnd_Incl_SetButtons($list_t)
-									If ($enterable_b)
-										EDIT ITEM(*; $column_t; $index_i+1)
-									End if
+									EDIT ITEM(*; $column_t; $index_i+1)
 								End if
 							Else
 								Fnd_Incl_SaveFailed($list_t; $child_e; $status_o)

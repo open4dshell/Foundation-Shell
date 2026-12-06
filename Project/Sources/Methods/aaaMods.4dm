@@ -60,6 +60,7 @@ Case of
 				//MARK: 7 December
 
 			: ($ModDate_d=!2026-12-07!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Incl_AddRow  // Option-click on Add no longer creates a blank row in a list with no enterable column: it opens the input form
 				Fnd_IO_RouteClassify  // whole-word match: JSON Validate no longer counts as On Validate, so it neither raises the alert nor keeps a form on MODIFY RECORD
 				Fnd_FCS_OnValHandling  // as above
 				Fnd_FCS_OnValExtract  // as above
