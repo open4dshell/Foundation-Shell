@@ -2,8 +2,9 @@
 // ----------------------------------------------------
 // Project Method: Fnd_Incl_FillLastColumn ({$list_t : Text})
 
-// Lays an included list's columns out against the listbox's current width: every column
-//   gets its own width, and the last is widened by whatever space is left, so the columns
+// Lays an included list out in its container: the buttons its options name in a row at the
+//   bottom, the listbox in the rest. Then the columns, against the listbox's width: every
+//   column gets its own width, and the last is widened by whatever space is left, so the columns
 //   reach the right edge. When they don't fit, nothing is squeezed: the listbox scrolls
 //   sideways. With no list named, lays out every list attached to the form.
 
@@ -17,14 +18,17 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-11-29
+// Wayne Stewart (Claude), 2026-12-07 - Places the listbox and buttons too, so a list first shown
+//   in a window that is not the form's own size fits its container
 // ----------------------------------------------------
 
 #DECLARE($list_t : Text)
 
-var $name_t : Text
+var $name_t; $buttons_t; $button_t : Text
 var $total_i; $gap_i; $horizontal_i; $vertical_i : Integer
-var $left_i; $top_i; $right_i; $bottom_i : Integer
+var $left_i; $top_i; $right_i; $bottom_i; $width_i; $height_i : Integer
 var $state_o; $column_o : Object
+var $any_b : Boolean
 
 If (Count parameters=0)
 	If (Form#Null)
@@ -39,6 +43,24 @@ Else
 	$state_o:=Fnd_Incl_List($list_t)
 
 	If ($state_o#Null)
+		// Placed here, not once when the list is attached: a subform on a page not shown until now is
+		//   loaded at the container's size, and then 4D applies the window's growth to its objects as well
+		// The buttons the options name, in a row under the list
+		$buttons_t:=" "+Lowercase(String($state_o.options.buttons))+" "
+		OBJECT GET SUBFORM CONTAINER SIZE($width_i; $height_i)
+		$left_i:=0
+		For each ($button_t; New collection("Add"; "Edit"; "Delete"))
+			If (Position(" "+Lowercase($button_t)+" "; $buttons_t)>0)
+				OBJECT SET COORDINATES(*; $button_t; $left_i; $height_i-22; $left_i+28; $height_i)
+				OBJECT SET VISIBLE(*; $button_t; True)
+				$left_i:=$left_i+28
+				$any_b:=True
+			Else
+				OBJECT SET VISIBLE(*; $button_t; False)
+			End if
+		End for each
+		OBJECT SET COORDINATES(*; "List"; 0; 0; $width_i; $height_i-Choose($any_b; 26; 0))
+
 		// On Resize can come before On Load has built the columns of a fresh listbox
 		If (($state_o.columns.length>0) && (LISTBOX Get number of columns(*; "List")=$state_o.columns.length))
 			For each ($column_o; $state_o.columns)  // In the order shown: see Fnd_Incl_ReadLayout

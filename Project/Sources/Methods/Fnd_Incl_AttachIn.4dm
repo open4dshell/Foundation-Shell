@@ -4,8 +4,8 @@
 
 // The part of Fnd_Incl_Attach that runs in the list's subform, Fnd_Incl_List, whose Form
 //   is the list's state: sets up the listbox, puts its columns back or clears them for a
-//   new relation, adds the given columns, shows the buttons the options name, and fills
-//   the list. Shared only because EXECUTE METHOD IN SUBFORM requires it.
+//   new relation, adds the given columns and fills the list. Fnd_Incl_FillLastColumn places
+//   the list and its buttons. Shared only because EXECUTE METHOD IN SUBFORM requires it.
 
 // Access: Private
 
@@ -17,15 +17,14 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-11-30
+// Wayne Stewart (Claude), 2026-12-07 - The list and buttons are placed by Fnd_Incl_FillLastColumn
 // ----------------------------------------------------
 
 #DECLARE($list_t : Text; $new_b : Boolean; $columns_c : Collection)
 
-var $buttons_t; $button_t : Text
-var $i; $width_i; $height_i; $left_i : Integer
+var $i : Integer
 var $state_o : Object
 var $field_v : Variant
-var $any_b : Boolean
 
 Fnd_Incl_Init
 
@@ -51,22 +50,6 @@ Else
 		End for
 	End if
 End if
-
-// The buttons the options name, in a row under the list
-$buttons_t:=" "+Lowercase(String($state_o.options.buttons))+" "
-OBJECT GET SUBFORM CONTAINER SIZE($width_i; $height_i)
-$left_i:=0
-For each ($button_t; New collection("Add"; "Edit"; "Delete"))
-	If (Position(" "+Lowercase($button_t)+" "; $buttons_t)>0)
-		OBJECT SET COORDINATES(*; $button_t; $left_i; $height_i-22; $left_i+28; $height_i)
-		OBJECT SET VISIBLE(*; $button_t; True)
-		$left_i:=$left_i+28
-		$any_b:=True
-	Else
-		OBJECT SET VISIBLE(*; $button_t; False)
-	End if
-End for each
-OBJECT SET COORDINATES(*; "List"; 0; 0; $width_i; $height_i-Choose($any_b; 26; 0))
 
 If ($columns_c#Null)
 	For each ($field_v; $columns_c)
