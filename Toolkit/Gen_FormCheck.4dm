@@ -7,7 +7,7 @@
 //   form (form method present, inherited form and events, pages, unique object
 //   names, object methods and their events, tab controls working through
 //   gotoPage or a method of their own, field bindings, list boxes, click-through
-//   targets that have no input form, formSizeAnchor). Each problem found is one
+//   targets that have no input form, included lists, formSizeAnchor). Each problem found is one
 //   Fnd_Test assertion that says what was expected and what was found, and a final
 //   passing assertion gives the problem count.
 
@@ -30,20 +30,24 @@
 //   $formFolder_t : Text : POSIX path of the folder holding form.4DForm, used instead of finding the form by name (optional)
 
 // Created by Wayne Stewart (Claude) on 2026-11-26
+// Wayne Stewart (Claude), 2026-12-05 - Check included lists: subform expression, Fnd_Incl_Attach present, relation path
 // ----------------------------------------------------
 
 #DECLARE($tableName_t : Text; $formName_t : Text; $formFolder_t : Text)
 
 var $numberOfParameters_i; $i; $j; $lastTable_i; $tableNumber_i; $fieldNumber_i; $pagesCount_i : Integer
 var $shown_i; $start_i; $pos_i; $end_i : Integer
-var $parsed_b; $hasEvents_b; $enterable_b : Boolean
+var $parsed_b; $hasEvents_b; $enterable_b; $codeLoaded_b : Boolean
+var $code_t; $listName_t; $path_t; $first_t; $tail_t; $attachCall_t : Text
 var $text_t; $oldHandler_t; $formPath_t; $name_t; $method_t; $key_t; $source_t; $message_t : Text
 var $tableToken_t; $fieldToken_t; $pattern_t; $event_t; $inputFormName_t; $line_t; $marker_t; $found_t; $seenKey_t : Text
 var $parsed_v : Variant
 var $form_o; $schema_o; $result_o; $page_o; $objects_o; $object_o; $entry_o; $counts_o; $bound_o; $error_o; $column_o; $seen_o : Object
 var $pages_c; $problems_c; $entries_c; $errors_c; $names_c; $columns_c; $files_c; $required_c; $events_c; $markers_c; $lines_c : Collection
-var $formFolder_folder; $omFolder_folder : 4D.Folder
-var $form_file; $schema_file; $orphan_file; $method_file : 4D.File
+var $formFolder_folder; $omFolder_folder; $methodsFolder_folder : 4D.Folder
+var $form_file; $schema_file; $orphan_file; $method_file; $code_file : 4D.File
+var $dataClass_o; $attribute_o : Object
+var $codeParts_c : Collection
 ARRAY LONGINT($pos_ai; 0)
 ARRAY LONGINT($len_ai; 0)
 
@@ -413,6 +417,89 @@ If ($parsed_b)
 						End for each
 					End if
 				End for each
+			End if
+		End if
+	End for each
+
+	//MARK:- 6h. Included lists
+	// A subform container whose detail form is Fnd_Incl_List. Code attaches it by name at
+	//   On Load, from the form method, an object method or a project method the form calls.
+	$attachCall_t:="Fnd_Incl_Attach("
+	$codeLoaded_b:=False
+	$code_t:=""
+
+	For each ($entry_o; $entries_c)
+		$object_o:=$entry_o.object
+
+		If (($entry_o.kind="object") && (Value type($object_o)=Is object) && ($object_o.type="subform") && ($object_o.detailForm="Fnd_Incl_List"))
+			$listName_t:=$entry_o.name
+
+			If ((String($object_o.dataSourceTypeHint)#"object") || (String($object_o.dataSource)#""))
+				$problems_c.push($listName_t+": an included list needs expression type Object and its expression left empty, because Fnd_Incl supplies it; found dataSourceTypeHint \""+String($object_o.dataSourceTypeHint)+"\" and dataSource \""+String($object_o.dataSource)+"\"")
+			End if
+
+			If (Not($codeLoaded_b))
+				$codeLoaded_b:=True
+				$codeParts_c:=New collection
+
+				If ((Value type($form_o.method)=Is text) && ($formFolder_folder.file($form_o.method).exists))
+					$codeParts_c.push($formFolder_folder.file($form_o.method).getText())
+				End if
+
+				If ($omFolder_folder.exists)
+					For each ($code_file; $omFolder_folder.files())
+						If ($code_file.extension=".4dm")
+							$codeParts_c.push($code_file.getText())
+						End if
+					End for each
+				End if
+
+				$methodsFolder_folder:=Folder("/PROJECT/Sources/Methods/"; *)
+
+				If ($methodsFolder_folder.exists)
+					For each ($code_file; $methodsFolder_folder.files())
+						If ($code_file.extension=".4dm")
+							$codeParts_c.push($code_file.getText())
+						End if
+					End for each
+				End if
+
+				$code_t:=$codeParts_c.join(Char(Line feed))
+			End if
+
+			If (Position("\""+$listName_t+"\""; $code_t; 1; *)=0)
+				$problems_c.push($listName_t+": the list is never attached; expected Fnd_Incl_Attach(\""+$listName_t+"\"; ...) in the form's code or a project method, but the name appears in none")
+
+			Else
+				// Only a literal relation path can be checked; any other form of call is skipped.
+				$start_i:=1
+				$pos_i:=Position($attachCall_t; $code_t; $start_i; *)
+
+				While ($pos_i>0)
+					$start_i:=($pos_i+Length($attachCall_t))
+					$tail_t:=Substring($code_t; $start_i; 400)
+
+					If (($tableName_t#"") && (Match regex("^\\s*\"([^\"\\r\\n]*)\"\\s*;\\s*\"([^\"\\r\\n]*)\""; $tail_t; 1; $pos_ai; $len_ai)))
+						$found_t:=Substring($tail_t; $pos_ai{1}; $len_ai{1})
+						$path_t:=Substring($tail_t; $pos_ai{2}; $len_ai{2})
+
+						If ((Length($found_t)=Length($listName_t)) && ($found_t=$listName_t) && ($path_t#""))
+							$first_t:=Substring($path_t; 1; (Position("."; $path_t)>0) ? (Position("."; $path_t)-1) : Length($path_t))
+							$dataClass_o:=ds[$tableName_t]
+
+							// A table ORDA does not expose cannot be checked, so nothing is reported.
+							If (Value type($dataClass_o)=Is object)
+								$attribute_o:=$dataClass_o[$first_t]
+
+								If (Not((Value type($attribute_o)=Is object) && (($attribute_o.kind="relatedEntities") || ($attribute_o.kind="relatedEntity"))))
+									$problems_c.push($listName_t+": Fnd_Incl_Attach path \""+$path_t+"\" starts with \""+$first_t+"\", which is not a relation name (name_1toN or name_Nto1) on table "+$tableName_t)
+								End if
+							End if
+						End if
+					End if
+
+					$pos_i:=Position($attachCall_t; $code_t; $start_i; *)
+				End while
 			End if
 		End if
 	End for each
