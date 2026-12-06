@@ -254,6 +254,9 @@ Fnd_Test_Assert(Position("If (Form event code=On Validate)"; $case_o.notes)>0; "
 //MARK:- Fnd_FCS_OnValHandling (what puts a method in Fnd_FCS_OnValCases' list)
 // Fnd_FCS_OnValCases reads the host's sources on disk; the decision it makes per method is this one
 Fnd_Test_Assert(Fnd_FCS_OnValHandling("ALL RECORDS([MyTable])")="none"; "code without On Validate should be none")
+Fnd_Test_Assert(Fnd_FCS_OnValHandling("$result_o:=JSON Validate($form_o; $schema_o)")="none"; "JSON Validate is not On Validate, so this should be none")
+$result_o:=Fnd_FCS_OnValExtract("$result_o:=JSON Validate($form_o; $schema_o)"+$cr_t+"Case of"+$cr_t+$tab_t+": (Form event code=On Validate)"+$cr_t+$tab_t+$tab_t+"$x:=1"+$cr_t+"End case")
+Fnd_Test_Assert($result_o.recognised; "JSON Validate beside a clean On Validate branch should not stop it being recognised, but the reason is "+$result_o.reason)
 Fnd_Test_Assert(Fnd_FCS_OnValHandling("// : (Form event code=On Validate)"+$cr_t+"$x:=1")="none"; "On Validate only in a comment should be none")
 Fnd_Test_Assert(Fnd_FCS_OnValHandling("Fnd_Hook_IO_OnValidate(Current form table; Current form name)"+$cr_t+"ACCEPT")="none"; "a direct hook call outside On Validate (a Save button) should be none")
 $code_t:="Case of "+$cr_t+$tab_t+": (Form event code=On Validate)"+$cr_t+$tab_t+$tab_t+"[MyTable]Modified:=Current date"+$cr_t+"End case "
