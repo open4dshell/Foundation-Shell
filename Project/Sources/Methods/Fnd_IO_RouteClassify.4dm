@@ -15,6 +15,7 @@
 //   $route_t : Text : "dialog" or "modify"
 
 // Created by Wayne Stewart (Claude) (2026-11-27)
+// Wayne Stewart (Claude), 2026-12-07 - JSON Validate no longer counts as On Validate
 // ----------------------------------------------------
 
 #DECLARE($code_t : Text)->$route_t : Text
@@ -27,8 +28,8 @@ $route_t:="dialog"
 If (Position("On Validate"; $code_t)>0)
 	$stripped_t:=Fnd_IO_StripComments($code_t)
 
-	// A plain match also finds the tokenised form, On Validate:K2:3
-	If ((Position("On Validate"; $stripped_t)>0) && (Position("Fnd_Hook_IO_OnValidate"; $stripped_t)=0))
+	// Whole words, or JSON Validate would match. Also finds the tokenised form, On Validate:K2:3
+	If ((Match regex("(?i)\\bOn Validate\\b"; $stripped_t; 1)) && (Position("Fnd_Hook_IO_OnValidate"; $stripped_t)=0))
 		$route_t:="modify"
 	End if
 End if

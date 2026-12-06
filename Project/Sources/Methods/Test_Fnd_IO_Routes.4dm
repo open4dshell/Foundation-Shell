@@ -49,6 +49,14 @@ Fnd_Test_Assert(Fnd_IO_RouteClassify($code_t)="modify"; "a // inside a string sh
 $code_t:="// Fnd_Hook_IO_OnValidate(Current form table; Current form name)"+$cr_t+"If (Form event code=On Validate)"+$cr_t+"End if "
 Fnd_Test_Assert(Fnd_IO_RouteClassify($code_t)="modify"; "a hook call only in a comment should not count, so this should be modify but is "+Fnd_IO_RouteClassify($code_t))
 
+$code_t:="$result_o:=JSON Validate($form_o; $schema_o)"
+Fnd_Test_Assert(Fnd_IO_RouteClassify($code_t)="dialog"; "JSON Validate is not On Validate, so this should be dialog but is "+Fnd_IO_RouteClassify($code_t))
+
+$code_t:="$result_o:=JSON Validate:C1456($form_o; $schema_o)"+$cr_t+"If (Form event code=on validate)"+$cr_t+"End if "
+Fnd_Test_Assert(Fnd_IO_RouteClassify($code_t)="modify"; "On Validate beside JSON Validate should be modify but is "+Fnd_IO_RouteClassify($code_t))
+
+Fnd_Test_Assert(Fnd_IO_RouteClassify("// On Validate")="dialog"; "nothing but a comment should be dialog but is "+Fnd_IO_RouteClassify("// On Validate"))
+
 Fnd_Test_Assert(Fnd_IO_RouteClassify("")="dialog"; "no code should be dialog but is "+Fnd_IO_RouteClassify(""))
 
 $code_t:="Case of "+$cr_t+"\t: (Form event code=On Validate)"+$cr_t+"\t\tFnd_Hook_IO_OnValidate"+$cr_t+"End case "

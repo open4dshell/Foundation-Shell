@@ -23,6 +23,7 @@
 //      method (the proposed text of the method)
 
 // Created by Wayne Stewart (Claude) (2026-11-27)
+// Wayne Stewart (Claude), 2026-12-07 - JSON Validate no longer counts as On Validate
 // ----------------------------------------------------
 
 #DECLARE($code_t : Text)->$result_o : Object
@@ -40,7 +41,8 @@ $branches_c:=New collection
 
 //MARK: Find the branch
 For ($i; 0; $stripped_c.length-1)
-	If ((Length($result_o.reason)=0) && (Position("On Validate"; $stripped_c[$i])>0))
+	// Whole words, or JSON Validate would match
+	If ((Length($result_o.reason)=0) && (Match regex("(?i)\\bOn Validate\\b"; $stripped_c[$i]; 1)))
 		$kind_t:=Fnd_FCS_OnValIsBranch($stripped_c[$i])
 
 		Case of

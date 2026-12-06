@@ -57,6 +57,17 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 7 December
+
+			: ($ModDate_d=!2026-12-07!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_IO_RouteClassify  // whole-word match: JSON Validate no longer counts as On Validate, so it neither raises the alert nor keeps a form on MODIFY RECORD
+				Fnd_FCS_OnValHandling  // as above
+				Fnd_FCS_OnValExtract  // as above
+				Test_Fnd_IO_Routes  // JSON Validate cases
+				Test_Fnd_FCS_OnValConvert  // as above
+				Fnd_Incl_FillLastColumn  // places the listbox and buttons on every resize: a list on a second tab fits a window that is not the form's own size
+				Fnd_Incl_AttachIn  // no longer places them
+
 				//MARK: 3 December
 
 			: ($ModDate_d=!2026-12-03!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
