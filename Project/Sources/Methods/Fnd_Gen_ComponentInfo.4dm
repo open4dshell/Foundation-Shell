@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Gen","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_ComponentInfo (component name; info requested) --> Text
 
@@ -16,6 +16,9 @@
 // These values will not be localized so the calling method can test for them.
 // "Foundation" is accepted as another name for "Fnd", Foundation as a whole:
 //   see the Fnd_Info method.
+
+// In a preemptive process, the component's _Info method must be thread-safe too, or
+//   "Component Did Not Respond" will be returned.
 
 // Access: Shared
 
@@ -36,6 +39,7 @@
 //  This routine no longer changes the value of 4D's Error variable.
 // WBS 03 December 2024: Swap to var syntax for declarations
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
 
 #DECLARE($component_t : Text; $request_t : Text)->$reply_t : Text

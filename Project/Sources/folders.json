@@ -403,6 +403,7 @@
 			"Fnd_Gen_DiffSMS",
 			"Fnd_Gen_FieldIsVisible",
 			"Fnd_Gen_FileName",
+			"Fnd_Gen_FindComponent",
 			"Fnd_Gen_FormMethod",
 			"Fnd_Gen_GeneratedReport",
 			"Fnd_Gen_GetArrayWidth",

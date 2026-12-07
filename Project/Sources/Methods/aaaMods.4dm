@@ -60,6 +60,9 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Gen_FindComponent  // New, private: the search from Fnd_Gen_ComponentAvailable
+				Fnd_Gen_ComponentAvailable  // Thread-safe, as are Assert, ComponentCheck, ComponentInfo, CurrentTable, FieldIsVisible and Info
+				Fnd_Test_Assert  // Thread-safe
 				Fnd_Shell_FindMethod  // New, private: looks for a host method on behalf of a preemptive process
 				Fnd_Shell_DoesMethodExist  // Thread-safe, as are Fnd_Shell_CommandWrapper, Fnd_Shell_IsRunning and Fnd_Shell_ProcessName
 				Fnd_Shell_Init  // Thread-safe. Initialized is set after the strings are loaded, not before

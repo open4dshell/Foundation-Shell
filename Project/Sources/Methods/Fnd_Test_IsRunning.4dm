@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Test","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Test","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Test_IsRunning --> Boolean
 

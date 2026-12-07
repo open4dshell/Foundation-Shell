@@ -1,4 +1,4 @@
-//%attributes = {"shared":true,"invisible":true,"folder":"Fnd_Gen","lang":"en"}
+//%attributes = {"shared":true,"preemptive":"capable","invisible":true,"folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_Assert ($condition_b : Boolean; $message_t : Text) --> $holds_b : Boolean
 

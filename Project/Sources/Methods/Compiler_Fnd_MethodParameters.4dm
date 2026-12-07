@@ -771,6 +771,7 @@ If (False)  // So we never run this as code.
 	
 	C_BOOLEAN(Fnd_Gen_ComponentAvailable; $0)
 	C_TEXT(Fnd_Gen_ComponentAvailable; $1)
+	C_TEXT(Fnd_Gen_FindComponent; $1)
 	
 	C_TEXT(Fnd_Gen_ComponentCheck; $1; $2)
 	

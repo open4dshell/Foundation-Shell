@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Gen","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_Trace
 

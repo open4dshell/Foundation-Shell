@@ -1,4 +1,4 @@
-//%attributes = {"shared":true,"invisible":true,"folder":"Fnd_Test","lang":"en"}
+//%attributes = {"shared":true,"preemptive":"capable","invisible":true,"folder":"Fnd_Test","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Test_Assert ($ok_b : Boolean; $message_t : Text)
 

@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"lang":"en","folder":"Fnd_Gen"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en","folder":"Fnd_Gen"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_FieldIsVisible ( fieldPtr | tableNum {; fieldNum}  --> ReturnType
 

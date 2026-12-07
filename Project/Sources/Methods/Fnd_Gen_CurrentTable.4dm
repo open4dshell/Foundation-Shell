@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Gen","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_CurrentTable ({->table}) --> Pointer
 
@@ -19,6 +19,7 @@
 //   Now returns a pointer to the current form table or the current trigger
 //   table if no other table has been specified.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
 
 #DECLARE($inPointerTableMake_ptr : Pointer)->$currentTable_ptr : Pointer
@@ -37,8 +38,11 @@ If (Fnd.Gen.CurrentTable_ptr#Null)
 End if 
 
 // If we don't have a valid pointer, use the Current form table (if there is one).
-If (Is nil pointer($table_ptr))
+//   A preemptive process has no form.
+If ((Is nil pointer($table_ptr)) && (Not(Fnd_Shell_IsPreemptive)))
+	//%T-
 	$table_ptr:=Current form table
+	//%T+
 End if 
 
 // If we still don't have a valid pointer, use the triggger table (if there is one).
