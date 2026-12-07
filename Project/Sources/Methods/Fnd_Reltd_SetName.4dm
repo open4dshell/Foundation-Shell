@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Reltd","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Reltd","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Reltd_SetName (table pointer) --> text
 

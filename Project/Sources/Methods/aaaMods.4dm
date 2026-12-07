@@ -60,6 +60,7 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Reltd_Init  // Thread-safe, as are GetManyKeys, GetOneKeys, Info and SetName
 				Fnd_Obj_LoadFromFile  // Thread-safe
 				Fnd_Msg_Broadcast  // Thread-safe
 				Fnd_Msg_Send  // When preemptive, wakes the background process until it answers: it could be woken just before it paused

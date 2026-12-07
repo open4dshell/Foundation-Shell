@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Reltd","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Reltd","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Reltd_Init
 
