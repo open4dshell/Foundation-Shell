@@ -29,6 +29,8 @@
 // Wayne Stewart (Claude), 2026-12-07 - Thread-safe: the once per session setup moved to Fnd_Gen_Load
 // ----------------------------------------------------
 
+var $name_t : Text
+
 Fnd_Init  // All Init methods need to start with this
 
 // Built first, so every Fnd_Gen routine called below (and any caller of this one) finds it.
@@ -47,6 +49,13 @@ If (Fnd.Gen=Null)  // So we only do this once per process.
 End if 
 
 If (Storage.Fnd.Gen=Null)  // Make certain we only do this once
+	// Known from the start, so a process that arrives while Fnd_Gen_Load is still running does not read a blank name.
+	$name_t:=Fnd_Gen_FileName(Structure file(*))
+	
+	If (Position("."; $name_t)>0)
+		$name_t:=Substring($name_t; 1; Position("."; $name_t)-1)
+	End if 
+	
 	Use (Storage.Fnd)
 		If (Storage.Fnd.Gen=Null)  // Re-tested inside the lock, in case two processes arrive together.
 			Storage.Fnd.Gen:=New shared object(\
@@ -55,7 +64,9 @@ If (Storage.Fnd.Gen=Null)  // Make certain we only do this once
 				"runningInHost"; False; \
 				"quitting"; False; \
 				"menuName"; ""; \
-				"waitToContinue"; False)
+				"waitToContinue"; False; \
+				"DatabaseName"; $name_t; \
+				"PrefsFolder"; Get 4D folder(Active 4D Folder)+$name_t+Folder separator)
 		End if 
 	End use 
 End if 

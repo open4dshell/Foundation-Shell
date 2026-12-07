@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Gen","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_BugAlert (method{; details{; options}})
 
@@ -35,6 +35,7 @@
 // Modified by Dave Batton on Feb 16, 2004
 //   Took out an unused Else statement on line 27.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-07 - Thread-safe: the dialog moved to Fnd_Gen_BugAlertDialog
 // ----------------------------------------------------
 
 // ### - Add localization support?
@@ -49,70 +50,44 @@ var $seconds_i : Integer
 
 $numberOfParameters_i:=Count parameters
 
-If (($numberOfParameters_i>=3) && ($options_o#Null) && (Bool($options_o.dialogOnly)))
+$extras_c:=New collection
+
+If (($numberOfParameters_i>=3) && ($options_o#Null))
 	
-	// Reached on the UI worker, not on the caller's process. Excluded from the
-	//   quit sweep so the process cannot be closed out from under its own dialog.
-	If (Current process#1)
-		Fnd_Shell_ExcludeFromQuit(Current process name)
+	If ($options_o.columns#Null)
+		$extras_c:=$options_o.columns
 	End if 
 	
+	// Absent reads as 0 through Num, which is the sticky dialog, so a
+	//   caller that does not care passes nothing.
 	$seconds_i:=Num($options_o.seconds)
 	
-	If ($seconds_i>0)
-		
-		// A notification rather than an alert, because nothing dismisses an
-		//   ALERT except a person. See the header: this is the unattended case.
-		DISPLAY NOTIFICATION($methodName_t; $description_t; $seconds_i)
-		
-	Else 
-		ALERT("A problem has occurred in the "+$methodName_t+" method.\r\r"+$description_t+"\r\rPlease notify the database developer.")
-		Fnd_Gen_Trace
-		
-	End if 
-	
-Else 
-	
-	$extras_c:=New collection
-	
-	If (($numberOfParameters_i>=3) && ($options_o#Null))
-		
-		If ($options_o.columns#Null)
-			$extras_c:=$options_o.columns
-		End if 
-		
-		// Absent reads as 0 through Num, which is the sticky dialog, so a
-		//   caller that does not care passes nothing.
-		$seconds_i:=Num($options_o.seconds)
-		
-	End if 
-	
-	For each ($column_v; $extras_c)
-		$extras_t:=$extras_t+(($extras_t="") ? "" : " | ")+String($column_v)
-	End for each 
-	
-	$PID_t:="PID: "+String(Current process)+" - "+Current process name
-	
-	If ($extras_t="")
-		Fnd_Log_AddEntry($PID_t; $methodName_t; $description_t)
-	Else 
-		Fnd_Log_AddEntry($PID_t; $methodName_t; $description_t; $extras_t)
-	End if 
-	
-	$message_t:=$PID_t+" | "+$methodName_t+" | "+$description_t
-	
-	If ($extras_t#"")
-		$message_t:=$message_t+" | "+$extras_t
-	End if 
-	
-	LOG EVENT(Into system standard outputs; $message_t)
-	
-	// Logged only while a test run is open: the suites exercise error paths
-	//   on purpose, and each alert would otherwise reach the screen.
-	If ((Application type#4D Server) && Not(Fnd_Test_IsRunning))
-		
-		CALL WORKER(Fnd_Gen_UIWorker; Current method name; $methodName_t; $description_t; New object("dialogOnly"; True; "seconds"; $seconds_i))
-		
-	End if 
-	
 End if 
+
+For each ($column_v; $extras_c)
+	$extras_t:=$extras_t+(($extras_t="") ? "" : " | ")+String($column_v)
+End for each 
+
+$PID_t:="PID: "+String(Current process)+" - "+Current process name
+
+If ($extras_t="")
+	Fnd_Log_AddEntry($PID_t; $methodName_t; $description_t)
+Else 
+	Fnd_Log_AddEntry($PID_t; $methodName_t; $description_t; $extras_t)
+End if 
+
+$message_t:=$PID_t+" | "+$methodName_t+" | "+$description_t
+
+If ($extras_t#"")
+	$message_t:=$message_t+" | "+$extras_t
+End if 
+
+LOG EVENT(Into system standard outputs; $message_t)
+
+// Logged only while a test run is open: the suites exercise error paths
+//   on purpose, and each alert would otherwise reach the screen.
+If ((Application type#4D Server) && Not(Fnd_Test_IsRunning))
+	
+	CALL WORKER(Fnd_Gen_UIWorker; "Fnd_Gen_BugAlertDialog"; $methodName_t; $description_t; $seconds_i)
+	
+End if

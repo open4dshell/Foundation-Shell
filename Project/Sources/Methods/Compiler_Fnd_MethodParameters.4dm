@@ -750,6 +750,8 @@ If (False)  // So we never run this as code.
 	C_OBJECT(Fnd_Gen_BugAlert; $3)
 	C_TEXT(Fnd_Gen_BugAlert2; $1; $2)
 	C_OBJECT(Fnd_Gen_BugAlert2; $3)
+	C_TEXT(Fnd_Gen_BugAlertDialog; $1; $2)
+	C_LONGINT(Fnd_Gen_BugAlertDialog; $3)
 	
 	C_VARIANT(Fnd_Gen_UIWorker; $0)
 	

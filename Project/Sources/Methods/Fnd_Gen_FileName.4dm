@@ -17,11 +17,6 @@
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
 // ----------------------------------------------------
 
-//; $directorySeparator_t)
-
-
-//$directorySeparator_t:=folder separator
-
 #DECLARE($path_t : Text)->$fileName_t : Text
 
 $fileName_t:=Substring($path_t; (Fnd_Gen_PositionR(Folder separator; $path_t)+1))

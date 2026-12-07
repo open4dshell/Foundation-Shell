@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Log","lang":"en","shared":true}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Log","lang":"en","shared":true}
 // ----------------------------------------------------
 // Project Method: Fnd_Log_Shutdown
 //

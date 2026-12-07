@@ -3,7 +3,7 @@
 // Project Method: Fnd_Gen_Load
 
 // Does Foundation's once per session setup: the component list, the host's hook and
-//   host methods, the localised strings and the database information. Not
+//   host methods, the localised strings and the preferences folder. Not
 //   thread-safe: Fnd_Gen_Init runs it through Fnd_Gen_RunLoader.
 
 // Access: Private
@@ -16,7 +16,7 @@
 //   The code is from Fnd_Gen_Init, by Dave Batton
 // ----------------------------------------------------
 
-var $name_t; $Path_t : Text
+var $Path_t : Text
 var $installed_c : Collection
 var $firstTime_b : Boolean
 var $item_o : Object
@@ -103,18 +103,7 @@ If ($firstTime_b)
 	
 	Fnd_Gen_Localize
 	
-	$name_t:=Fnd_Gen_FileName(Structure file(*))
-	
-	If (Position("."; $name_t)>0)
-		$name_t:=Substring($name_t; 1; Position("."; $name_t)-1)
-	End if 
-	
-	Fnd_Gen_SetDatabaseInfo("DatabaseName"; $name_t)
-	
-	$Path_t:=Get 4D folder(Active 4D Folder)
-	$Path_t:=$Path_t+$name_t+Folder separator
-	
-	Fnd_Gen_SetDatabaseInfo("PrefsFolder"; $Path_t)
+	$Path_t:=Storage.Fnd.Gen.PrefsFolder
 	If (Test path name($Path_t)#Is a folder)
 		CREATE FOLDER($Path_t)
 	End if 

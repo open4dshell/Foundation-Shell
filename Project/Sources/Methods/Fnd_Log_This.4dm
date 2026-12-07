@@ -18,6 +18,7 @@
 
 // Created by Wayne Stewart (2021-04-15)
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-07 - Two rollovers in the same second no longer share an archive name
 // ----------------------------------------------------
 
 #DECLARE($logEntry_t : Text; $PathToLogFolder_t : Text; $inPathToLogFile_t : Text)->$written_b : Boolean
@@ -25,7 +26,7 @@
 var $PathToLogFile_t : Text
 
 var $docRef_h : Time
-var $Position_i; $dot_i : Integer
+var $Position_i; $dot_i; $copy_i : Integer
 var $ErrorHandler_t; $TimeStamp_t; $LogFileName_t; $extension_t; $archivedfileName_t; $archivedfilePath_t : Text
 
 Fnd_Log_Init
@@ -83,10 +84,16 @@ If ((OK=1) && Not(Fnd.Log.fileError))
 		
 		$TimeStamp_t:=Replace string(Fnd_Date_DateAndTimeToISO(Current date; Current time); ":"; "")
 		$TimeStamp_t:=Substring($TimeStamp_t; 1; 19)
-		$TimeStamp_t:=" ("+$TimeStamp_t+")"
+		$archivedfileName_t:=$archivedfileName_t+" ("+$TimeStamp_t
+		$archivedfilePath_t:=$PathToLogFolder_t+$archivedfileName_t+")"+$extension_t
 		
-		$archivedfileName_t:=$archivedfileName_t+$TimeStamp_t+$extension_t
-		$archivedfilePath_t:=$PathToLogFolder_t+$archivedfileName_t
+		// A busy log can roll over twice in one second. The name is taken while
+		//   either the renamed log or its ZIP is there.
+		$copy_i:=1
+		While ((Test path name($archivedfilePath_t)=Is a document) | (Test path name($archivedfilePath_t+".zip")=Is a document))
+			$copy_i:=$copy_i+1
+			$archivedfilePath_t:=$PathToLogFolder_t+$archivedfileName_t+"-"+String($copy_i)+")"+$extension_t
+		End while 
 		
 		MOVE DOCUMENT($PathToLogFile_t; $archivedfilePath_t)  // Rename the current file
 		

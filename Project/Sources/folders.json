@@ -372,6 +372,7 @@
 			"Fnd_Gen_Assert",
 			"Fnd_Gen_BugAlert",
 			"Fnd_Gen_BugAlert2",
+			"Fnd_Gen_BugAlertDialog",
 			"Fnd_Gen_ButtonText",
 			"Fnd_Gen_CanCallHostMethod",
 			"Fnd_Gen_CancelQuit",

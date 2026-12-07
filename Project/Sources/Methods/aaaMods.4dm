@@ -60,7 +60,13 @@ Case of
 				//MARK: 7 December
 
 			: ($ModDate_d=!2026-12-07!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
-				// Preemptive: the non-UI shared methods that are thread-safe are marked capable (Data, Date, Ext, File, Gen, List, Msg, Obj, Pref, Pswd, Reg, RegG, Shell, SqNo, SVG, Tbl, Text)
+				// Preemptive: Fnd_Log marked capable, so its writer and timer run preemptively in a compiled host
+				Fnd_Log_Init  // safe when preemptive processes arrive together; reads the database name before locking Storage.Fnd
+				Fnd_Log_This  // two rollovers in the same second no longer share an archive name: the second overwrote the first
+				Fnd_Gen_BugAlert  // thread-safe
+				Fnd_Gen_BugAlertDialog  // the dialog from Fnd_Gen_BugAlert
+				Fnd_Init  // safe when preemptive processes arrive together; starts Fnd_FontDiscovery once per session: headless, every call started a process
+				// Preemptive: the non-UI shared methods that are thread-safe are marked capable (Data, Date, Ext, File, Gen, List, Log, Msg, Obj, Pref, Pswd, Reg, RegG, Shell, SqNo, SVG, Tbl, Text)
 				Fnd_Gen_RunLoader  // runs a module's once per session setup: here, or in a cooperative process when the caller is preemptive
 				Fnd_Gen_Load  // the once per session setup from Fnd_Gen_Init
 				Fnd_Gen_Init  // thread-safe; Initialized is now set when the setup has finished, not when it starts
