@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Text","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable"}
 // ----------------------------------------------------
 // Project Method: Fnd_Text_Wrap (text; max line length) --> Text
 
@@ -21,6 +21,7 @@
 // Routine by Marco Bernasconi <mbernasconi@befund.com>
 // Created by Dave Batton on Apr 27, 2004
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-07 - Thread-safe: no longer calls Fnd_Text_Init
 
 // For a pixel width against a named font, TEXT TO ARRAY is the command and
 //   Fnd_Ext_TextLines already uses it. This is the character count form.
@@ -34,8 +35,6 @@
 var $cr_t : Text
 var $length_i; $start_i; $remaining_i; $scan_i; $breakAt_i; $lastIndex_i : Integer
 var $lines_c : Collection
-
-Fnd_Text_Init
 
 $cr_t:=Char(Carriage return)
 $length_i:=Length($inRemainingText_t)

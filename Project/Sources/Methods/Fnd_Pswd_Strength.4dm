@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Pswd","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Pswd","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Pswd_Strength ($password_t : Text {; $options_v : Variant}) --> Object
 

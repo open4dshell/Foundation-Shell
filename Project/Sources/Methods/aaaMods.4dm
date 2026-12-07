@@ -60,6 +60,13 @@ Case of
 				//MARK: 7 December
 
 			: ($ModDate_d=!2026-12-07!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				// Preemptive: the non-UI shared methods that are thread-safe are marked capable (Data, Date, Ext, File, Gen, List, Msg, Obj, Pref, Pswd, Reg, RegG, Shell, SqNo, SVG, Tbl, Text)
+				Fnd_Gen_RunLoader  // runs a module's once per session setup: here, or in a cooperative process when the caller is preemptive
+				Fnd_Gen_Load  // the once per session setup from Fnd_Gen_Init
+				Fnd_Gen_Init  // thread-safe; Initialized is now set when the setup has finished, not when it starts
+				Fnd_Text_Load  // the list loading from Fnd_Text_Init
+				Fnd_Text_Init  // thread-safe
+				Fnd_Text_Wrap  // no longer calls Fnd_Text_Init
 				Fnd_Incl_ButtonMethod  // optional form event parameter, so a button can be tested from code; header names the buttons as they are now
 				Compiler_Fnd_MethodParameters  // typing for Fnd_Incl_ButtonMethod $1
 				Fnd_Incl_AddRow  // Option-click on Add no longer creates a blank row in a list with no enterable column: it opens the input form

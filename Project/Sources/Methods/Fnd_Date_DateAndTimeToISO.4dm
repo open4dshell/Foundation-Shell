@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Date","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Date","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Date_DateAndTimeToISO (date{; time}) --> Text
 

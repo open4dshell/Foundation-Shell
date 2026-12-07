@@ -1,0 +1,1 @@
+<!--Fnd_Text_Load Does not require any parameters -->## Fnd\_Text\_LoadFnd\_Text\_LoadLoads the session state used by the text routines into Storage.Fnd.Text. Not thread-safe: Fnd\_Text\_Init runs it through Fnd\_Gen\_RunLoader.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

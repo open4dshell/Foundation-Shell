@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Text","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Text","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Text_Capitalize (text{; style}) --> Text
 

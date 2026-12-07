@@ -753,6 +753,8 @@ If (False)  // So we never run this as code.
 	
 	C_VARIANT(Fnd_Gen_UIWorker; $0)
 	
+	C_TEXT(Fnd_Gen_RunLoader; $1)
+	
 	C_BOOLEAN(Fnd_Gen_CanCallHostMethod; $0)
 	C_TEXT(Fnd_Gen_CanCallHostMethod; $1)
 	

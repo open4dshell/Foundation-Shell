@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_File","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_File","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_File_DeleteFolder (Path)
 

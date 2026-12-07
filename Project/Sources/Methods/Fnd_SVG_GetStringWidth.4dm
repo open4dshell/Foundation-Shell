@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_SVG","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_SVG","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_SVG_GetStringWidth (text; font; size {; style}) --> width
 

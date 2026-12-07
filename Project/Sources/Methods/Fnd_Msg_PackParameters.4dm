@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Msg","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Msg","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Msg_PackParameters (msg; param 1 {... param N}) --> Text
 
