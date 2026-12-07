@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Obj","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Obj","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Obj_LoadFromFile (Path to .json file) --> Object
 
