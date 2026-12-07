@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_VS","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_VS","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_VS_TableEntry ($tableNumber_i : Integer) --> Object
 

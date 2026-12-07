@@ -1291,6 +1291,7 @@
 			"Fnd_VS_HandleError",
 			"Fnd_VS_Info",
 			"Fnd_VS_Init",
+			"Fnd_VS_Load",
 			"Fnd_VS_NbrValidFields",
 			"Fnd_VS_ReplaceInName",
 			"Fnd_VS_ReplaceString",
