@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Loc","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Loc","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Loc_StoreStrings ($moduleName_t : Text; $codes_ptr : Pointer; $strings_ptr : Pointer)
 

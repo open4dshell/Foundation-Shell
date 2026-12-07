@@ -57,6 +57,15 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 8 December
+
+			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Gen_RunCooperative  // New, private: runs a method that is not thread-safe, from any process, and waits for it
+				Fnd_Gen_RunLoader  // Uses Fnd_Gen_RunCooperative
+				Fnd_Loc_GetString  // Thread-safe: a missing string list is loaded through Fnd_Gen_RunCooperative
+				Fnd_Loc_LanguageCode  // Thread-safe, setting the language as well as reading it
+				Fnd_Loc_Info  // Thread-safe, as is Fnd_Loc_SetLocalizationStrings
+
 				//MARK: 7 December
 
 			: ($ModDate_d=!2026-12-07!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")

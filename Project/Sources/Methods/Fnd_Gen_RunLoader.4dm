@@ -28,16 +28,17 @@
 
 #DECLARE($module_t : Text)
 
-var $method_t; $processName_t : Text
-var $processNumber_i; $giveUpTime_i : Integer
+var $method_t : Text
+var $giveUpTime_i : Integer
 
 $method_t:="Fnd_"+$module_t+"_Load"
 
+// A cooperative caller runs it in its own process: Fnd_Shell_OnStartup reports what
+//   Fnd_Gen_Load leaves in that process's Fnd object.
+Fnd_Gen_RunCooperative($method_t)
+
 If (Fnd_Shell_IsPreemptive)
-	$processName_t:="$"+$method_t
-	Fnd_Shell_ExcludeFromQuit($processName_t)
-	$processNumber_i:=New process($method_t; 0; $processName_t; *)  // * = one only, when several processes arrive together
-	
+	// A cooperative process may have started the same load first, and still be in it.
 	$giveUpTime_i:=Tickcount+(30*60)  // 30 seconds
 	
 	While ((Not(Bool(Storage.Fnd[$module_t].Initialized))) & (Tickcount<$giveUpTime_i))
@@ -45,12 +46,6 @@ If (Fnd_Shell_IsPreemptive)
 	End while 
 	
 	If (Not(Bool(Storage.Fnd[$module_t].Initialized)))
-		LOG EVENT(Into system standard outputs; $method_t+" did not finish within 30 seconds.")  // Fnd_Gen_BugAlert is not thread-safe
+		LOG EVENT(Into system standard outputs; $method_t+" did not finish within 30 seconds.")  // Not the log: it may be waiting for this
 	End if 
-	
-Else 
-	// In this process, not a new one: Fnd_Shell_OnStartup reports what Fnd_Gen_Load
-	//   leaves in this process's Fnd object. By name, so the compiler does not follow it.
-	EXECUTE METHOD($method_t)
-	
 End if 

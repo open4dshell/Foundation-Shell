@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Loc","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Loc","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Loc_LanguageCode ({code}) --> Text
 
@@ -17,6 +17,7 @@
 // Created by Dave Batton on Jan 24, 2004
 // Modified by : Vincent Tournier (6/16/2011)
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
 
 #DECLARE($inCode_t : Text)->$languageCode_t : Text
@@ -27,7 +28,7 @@ If (Count parameters>=1)
 	Use (Storage.Fnd.Loc)
 		Storage.Fnd.Loc.currentLanguage:=$inCode_t
 	End use 
-	Fnd_Menu_UpdateResources
+	Fnd_Gen_RunCooperative("Fnd_Menu_UpdateResources")
 	
 Else 
 	If (String(Storage.Fnd.Loc.currentLanguage)="")

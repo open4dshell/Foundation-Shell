@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Loc","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Loc","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Loc_GetString (module name; internal string{; param 1{; param 2...}}) --> Text
 
@@ -20,6 +20,7 @@
 // Modified by Dave Batton on May 21, 2004
 //   Now checks for a semaphore before working with the IP arrays.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
 
 // ==== BEGIN COMPILER DECLARATION BLOCK
@@ -47,7 +48,7 @@ $numberOfOptionalParameters_i:=Count parameters-2
 //   case-insensitive, as Find in array was.
 $module_o:=Storage.Fnd.Loc.modules[Lowercase($moduleName_t)]
 If ($module_o=Null)
-	Fnd_Loc_LoadStringList($moduleName_t)
+	Fnd_Gen_RunCooperative("Fnd_Loc_LoadStringList"; $moduleName_t)  // Reads the lists, which is not thread-safe
 	$module_o:=Storage.Fnd.Loc.modules[Lowercase($moduleName_t)]
 End if 
 

@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Loc","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Loc","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Loc_SetLocalizationStrings (component code; ->lookup codes; ->strings)
 

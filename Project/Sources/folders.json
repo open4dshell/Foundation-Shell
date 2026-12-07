@@ -447,6 +447,7 @@
 			"Fnd_Gen_RequiredHookMethod",
 			"Fnd_Gen_RequiredHostMethod",
 			"Fnd_Gen_Reset",
+			"Fnd_Gen_RunCooperative",
 			"Fnd_Gen_RunLoader",
 			"Fnd_Gen_RunningInHost",
 			"Fnd_Gen_SelectionChanged",
