@@ -22,7 +22,7 @@
 var $me_c : Collection
 
 // Command 1495 is "Get process activity" on 20 and "Process activity" from
-//   20 R10. Fnd_Shell_CommandWrapper resolves the name the same way but is not
-//   thread-safe: its error path reaches the log and Fnd_Gen_Init.
+//   20 R10. Fnd_Shell_CommandWrapper resolves the name the same way, but its
+//   error path reaches the log and Fnd_Gen_Init, which call this method.
 $me_c:=Formula from string(Command name(1495)).call().processes.query("number = :1"; Current process)
 $isPreemptive_b:=($me_c.length>0) && $me_c[0].preemptive

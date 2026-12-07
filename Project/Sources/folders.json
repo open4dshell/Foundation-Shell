@@ -1081,6 +1081,7 @@
 			"Fnd_Shell_DoesMethodExist",
 			"Fnd_Shell_ExcludeFromQuit",
 			"Fnd_Shell_Find",
+			"Fnd_Shell_FindMethod",
 			"Fnd_Shell_GetFndObject",
 			"Fnd_Shell_Info",
 			"Fnd_Shell_Init",

@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Shell","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Shell","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Shell_InitStorage
 
@@ -30,13 +30,16 @@ End if
 
 // The properties are added separately, so an object made by an older Fnd_Shell_Init
 //   in the same session (a reload in development) is completed rather than trusted.
-If ((Storage.Fnd.Shell.running=Null) || (Storage.Fnd.Shell.noQuitProcessNames=Null))
+If ((Storage.Fnd.Shell.running=Null) || (Storage.Fnd.Shell.noQuitProcessNames=Null) || (Storage.Fnd.Shell.hostMethods=Null))
 	Use (Storage.Fnd.Shell)
 		If (Storage.Fnd.Shell.running=Null)
 			Storage.Fnd.Shell.running:=False
 		End if 
 		If (Storage.Fnd.Shell.noQuitProcessNames=Null)
 			Storage.Fnd.Shell.noQuitProcessNames:=New shared collection
+		End if 
+		If (Storage.Fnd.Shell.hostMethods=Null)
+			Storage.Fnd.Shell.hostMethods:=New shared object  // See Fnd_Shell_FindMethod.
 		End if 
 	End use 
 End if 

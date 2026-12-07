@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Shell","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Shell","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Shell_Init
 
@@ -22,27 +22,18 @@
 //   Moved the version number to the new Fnd_Shell_Info method.
 // Modified by Wayne Stewart, 2018-04-16 - Remove multiple calls to Fnd_Gen_ComponentCheck
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
-
-var $firstTime_b : Boolean
 
 Fnd_Shell_InitStorage  // Calls Fnd_Init and makes Storage.Fnd.Shell
 
-
-If ((Storage.Fnd.Shell=Null) || (Not(Bool(Storage.Fnd.Shell.Initialized))))  // So we only do this once per session.
-	Use (Storage.Fnd)
-		Use (Storage.Fnd.Shell)
-			$firstTime_b:=Not(Bool(Storage.Fnd.Shell.Initialized))  // Re-tested inside the lock, in case two processes arrive together.
-			Storage.Fnd.Shell.Initialized:=True
-		End use 
+If (Not(Bool(Storage.Fnd.Shell.Initialized)))  // So we only do this once per session.
+	Fnd_Gen_RunCooperative("Fnd_Shell_Localize")  // Reads the lists, which is not thread-safe
+	
+	Use (Storage.Fnd.Shell)
+		Storage.Fnd.Shell.Initialized:=True  // Set last, so another process does not ask for a string that is not there yet.
 	End use 
-	If ($firstTime_b)
-		Fnd_Shell_Localize
-	End if 
 End if 
-
-
-
 
 If (Fnd.Shell=Null)  // So we only do this once per process.
 	// The tables added for the Open Table dialog: a pointer and its name, in step. A nil pointer is held as Null.

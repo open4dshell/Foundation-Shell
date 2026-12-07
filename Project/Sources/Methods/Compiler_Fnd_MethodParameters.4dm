@@ -1805,6 +1805,7 @@ If (False)  // So we never run this as code.
 	
 	C_LONGINT(Fnd_Shell_DoesMethodExist; $0)
 	C_TEXT(Fnd_Shell_DoesMethodExist; $1)
+	C_TEXT(Fnd_Shell_FindMethod; $1)
 	
 	C_OBJECT(Fnd_Shell_GetFndObject; $0)
 	

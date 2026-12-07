@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Shell","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Shell","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Shell_ProcessName ($processNumber_i : Integer) --> Text
 
