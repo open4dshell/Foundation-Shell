@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Nav","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Nav","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Nav_Info (label) --> Text
 

@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Bttn","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Bttn","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Bttn_Info (label) --> Text
 

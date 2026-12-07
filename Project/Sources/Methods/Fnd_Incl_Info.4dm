@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Incl","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Incl","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Incl_Info ($request_t : Text) --> $reply_t : Text
 

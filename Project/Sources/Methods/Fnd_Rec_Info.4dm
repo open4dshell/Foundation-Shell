@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Rec","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Rec","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Rec_Info (label) --> Text
 

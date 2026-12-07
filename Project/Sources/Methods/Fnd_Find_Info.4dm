@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Find","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Find","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Find_Info (label) --> Text
 
