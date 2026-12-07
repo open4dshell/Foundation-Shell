@@ -139,6 +139,7 @@
 			"Fnd_Date_Init",
 			"Fnd_Date_ISOtoDate",
 			"Fnd_Date_ISOtoTime",
+			"Fnd_Date_LoadMonths",
 			"Fnd_Date_LocalTimestamp",
 			"Fnd_Date_MonthName",
 			"Fnd_Date_RoundTime",

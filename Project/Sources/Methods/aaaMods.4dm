@@ -60,6 +60,8 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Date_LoadMonths  // New, private: 4D's own month names, for Fnd_Date_MonthName
+				Fnd_Date_Init  // Thread-safe, as are DateToString, MonthName and StringToDate
 				Fnd_VS_Load  // New, private: the part of Fnd_VS_Init that is not thread-safe, giving 4D the titles
 				Fnd_VS_Init  // Thread-safe, as are AddTable, FieldName, GetFields, GetTables, Info, NbrValidFields, TableName and WasSubtable
 				Fnd_SqNo_TableName  // Thread-safe, as is Fnd_Shell_OpenTableAdd

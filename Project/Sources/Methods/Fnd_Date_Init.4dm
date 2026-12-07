@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Date","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Date","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Date_Init
 
@@ -19,6 +19,7 @@
 // Mod by Wayne Stewart, (2021-04-13) - Swap to New Fnd object system
 //   I'll leave IP vars for the moment, my suspicion is that we can get rid of them all
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
 
 Fnd_Init  // All init methods need to call the Fnd_Init method
@@ -26,7 +27,7 @@ Fnd_Init  // All init methods need to call the Fnd_Init method
 If ((Storage.Fnd.Date=Null) || (Not(Bool(Storage.Fnd.Date.Initialized))))
 	
 	// Read outside the lock, so only the assembly below holds it.
-	Fnd_Loc_LoadTranslation("Fnd_Date")
+	Fnd_Gen_RunCooperative("Fnd_Loc_LoadTranslation"; "Fnd_Date")  // Not thread-safe
 	
 	Use (Storage.Fnd)
 		
@@ -36,6 +37,8 @@ If ((Storage.Fnd.Date=Null) || (Not(Bool(Storage.Fnd.Date.Initialized))))
 			Storage.Fnd.Date:=New shared object
 			
 			Use (Storage.Fnd.Date)
+				Storage.Fnd.Date.months:=New shared object  // 4D's own month names for each language asked for; see Fnd_Date_LoadMonths.
+				
 				// Written last, so a reader testing it sees a complete object.
 				Storage.Fnd.Date.Initialized:=True
 			End use 

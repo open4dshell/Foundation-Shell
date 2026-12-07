@@ -315,6 +315,8 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Date_MonthName; $0)
 	C_LONGINT(Fnd_Date_MonthName; $1)
 	
+	C_TEXT(Fnd_Date_LoadMonths; $1)
+	
 	C_TIME(Fnd_Date_RoundTime; $0; $1; $2)
 	
 	C_TIME(Fnd_Date_RoundTimeDown; $0; $1)
