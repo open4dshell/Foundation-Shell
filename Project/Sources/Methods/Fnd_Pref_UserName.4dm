@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Pref","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Pref","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Pref_UserName ({name}) --> Text
 
@@ -16,6 +16,7 @@
 // Modified by Gary Boudreaux on Dec 22, 2008
 //   Enhanced parameter description to reflect optional aspect in header info
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Other processes wait while the preferences are reloaded
 // ----------------------------------------------------
 
 #DECLARE($inName_t : Text)->$userName_t : Text
@@ -36,7 +37,21 @@ If (Count parameters>=1)
 	// Fnd_Pref_Init holds the semaphore over its own call to
 	//   Fnd_Pref_LoadPrefs; this is the other way in, so it does the same.
 	If (Not(Semaphore(Fnd_Pref_Semaphore; Fnd_Pref_SemaphoreTimeout)))
+		
+		// Other processes wait in Fnd_Pref_Init until this is done. Not before the semaphore
+		//   is held: Fnd_Pref_Remove calls this method while holding it.
+		Fnd.Pref.loading:=True
+		Use (Storage.Fnd.Pref)
+			Storage.Fnd.Pref.loaded:=False
+		End use 
+		
 		Fnd_Pref_LoadPrefs  // We need to redo this.
+		
+		Use (Storage.Fnd.Pref)
+			Storage.Fnd.Pref.loaded:=True
+		End use 
+		Fnd.Pref.loading:=False
+		
 		CLEAR SEMAPHORE(Fnd_Pref_Semaphore)
 		
 	Else 

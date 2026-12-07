@@ -908,6 +908,7 @@
 			"Fnd_Pref_Init",
 			"Fnd_Pref_Iso2Utf8",
 			"Fnd_Pref_LegacyPath",
+			"Fnd_Pref_Load",
 			"Fnd_Pref_LoadLegacyPrefs",
 			"Fnd_Pref_LoadLocalPrefs",
 			"Fnd_Pref_LoadPrefs",

@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Pref","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Pref","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Pref_LoadLegacyPrefs
 
@@ -19,6 +19,7 @@
 
 // Created by Wayne Stewart (Claude) on 2026-08-14
 //     The body was the DOM half of Fnd_Pref_LoadLocalPrefs, unchanged.
+// Wayne Stewart (Claude), 2026-12-08 - A damaged file no longer hangs the load
 // ----------------------------------------------------
 
 var $element_t; $path_t; $oldErrorHandler_t; $content_t : Text
@@ -49,13 +50,15 @@ If (Test path name($path_t)=Is a document)
 			$oldErrorHandler_t:=Method called on error
 			ON ERR CALL("Fnd_Pref_ErrorHandler")
 
+			Fnd.Pref.XMLElement_t:=""  // Nothing to ask about if the parse fails.
 			$element_t:=DOM Parse XML variable($xml_blob)
-			Fnd.Pref.XMLElement_t:=$element_t  // Set this for the Fnd_Pref_ErrorHandler method.
-
+			
 			If ((OK=1) & (Error=0))
+				Fnd.Pref.XMLElement_t:=$element_t  // Set this for the Fnd_Pref_ErrorHandler method.
 				Fnd_Pref_XmlParse($element_t; New object("lastKey"; ""; "windowPrefName"; ""; "left"; -999; "top"; -999; "right"; -999; "bottom"; -999))
-			End if
-			DOM CLOSE XML($element_t)
+				Fnd.Pref.XMLElement_t:=""
+				DOM CLOSE XML($element_t)
+			End if 
 
 			// Restore the previous error value and error handler.
 			ON ERR CALL($oldErrorHandler_t)

@@ -60,6 +60,13 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Gen_GetString  // Thread-safe
+				Fnd_Pref_LoadLegacyPrefs  // A damaged legacy preferences file sent Fnd_Pref_ErrorHandler into an endless loop at startup
+				Fnd_Pref_Load  // New, private: the part of Fnd_Pref_Init that is not thread-safe, the table and the strings
+				Fnd_Pref_Init  // Thread-safe. Waits until the preferences have been read: a process arriving during the load could store its default over a real value
+				Fnd_Pref_UserName  // Thread-safe. Other processes wait while it reloads
+				Fnd_Pref_SavePrefs  // Thread-safe, as are the Get and Set methods (not Fnd_Pref_SetWindow), Fnd_Pref_Remove and the load and save methods they use
+				Fnd_Pref_ErrorHandler  // In a preemptive process, reports through Fnd_Gen_BugAlert instead of an alert
 				Fnd_Gen_RunCooperative  // New, private: runs a method that is not thread-safe, from any process, and waits for it
 				Fnd_Gen_RunLoader  // Uses Fnd_Gen_RunCooperative
 				Fnd_Loc_GetString  // Thread-safe: a missing string list is loaded through Fnd_Gen_RunCooperative

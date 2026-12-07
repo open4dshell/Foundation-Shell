@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Gen","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_GetString (component; internal string{; replace1..replace5})
 

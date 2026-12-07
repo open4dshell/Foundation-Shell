@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Pref","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Pref","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Pref_SavePrefs
 
@@ -12,9 +12,11 @@
 
 // Created by Dave Batton on Feb 6, 2006
 // Renamed the original Fnd_Pref_SavePrefs routine to Fnd_Pref_SaveLocalPrefs.
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
 
 var $processName_t : Text
+var $processNumber_i : Integer
 
 Fnd_Pref_Init
 
@@ -39,5 +41,5 @@ If ($processName_t#"$@")
 	End if 
 	
 Else 
-	Fnd_Gen_LaunchAsNewProcess(Current method name; "Fnd_Pref process")
+	$processNumber_i:=New process("Fnd_Pref_SavePrefs"; Fnd_Gen_DefaultStackSize; "Fnd_Pref process"; *)
 End if 
