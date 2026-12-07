@@ -1,0 +1,1 @@
+<!--Fnd_Data_Load Does not require any parameters -->## Fnd\_Data\_LoadFnd\_Data\_LoadMakes Storage.Fnd.Data, with the titles that Fnd\_Data\_ParseName removes. Reading the lists is not thread-safe, so this runs through Fnd\_Gen\_RunLoader, once per session.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

@@ -123,6 +123,7 @@
 			"Fnd_Data_FormatWebURL",
 			"Fnd_Data_Info",
 			"Fnd_Data_Init",
+			"Fnd_Data_Load",
 			"Fnd_Data_ParseName"
 		]
 	},

@@ -60,6 +60,8 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Data_Load  // New, private: the part of Fnd_Data_Init that is not thread-safe, reading the list of titles
+				Fnd_Data_Init  // Thread-safe, and with it every shared Fnd_Data method
 				Fnd_SqNo_Load  // New, private: the part of Fnd_SqNo_Init that is not thread-safe, the table and the strings
 				Fnd_SqNo_LoadIDField  // New, private: asks Fnd_Hook_SqNo_SetIDField for a table's ID field
 				Fnd_SqNo_Get  // Thread-safe, as are Enable, Fix, GetMany, IDFieldPtr, Put, Set and SetRecordID. Wakes the Distributor until it answers: a preemptive caller could wake it just before it paused
