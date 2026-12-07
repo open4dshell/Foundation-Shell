@@ -13,6 +13,7 @@
 
 // Created by Dave Batton on Nov 27, 2004
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Says when it is about to pause
 // ----------------------------------------------------
 
 var $index_i; $state_i; $msgCount_i : Integer
@@ -47,8 +48,14 @@ Repeat
 	Until (($msgCount_i=0) | (Not(Storage.Fnd.Msg.runBackgroundProcess)))
 
 	If (Storage.Fnd.Msg.runBackgroundProcess)
+		Use (Storage.Fnd.Msg)
+			Storage.Fnd.Msg.idle:=True  // Before the test, so a message added after it is one whose sender sees this; see Fnd_Msg_Send.
+		End use 
 		If (Storage.Fnd.Msg.messages.length=0)  // If nothing is waiting…
 			PAUSE PROCESS(Current process)  // …this process can go to sleep until needed again.
 		End if 
+		Use (Storage.Fnd.Msg)
+			Storage.Fnd.Msg.idle:=False
+		End use 
 	End if 
 Until ((Not(Storage.Fnd.Msg.runBackgroundProcess)) | (Fnd_Gen_QuitNow))

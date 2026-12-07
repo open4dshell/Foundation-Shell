@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Msg","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Msg","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Msg_Init
 
@@ -13,6 +13,7 @@
 
 // Created by Dave Batton on Nov 27, 2004
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Added idle, for Fnd_Msg_Send
 // ----------------------------------------------------
 
 Fnd_Init  // All Init methods must call this method
@@ -24,6 +25,7 @@ If ((Storage.Fnd.Msg=Null) || (Not(Bool(Storage.Fnd.Msg.Initialized))))  // So w
 				"backgroundProcessName"; "$Fnd_Msg_BackgroundProcess"; \
 				"paramDelimiter"; " *|* "; \
 				"timeOutTicks"; 30*60; \
+				"idle"; False; \
 				"runBackgroundProcess"; False)  // 30 second time-out; the flag keeps Fnd_Msg_BackgroundProcess looping
 			// The queue is added in a second Use: a shared collection created inside a shared object literal fails on 20.x.
 			// Each message is {from; to; text; blob; endTime}; a message leaves the queue when it is read or when it times out.

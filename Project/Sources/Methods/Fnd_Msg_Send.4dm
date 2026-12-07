@@ -15,11 +15,12 @@
 
 // Created by Dave Batton on Nov 27, 2004
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - A preemptive process makes sure that the background process has woken
 // ----------------------------------------------------
 
 #DECLARE($targetProcessNumber_i : Integer; $textMessage_t : Text; $pointertoOptionalBlob_ptr : Pointer)
 
-var $backgroundProcessNumber_i : Integer
+var $backgroundProcessNumber_i; $giveUpTime_i : Integer
 var $blob_t : Text
 var $message_o : Object
 
@@ -49,6 +50,16 @@ If (($targetProcessNumber_i>0) & ($targetProcessNumber_i#$backgroundProcessNumbe
 	// Wake up the message handling loop.
 	If ($backgroundProcessNumber_i>0)
 		RESUME PROCESS($backgroundProcessNumber_i)
+		
+		If (Fnd_Shell_IsPreemptive)
+			// It may have been between finding no messages and pausing, where a RESUME PROCESS does nothing.
+			$giveUpTime_i:=Tickcount+60  // One second
+			While ((Storage.Fnd.Msg.idle) & (Tickcount<$giveUpTime_i))
+				DELAY PROCESS(Current process; 1)
+				RESUME PROCESS($backgroundProcessNumber_i)
+			End while 
+		End if 
+		
 	Else 
 		$backgroundProcessNumber_i:=New process("Fnd_Msg_BackgroundProcess"; Fnd_Gen_DefaultStackSize; Storage.Fnd.Msg.backgroundProcessName; *)
 	End if 
