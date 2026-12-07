@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Pswd","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Pswd","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Pswd_Pronounceable ($settings_o : Object) --> $password_t : Text
 

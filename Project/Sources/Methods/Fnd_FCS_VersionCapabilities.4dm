@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_FCS","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_FCS","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_FCS_VersionCapabilities --> Object
 

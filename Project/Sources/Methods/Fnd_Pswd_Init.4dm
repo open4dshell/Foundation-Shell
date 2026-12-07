@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Pswd","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Pswd","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Pswd_Init
 
@@ -17,6 +17,7 @@
 // Modified by Dave Batton on Dec 27, 2004
 //   Moved the version number to the new Fnd_Pswd_Info method.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
 
 var $capabilities_o : Object
@@ -25,7 +26,7 @@ Fnd_Init  // All Init methods must call this method
 
 If ((Storage.Fnd.Pswd=Null) || (Not(Bool(Storage.Fnd.Pswd.Initialized))))
 	
-	Fnd_Pswd_Localize
+	Fnd_Gen_RunCooperative("Fnd_Pswd_Localize")  // Reads the lists, which is not thread-safe
 	
 	// Read outside the lock, so only the assembly below holds it.
 	$capabilities_o:=Fnd_FCS_VersionCapabilities

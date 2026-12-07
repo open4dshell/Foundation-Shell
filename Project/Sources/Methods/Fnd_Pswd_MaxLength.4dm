@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Pswd","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Pswd","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Pswd_MaxLength ({max chars to use{; max limitation}}) --> Number
 
