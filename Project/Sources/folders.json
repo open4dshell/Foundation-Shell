@@ -1034,6 +1034,7 @@
 			"Fnd_Reg_Info",
 			"Fnd_Reg_Init",
 			"Fnd_Reg_IsActive",
+			"Fnd_Reg_Load",
 			"Fnd_Reg_LoadRegistrationRecord",
 			"Fnd_Reg_Localize",
 			"Fnd_Reg_RegDialogFormMethod",

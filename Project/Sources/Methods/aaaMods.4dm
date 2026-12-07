@@ -60,6 +60,9 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Reg_Load  // New, private: the once per session part of Fnd_Reg_Init, which is not thread-safe
+				Fnd_Reg_Init  // Thread-safe, as are the shared Fnd_Reg methods that have no dialog, and Fnd_RegG_GenerateUnlockCode
+				Fnd_Reg_VerifyRecord  // Reports a bad record with Fnd_Gen_BugAlert when preemptive
 				Fnd_Pswd_Init  // Thread-safe, as are GeneratePassword, GetValidCharacters, CustomCharacters, ExcludeCharacters, MaxLength, MinLength and the Use methods
 				Fnd_Date_LoadMonths  // New, private: 4D's own month names, for Fnd_Date_MonthName
 				Fnd_Date_Init  // Thread-safe, as are DateToString, MonthName and StringToDate

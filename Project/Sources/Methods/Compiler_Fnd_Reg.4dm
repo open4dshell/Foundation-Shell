@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Reg","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Reg","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Compiler_Fnd_Reg
 

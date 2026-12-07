@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Reg","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Reg","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Reg_VerifyRecord
 
@@ -22,6 +22,7 @@
 // Modified by: Walt Nelson (3/16/10) per Barclay Berry 
 //  mac string(!1/1/2010!) will return 1/1/10 and on windows it will return 1/1/2010
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process, where it reports a bad record with Fnd_Gen_BugAlert
 // ----------------------------------------------------
 
 var $text_t : Text
@@ -76,7 +77,13 @@ If (Fnd_Reg_IsActive)  // False without a [Fnd_Reg] table
 			Fnd_Reg_SaveRecord(String(Storage.Fnd.Reg.secretKey))
 			READ ONLY($table_ptr->)
 			LOAD RECORD($table_ptr->)  // SaveRecord unloads it; the caller reads the fields next (FND-94)
-			Fnd_Reg_Alert(Fnd_Gen_GetString("Fnd_Reg"; "BadRegRecord"))
+			
+			If (Fnd_Shell_IsPreemptive)
+				Fnd_Gen_BugAlert(Current method name; Fnd_Gen_GetString("Fnd_Reg"; "BadRegRecord"))
+				
+			Else 
+				EXECUTE METHOD("Fnd_Reg_Alert"; *; Fnd_Gen_GetString("Fnd_Reg"; "BadRegRecord"))  // By name, so the compiler does not follow it
+			End if 
 		End if 
 		
 	Else 

@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Reg","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Reg","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Reg_RegistrationState ({feature code}) --> Longint
 

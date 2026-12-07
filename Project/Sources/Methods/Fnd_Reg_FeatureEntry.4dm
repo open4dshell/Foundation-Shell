@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Reg","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Reg","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Reg_FeatureEntry ($inFeatureCode_t : Text) --> $entry_o : Object
 
