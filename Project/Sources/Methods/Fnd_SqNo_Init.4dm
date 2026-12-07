@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_SqNo","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_SqNo","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_SqNo_Init
 
@@ -33,16 +33,7 @@
 Fnd_SqNo_InitStorage
 
 If (Not(Bool(Storage.Fnd.SqNo.Initialized)))  // So we only do this once per session.
-	// Modified by: Wayne Stewart (27/02/09)
-	If (Fnd_Gen_ConfirmCreateTable("Fnd_SqNo"))  // Only with the developer's agreement
-		Fnd_SqNo_CreateTable
-	End if
-
-	Fnd_SqNo_Localize
-
-	Use (Storage.Fnd.SqNo)
-		Storage.Fnd.SqNo.Initialized:=True
-	End use
+	Fnd_Gen_RunLoader("SqNo")
 End if
 
 If (Fnd.SqNo=Null)  // So we only do this once per process.

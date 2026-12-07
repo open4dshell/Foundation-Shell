@@ -1863,6 +1863,7 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_SqNo_IsInDesignGroup; $0)
 	
 	C_TEXT(Fnd_SqNo_LoadGroupRecord; $1)
+	C_TEXT(Fnd_SqNo_LoadIDField; $1)
 	
 	C_TEXT(Fnd_SqNo_Put; $1)
 	C_LONGINT(Fnd_SqNo_Put; $2)

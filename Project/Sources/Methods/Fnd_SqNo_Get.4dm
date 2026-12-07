@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_SqNo","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_SqNo","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_SqNo_Get (sequence number group name) --> Number
 
@@ -23,6 +23,7 @@
 // Modified by Dave Batton on Sep 24, 2007
 //   Changed the $seqNoName_t variable name to $groupName_t.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
 
 #DECLARE($groupName_t : Text)->$newSeqNo_i : Integer
@@ -62,11 +63,12 @@ Else
 			Fnd_Gen_BugAlert(Current method name; "Unable to start the sequence number distributor process.")
 			
 		Else 
-			RESUME PROCESS($processNumber_i)  // If it's already running, it may be paused. Wake it.
-			
 			// Now wait for the Fnd_SqNo_Distributor process to answer in Storage.Fnd.SqNo.number
 			$giveUpTime_i:=Tickcount+Num(Storage.Fnd.SqNo.timeout)
 			Repeat 
+				// If it's already running, it may be paused. Wake it. Every time round, because
+				//   when this process is preemptive, the Distributor may pause just after this.
+				RESUME PROCESS($processNumber_i)
 				DELAY PROCESS(Current process; 1)  // We're in a hurry. Don't wait long.
 			Until ((Num(Storage.Fnd.SqNo.number)>=0) | (Tickcount>$giveUpTime_i))
 			

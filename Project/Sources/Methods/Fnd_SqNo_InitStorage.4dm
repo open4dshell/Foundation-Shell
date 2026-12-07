@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_SqNo","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_SqNo","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_SqNo_InitStorage
 
@@ -31,7 +31,7 @@ If (Storage.Fnd.SqNo=Null)
 	End use
 End if
 
-If ((Storage.Fnd.SqNo.name=Null) || (Storage.Fnd.SqNo.numbers=Null) || (Storage.Fnd.SqNo.timeout=Null))
+If ((Storage.Fnd.SqNo.name=Null) || (Storage.Fnd.SqNo.numbers=Null) || (Storage.Fnd.SqNo.timeout=Null) || (Storage.Fnd.SqNo.idFields=Null))
 	Use (Storage.Fnd.SqNo)
 		If (Storage.Fnd.SqNo.name=Null)
 			Storage.Fnd.SqNo.name:=""  // The group a number is wanted for; "" when nobody is waiting.
@@ -43,6 +43,9 @@ If ((Storage.Fnd.SqNo.name=Null) || (Storage.Fnd.SqNo.numbers=Null) || (Storage.
 		If (Storage.Fnd.SqNo.timeout=Null)
 			Storage.Fnd.SqNo.timeout:=15*60  // DB060323 - Wait up to 15 seconds for a new sequence number.
 			Storage.Fnd.SqNo.semaphore:="Fnd_SqNo_Semaphore"
+		End if
+		If (Storage.Fnd.SqNo.idFields=Null)
+			Storage.Fnd.SqNo.idFields:=New shared object  // See Fnd_SqNo_LoadIDField.
 		End if
 	End use
 End if

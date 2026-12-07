@@ -60,6 +60,10 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_SqNo_Load  // New, private: the part of Fnd_SqNo_Init that is not thread-safe, the table and the strings
+				Fnd_SqNo_LoadIDField  // New, private: asks Fnd_Hook_SqNo_SetIDField for a table's ID field
+				Fnd_SqNo_Get  // Thread-safe, as are Enable, Fix, GetMany, IDFieldPtr, Put, Set and SetRecordID. Wakes the Distributor until it answers: a preemptive caller could wake it just before it paused
+				Fnd_Gen_VerifyStructureItem  // Thread-safe
 				Fnd_Gen_GetString  // Thread-safe
 				Fnd_Pref_LoadLegacyPrefs  // A damaged legacy preferences file sent Fnd_Pref_ErrorHandler into an endless loop at startup
 				Fnd_Pref_Load  // New, private: the part of Fnd_Pref_Init that is not thread-safe, the table and the strings
