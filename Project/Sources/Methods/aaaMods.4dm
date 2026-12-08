@@ -60,6 +60,8 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Reg_Alert  // Can be called from a preemptive process, as can CreateTable and SetHostVars
+				
 				Fnd_VS_ApplyFieldTitles  // Can be called from a preemptive process, as can ApplyTableTitles
 				Fnd_VS_SetFieldTitle  // Thread-safe, as are HandleError, ReplaceString, SetFieldTitles, SetTableTitle, SetTableTitles, ShowTable and UseNameLists
 				
