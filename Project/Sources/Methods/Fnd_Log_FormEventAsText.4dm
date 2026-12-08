@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Log","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Log","lang":"en"}
 
 // ----------------------------------------------------
 // Project Method: Fnd_Log_FormEventAsText --> Text
@@ -12,6 +12,7 @@
 
 // Created by Wayne Stewart (2020-04-24)
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Thread-safe
 // ----------------------------------------------------
 
 
@@ -19,11 +20,18 @@
 
 var $formEventCode_i : Integer
 
-If (Count parameters=1)
-	$formEventCode_i:=$inFormEventCode_i
-Else 
-	$formEventCode_i:=Form event code
-End if 
+Case of 
+	: (Count parameters=1)
+		$formEventCode_i:=$inFormEventCode_i
+		
+	: (Fnd_Shell_IsPreemptive)
+		$formEventCode_i:=0  // A preemptive process has no forms, so no event.
+		
+	Else 
+		//%T-
+		$formEventCode_i:=Form event code
+		//%T+
+End case 
 
 Case of 
 		

@@ -60,6 +60,8 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Log_FormEventAsText  // Thread-safe, as is Fnd_Log_CreateTable
+				
 				Fnd_Gen_AskCooperative  // New: runs a method in a cooperative process and returns its answer
 				Fnd_Gen_AnswerCooperative  // New: the method that process runs
 				Fnd_Gen_Alert  // Can be called from a preemptive process, as can CanCallHostMethod, ComponentData, LaunchAsNewProcess and PlugInAvailable

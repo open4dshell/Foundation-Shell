@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Log","lang":"en","shared":true}
+//%attributes = {"invisible":true,"folder":"Fnd_Log","lang":"en","shared":true,"preemptive":"capable"}
 // ----------------------------------------------------
 // Project Method: Fnd_Log_CreateTable
 //
