@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Gen","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_SetLocalizationStrings (component; ->lookup codes; ->strings)
 
@@ -18,6 +18,7 @@
 // Modified by Gerald Balzer on April 14, 2012
 //  Now loads the english strings when the requested list is unavailable. This became necessary after the switch to 4D's DB Localization commands 
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Thread-safe
 // ----------------------------------------------------
 
 #DECLARE($component_t : Text; $lookupCodesArray_ptr : Pointer; $stringsArray_ptr : Pointer)
@@ -29,7 +30,7 @@ Fnd_Gen_Init
 
 //Gerald Balzer, if no localized strings are provided, load the english ones
 If (Size of array($stringsArray_ptr->)=0)
-	LIST TO ARRAY($component_t+"_EN"; $stringsArray_ptr->)
+	Fnd_Gen_ListToArray($component_t+"_EN"; $stringsArray_ptr)
 End if 
 
 Fnd_Loc_SetLocalizationStrings($component_t; $lookupCodesArray_ptr; $stringsArray_ptr)

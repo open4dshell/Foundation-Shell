@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_SqNo","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_SqNo","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_SqNo_Localize
 
@@ -11,6 +11,7 @@
 // Returns: Nothing
 
 // Created by Dave Batton on Oct 4, 2007
+// Wayne Stewart (Claude), 2026-12-08 - Thread-safe
 // ----------------------------------------------------
 
 var $component_t; $language_t : Text
@@ -19,9 +20,9 @@ $component_t:="Fnd_SqNo"
 $language_t:=Fnd_Gen_Info("language")
 
 ARRAY TEXT($lookupCodes_at; 0)
-LIST TO ARRAY($component_t; $lookupCodes_at)
+Fnd_Gen_ListToArray($component_t; ->$lookupCodes_at)
 
 ARRAY TEXT($strings_at; 0)
-LIST TO ARRAY($component_t+"_"+$language_t; $strings_at)
+Fnd_Gen_ListToArray($component_t+"_"+$language_t; ->$strings_at)
 
 Fnd_Gen_SetLocalizationStrings($component_t; ->$lookupCodes_at; ->$strings_at)

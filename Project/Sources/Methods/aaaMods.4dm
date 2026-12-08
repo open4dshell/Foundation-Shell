@@ -60,6 +60,10 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Gen_ListToArray  // New: LIST TO ARRAY for Foundation's own lists, from any process
+				Fnd_Gen_StoreList  // New: the part of it that is not thread-safe
+				//  The 14 Fnd_xxx_Localize methods and Fnd_Gen_SetLocalizationStrings use it, and are thread-safe
+				
 				// Preemptive: the Info methods of Art, Bttn, Cmpt, Dlg, Find, IO, Incl, Menu, Nav, Prnt, Rec, Sort, Tlbr and Wnd are thread-safe, for Fnd_Gen_ComponentInfo
 				Fnd_Reltd_Init  // Thread-safe, as are GetManyKeys, GetOneKeys, Info and SetName
 				Fnd_Obj_LoadFromFile  // Thread-safe

@@ -759,6 +759,9 @@ If (False)  // So we never run this as code.
 	
 	C_TEXT(Fnd_Gen_RunLoader; $1)
 	C_TEXT(Fnd_Gen_RunCooperative; $1; $2)
+	C_TEXT(Fnd_Gen_StoreList; $1)
+	C_TEXT(Fnd_Gen_ListToArray; $1)
+	C_POINTER(Fnd_Gen_ListToArray; $2)
 	
 	C_BOOLEAN(Fnd_Gen_CanCallHostMethod; $0)
 	C_TEXT(Fnd_Gen_CanCallHostMethod; $1)

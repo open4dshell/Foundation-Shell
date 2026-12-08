@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Loc","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Loc","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Loc_LoadTranslation (Module {; language })
 

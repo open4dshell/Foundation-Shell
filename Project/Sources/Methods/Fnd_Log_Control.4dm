@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Log","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable"}
 // ----------------------------------------------------
 // Project Method: Fnd_Log_Control
 //

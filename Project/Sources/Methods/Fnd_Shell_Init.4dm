@@ -28,7 +28,7 @@
 Fnd_Shell_InitStorage  // Calls Fnd_Init and makes Storage.Fnd.Shell
 
 If (Not(Bool(Storage.Fnd.Shell.Initialized)))  // So we only do this once per session.
-	Fnd_Gen_RunCooperative("Fnd_Shell_Localize")  // Reads the lists, which is not thread-safe
+	Fnd_Shell_Localize
 	
 	Use (Storage.Fnd.Shell)
 		Storage.Fnd.Shell.Initialized:=True  // Set last, so another process does not ask for a string that is not there yet.

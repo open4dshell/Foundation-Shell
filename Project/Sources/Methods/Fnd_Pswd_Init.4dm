@@ -26,7 +26,7 @@ Fnd_Init  // All Init methods must call this method
 
 If ((Storage.Fnd.Pswd=Null) || (Not(Bool(Storage.Fnd.Pswd.Initialized))))
 	
-	Fnd_Gen_RunCooperative("Fnd_Pswd_Localize")  // Reads the lists, which is not thread-safe
+	Fnd_Pswd_Localize
 	
 	// Read outside the lock, so only the assembly below holds it.
 	$capabilities_o:=Fnd_FCS_VersionCapabilities
