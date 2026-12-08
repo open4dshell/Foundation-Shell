@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Prnt","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Prnt","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Prnt_Alert (message)
 
@@ -14,6 +14,7 @@
 // Created by Dave Batton on Oct 13, 2007
 // [1] Modified by: John Craig (1/7/10) changed Fnd_Wnd_SetPosition to Fnd_Wnd_Position
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Can be called from a preemptive process
 // ----------------------------------------------------
 
 //If (Fnd_Gen_ComponentAvailable("Fnd_Dlg"))
@@ -25,5 +26,11 @@
 
 #DECLARE($message_t : Text)
 
-Fnd_Wnd_Position(Fnd_Wnd_MacOSXSheet)
-Fnd_Dlg_Alert($message_t)
+If (Fnd_Shell_IsPreemptive)
+	Fnd_Gen_AskCooperative(Current method name; New collection($message_t))
+	
+Else 
+	// By name, so the compiler does not follow the calls: neither method is thread-safe.
+	EXECUTE METHOD("Fnd_Wnd_Position"; *; Fnd_Wnd_MacOSXSheet)
+	EXECUTE METHOD("Fnd_Dlg_Alert"; *; $message_t)
+End if 
