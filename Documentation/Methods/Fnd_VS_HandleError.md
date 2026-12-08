@@ -1,1 +1,1 @@
-<!--Fnd_VS_HandleError Does not require any parameters -->## Fnd\_VS\_HandleErrorFnd\_VS\_HandleErrorSpecial Error handling for the Virtual Structure component.Attributes: Shared, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |
+<!--Fnd_VS_HandleError Does not require any parameters -->## Fnd\_VS\_HandleErrorFnd\_VS\_HandleErrorSpecial Error handling for the Virtual Structure component.Attributes: Shared, Invisible, Preemptive capable| Parameters || --- || Does not require any parameters |

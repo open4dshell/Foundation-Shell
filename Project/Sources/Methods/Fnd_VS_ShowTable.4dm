@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_VS","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_VS","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_VS_ShowTable (->table)
 
@@ -18,6 +18,7 @@
 // Modification : Vincent TOURNIER(12/9/11)
 // WBS 03 December 2024: Swap to var syntax for declarations
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Thread-safe
 // ----------------------------------------------------
 
 #DECLARE($table_ptr : Pointer)
@@ -38,11 +39,11 @@ For ($tableNumber_i; 1; $lastTableNumber_i)
 	End if 
 End for 
 
-If (Storage.Fnd.VS.tables.length=$nbrValidTables_i)  // Modification : Vincent TOURNIER(9/12/11)
-	Use (Storage.Fnd.VS)
+Use (Storage.Fnd.VS)  // Around the test too, or a second process could clear what the first has just added.
+	If (Storage.Fnd.VS.tables.length=$nbrValidTables_i)  // Modification : Vincent TOURNIER(9/12/11)
 		Storage.Fnd.VS.tables.clear()
-	End use 
-End if 
+	End if 
+End use 
 
 Fnd_VS_AddTable($table_ptr)
 
