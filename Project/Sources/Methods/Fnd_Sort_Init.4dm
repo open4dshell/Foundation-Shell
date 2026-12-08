@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"folder":"Fnd_Sort","lang":"en"}
+//%attributes = {"invisible":true,"preemptive":"capable","folder":"Fnd_Sort","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Sort_Init
 
@@ -22,27 +22,24 @@
 //   Moved the version number to the new Fnd_Sort_Info method.
 // Modified by Wayne Stewart, 2018-04-16 - Remove Fnd_Gen_ComponentCheck
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Thread-safe
 // ----------------------------------------------------
 
-var $firstTime_b : Boolean
 var $nil_ptr : Pointer
 Fnd_Init  // All Init methods must call this method
 
 If ((Storage.Fnd.Sort=Null) || (Not(Bool(Storage.Fnd.Sort.Initialized))))  // So we only do this once per session.
+	Fnd_Sort_Localize
+	
 	Use (Storage.Fnd)
 		If (Storage.Fnd.Sort=Null)
 			Storage.Fnd.Sort:=New shared object
 		End if 
 		Use (Storage.Fnd.Sort)
-			$firstTime_b:=Not(Bool(Storage.Fnd.Sort.Initialized))  // Re-tested inside the lock, in case two processes arrive together.
-			Storage.Fnd.Sort.Initialized:=True
+			Storage.Fnd.Sort.Initialized:=True  // Set last, so another process does not ask for a string that is not there yet.
 		End use 
 	End use 
-	If ($firstTime_b)
-		Fnd_Sort_Localize
-	End if 
 End if 
-
 
 If (Fnd.Sort=Null)  // So we only do this once per process.
 	Fnd.Sort:=New object

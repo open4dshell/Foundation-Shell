@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Sort","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Sort","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Sort_AddItem (position; label; method{; ->field{; type}})
 
