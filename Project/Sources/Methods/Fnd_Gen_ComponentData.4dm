@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Gen","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_ComponentData (->prefixes array{; ->installed versions array{; ->current versions array}})
 
@@ -23,6 +23,7 @@
 // Modified by Dave Batton on Jan 30, 2005
 //   Now also returns an array of the latest know version numbers.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Thread-safe
 // ----------------------------------------------------
 
 #DECLARE($namesArray_ptr : Pointer; $versionsArray_ptr : Pointer; $crntVersionsArray_ptr : Pointer)
@@ -42,7 +43,7 @@ Else
 	$getInstalledVersions_b:=False
 End if 
 
-LIST TO ARRAY("Fnd_Gen_Components"; $namesArray_ptr->)
+Fnd_Gen_ListToArray("Fnd_Gen_Components"; $namesArray_ptr)
 
 For ($element_i; Size of array($namesArray_ptr->); 1; -1)
 	$componentName_t:=$namesArray_ptr->{$element_i}
@@ -63,5 +64,5 @@ For ($element_i; Size of array($namesArray_ptr->); 1; -1)
 End for 
 
 If ($geCrntVersions_b)
-	LIST TO ARRAY("Fnd_Gen_ComponentVersions"; $crntVersionsArray_ptr->)
+	Fnd_Gen_ListToArray("Fnd_Gen_ComponentVersions"; $crntVersionsArray_ptr)
 End if 

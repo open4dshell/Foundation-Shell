@@ -60,6 +60,11 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Gen_AskCooperative  // New: runs a method in a cooperative process and returns its answer
+				Fnd_Gen_AnswerCooperative  // New: the method that process runs
+				Fnd_Gen_Alert  // Can be called from a preemptive process, as can CanCallHostMethod, ComponentData, LaunchAsNewProcess and PlugInAvailable
+				Fnd_Gen_CurrentFormType  // Thread-safe: no longer looks at the frontmost window, which made no difference to the answer
+				
 				Fnd_Gen_ListToArray  // New: LIST TO ARRAY for Foundation's own lists, from any process
 				Fnd_Gen_StoreList  // New: the part of it that is not thread-safe
 				//  The 14 Fnd_xxx_Localize methods and Fnd_Gen_SetLocalizationStrings use it, and are thread-safe

@@ -759,6 +759,10 @@ If (False)  // So we never run this as code.
 	
 	C_TEXT(Fnd_Gen_RunLoader; $1)
 	C_TEXT(Fnd_Gen_RunCooperative; $1; $2)
+	C_TEXT(Fnd_Gen_AnswerCooperative; $1)
+	C_VARIANT(Fnd_Gen_AskCooperative; $0)
+	C_TEXT(Fnd_Gen_AskCooperative; $1)
+	C_COLLECTION(Fnd_Gen_AskCooperative; $2)
 	C_TEXT(Fnd_Gen_StoreList; $1)
 	C_TEXT(Fnd_Gen_ListToArray; $1)
 	C_POINTER(Fnd_Gen_ListToArray; $2)

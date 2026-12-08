@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Gen","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_Gen","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_Gen_CurrentFormType ({form type}) --> Number
 
@@ -26,11 +26,10 @@
 
 // Created by Dave Batton on Nov 29, 2003
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Thread-safe
 // ----------------------------------------------------
 
 #DECLARE($inForm_i : Integer)->$currentFormType_i : Integer
-
-var $formType_i : Integer
 
 Fnd_Gen_Init
 
@@ -38,10 +37,4 @@ If (Count parameters>=1)
 	Fnd.Gen.CurrentFormType_i:=$inForm_i
 End if 
 
-$formType_i:=Fnd.Gen.CurrentFormType_i
-
-If (Window kind(Frontmost window)=0)
-	$formType_i:=Fnd.Gen.CurrentFormType_i
-End if 
-
-$currentFormType_i:=$formType_i
+$currentFormType_i:=Fnd.Gen.CurrentFormType_i
