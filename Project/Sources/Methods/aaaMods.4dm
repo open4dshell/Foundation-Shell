@@ -60,6 +60,9 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Pref_SetWindow  // Thread-safe, if it is passed the coordinates
+				Fnd_Pref_Alert  // Can be called from a preemptive process, as can CreateTable and GetProcessWindowRef
+				
 				Fnd_SqNo_Distributor  // Thread-safe, as are CreateTable, IsInDesignGroup and Put2
 				
 				Fnd_Ext_TextLines  // Can be called from a preemptive process
