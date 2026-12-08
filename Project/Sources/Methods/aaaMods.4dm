@@ -60,6 +60,8 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_SqNo_Distributor  // Thread-safe, as are CreateTable, IsInDesignGroup and Put2
+				
 				Fnd_Ext_TextLines  // Can be called from a preemptive process
 				Fnd_Test_End  // Thread-safe
 				

@@ -1,4 +1,4 @@
-//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_SqNo","lang":"en"}
+//%attributes = {"invisible":true,"shared":true,"preemptive":"capable","folder":"Fnd_SqNo","lang":"en"}
 // ----------------------------------------------------
 // Project Method: Fnd_SqNo_Put2 (sequence number group name; number to return)
 
@@ -23,6 +23,7 @@
 // Modified by Dave Batton on Mar 23, 2006
 //   This routine now references tables and fields using pointers.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-08 - Thread-safe
 // ----------------------------------------------------
 
 #DECLARE($seqNoName : Text; $seqNo : Integer)
@@ -52,8 +53,7 @@ If (Records in selection($table_ptr->)=1)  // If this is the first time this seq
 	Case of 
 		: (Locked($table_ptr->))
 			If (Application type#4D Server)  // DB040130 - Added this test.
-				Fnd_Dlg_SetIcon(Fnd_Dlg_WarnIcon)
-				Fnd_Dlg_Alert(Fnd_Gen_GetString("Fnd_SqNo"; "CannotPutNumber"; String($seqNo); $seqNoName))
+				Fnd_Gen_Alert(Fnd_Gen_GetString("Fnd_SqNo"; "CannotPutNumber"; String($seqNo); $seqNoName))
 			End if 
 			
 		: ($seqNo<=0)  // DB040130 - Changed this to less than or equal to zero.
