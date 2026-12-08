@@ -60,6 +60,8 @@ Case of
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Msg_QuitBackgroundProcess  // Thread-safe
+				
 				Fnd_Log_FormEventAsText  // Thread-safe, as is Fnd_Log_CreateTable
 				
 				Fnd_Gen_AskCooperative  // New: runs a method in a cooperative process and returns its answer
