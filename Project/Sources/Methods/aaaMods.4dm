@@ -57,6 +57,20 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 9 December
+
+			: ($ModDate_d=!2026-12-09!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Tlbr_Appearance  // New: how the modern toolbar form looks
+				Fnd_Tlbr_ModernButtons  // New: lays out the modern toolbar form's native buttons
+				Fnd_Tlbr_ModernIcon  // New: finds a modern button's icon
+				Fnd_Tlbr_TintUpdate  // New: shows the modern form's strip tint
+				Fnd_Tlbr_Object_Draw  // Optional size, for native buttons
+				Fnd_Tlbr_UpdateButtons  // Hands the modern form to Fnd_Tlbr_ModernButtons
+				Fnd_Tlbr_UpdateBackground  // Moves and shows the tint
+				Fnd_Tlbr_StatusMessage  // Shows and hides the info bar's tint
+				Fnd_Tlbr_Init  // Holds the appearance settings
+				Test_Fnd_Tlbr  // Tests Fnd_Tlbr_Appearance
+
 				//MARK: 8 December
 
 			: ($ModDate_d=!2026-12-08!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")

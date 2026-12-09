@@ -20,6 +20,7 @@
 //[1] Added by: John Craig (8/17/09)
 // WBS 03 December 2024: Swap to var syntax for declarations
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-09 - Shows and hides the tint of the modern toolbar form
 // ----------------------------------------------------
 
 #DECLARE($newStatus_t : Text) : Text
@@ -40,6 +41,7 @@ If (Count parameters>=1)
 	OBJECT SET VISIBLE(*; "Fnd_Tlbr_StatusText"; $visible_b)
 	$statusbarObjectName_t:="Fnd_Tlbr_Info_"+Fnd.Tlbr.Platform_t
 	OBJECT SET VISIBLE(*; $statusbarObjectName_t; $visible_b)
+	Fnd_Tlbr_TintUpdate
 End if 
 
 return Fnd.Tlbr.Status_t

@@ -175,6 +175,19 @@ Fnd_Test_Assert($result_t="3 of 9 records"; "reading the status again should giv
 $result_t:=Fnd_Tlbr_StatusMessage("")
 Fnd_Test_Assert($result_t=""; "the status text should be cleared but is '"+$result_t+"'")
 
+//MARK:- Fnd_Tlbr_Appearance
+
+$name_t:=Fnd_Tlbr_Appearance("Strip")
+$result_t:=Fnd_Tlbr_Appearance("strip"; "DARKER")
+Fnd_Test_Assert(Compare strings($result_t; "Darker"; sk char codes)=0; "the strip should be Darker, in our spelling, but is "+$result_t)
+$result_t:=Fnd_Tlbr_Appearance("Strip"; $name_t)
+Fnd_Test_Assert($result_t=$name_t; "the strip should be back to "+$name_t+" but is "+$result_t)
+
+$name_t:=Fnd_Tlbr_Appearance("Buttons")
+$result_t:=Fnd_Tlbr_Appearance("Buttons"; "Round")
+Fnd_Test_Assert($result_t="Round"; "the buttons should be Round but are "+$result_t)
+$result_t:=Fnd_Tlbr_Appearance("Buttons"; $name_t)
+
 //MARK:- leave the process as it was found
 
 Fnd_Tlbr_Clear

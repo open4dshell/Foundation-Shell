@@ -1,6 +1,6 @@
 //%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Tlbr","lang":"en"}
 // ----------------------------------------------------
-// Project Method: Fnd_Tlbr_Object_Draw (object number; variation; left offset; top offset)
+// Project Method: Fnd_Tlbr_Object_Draw (object number; variation; left offset; top offset{; width; height})
 
 // Draws a toolbar object in the specified position. Doesn't actually do any
 //   drawing. It just moves a picture button into the right location and makes
@@ -13,6 +13,8 @@
 //   $variation_t : Text : The object's variation
 //   $leftOffset_i : Longint : The left offset
 //   $topOffset_i : Longint : The top offset
+//   $newWidth_i : Integer : The width, for a native button (optional)
+//   $newHeight_i : Integer : The height, for a native button (optional)
 
 // Returns: Nothing
 
@@ -27,8 +29,9 @@
 // Modified by Ed Heckman, October 27, 2015
 // WBS 03 December 2024: Swap to var syntax for declarations
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-09 - Optional size, for the native buttons of the modern toolbar form
 // ----------------------------------------------------
-#DECLARE($objectNumber_i : Integer; $variation_t : Text; $leftOffset_i : Integer; $topOffset_i : Integer)
+#DECLARE($objectNumber_i : Integer; $variation_t : Text; $leftOffset_i : Integer; $topOffset_i : Integer; $newWidth_i : Integer; $newHeight_i : Integer)
 var $width_i; $height_i; $iconWidth_i : Integer
 var $objectName_t : Text
 var $picture : Picture
@@ -36,16 +39,22 @@ var $hostButtonName_t : Text
 
 
 If ($objectNumber_i<=Storage.Fnd.Tlbr.maxObjects)  // The host form has that many buttons.
-	$picture:=Fnd.Tlbr.ButtonImages_c[$objectNumber_i-1]  // A copy, which is also what the host is given below
-	PICTURE PROPERTIES($picture; $width_i; $height_i)
-	$height_i:=$height_i/4  // Because we have 4 images for a rollover button.
+	If (Count parameters>=6)  // A native button, which has no picture to take its size from
+		$width_i:=$newWidth_i
+		$height_i:=$newHeight_i
+		
+	Else 
+		$picture:=Fnd.Tlbr.ButtonImages_c[$objectNumber_i-1]  // A copy, which is also what the host is given below
+		PICTURE PROPERTIES($picture; $width_i; $height_i)
+		$height_i:=$height_i/4  // Because we have 4 images for a rollover button.
+	End if 
 	
 	$hostButtonName_t:="Fnd_Tlbr_PictureButton"+String($objectNumber_i)+"_i"
 	OBJECT SET VISIBLE(*; $hostButtonName_t; True)
 	OBJECT MOVE(*; $hostButtonName_t; $leftOffset_i; $topOffset_i; $leftOffset_i+$width_i; $topOffset_i+$height_i; *)
 	
 	// We need to set the host database's picture variable.
-	If ($objectNumber_i<=Fnd.Tlbr.HostPictureVars_c.length)
+	If ((Count parameters<6) & ($objectNumber_i<=Fnd.Tlbr.HostPictureVars_c.length))
 		If (Fnd.Tlbr.HostPictureVars_c[$objectNumber_i-1]#Null)  // A nil pointer is held as Null.
 			
 			//EXECUTE METHOD("Fnd_HOST_Tlbr_SetBtnPict";*;$objectNumber_i;$picture_ptr->)  `[1] Added by: John Craig (8/17/09) 

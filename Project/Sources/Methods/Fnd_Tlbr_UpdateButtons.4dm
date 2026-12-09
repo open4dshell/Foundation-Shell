@@ -25,6 +25,7 @@
 //   Removed two unused parameters.
 // Modified by Ed Heckman, October 27, 2015
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-09 - The modern toolbar form is laid out by Fnd_Tlbr_ModernButtons
 // ----------------------------------------------------
 
 var $leftOffset_i; $numActualButtons_i; $objectNumber_i; $toolbarWidth_i; $windowBottom_i; $windowLeft_i; $windowRight_i; $windowTop_i : Integer
@@ -37,6 +38,10 @@ ARRAY LONGINT($objectWidths_ai; 0)
 ARRAY LONGINT($topOffsets_ai; 0)
 ARRAY TEXT($objectVariations_at; 0)
 
+
+If ((Not(Fnd.Tlbr.ButtonsAreValid_b)) && (OBJECT Get type(*; "Fnd_Tlbr_TextSize")#Object type unknown))
+	Fnd_Tlbr_ModernButtons  // Only the modern form has that object. Leaves the buttons valid.
+End if 
 
 If (Not(Fnd.Tlbr.ButtonsAreValid_b))
 	Fnd.Tlbr.ButtonsAreValid_b:=True

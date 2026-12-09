@@ -1251,6 +1251,7 @@
 		"methods": [
 			"Compiler_Fnd_Tlbr",
 			"Compiler_Fnd_Tlbr2",
+			"Fnd_Tlbr_Appearance",
 			"Fnd_Tlbr_Button_Add",
 			"Fnd_Tlbr_Button_Count",
 			"Fnd_Tlbr_Button_Enabled",
@@ -1272,6 +1273,8 @@
 			"Fnd_Tlbr_FormMethod",
 			"Fnd_Tlbr_Info",
 			"Fnd_Tlbr_Init",
+			"Fnd_Tlbr_ModernButtons",
+			"Fnd_Tlbr_ModernIcon",
 			"Fnd_Tlbr_Object_Draw",
 			"Fnd_Tlbr_Object_GetNumber",
 			"Fnd_Tlbr_Platform",
@@ -1281,6 +1284,7 @@
 			"Fnd_Tlbr_ShortcutKeyName_Get",
 			"Fnd_Tlbr_StatusMessage",
 			"Fnd_Tlbr_Style",
+			"Fnd_Tlbr_TintUpdate",
 			"Fnd_Tlbr_UpdateBackground",
 			"Fnd_Tlbr_UpdateButtons"
 		]

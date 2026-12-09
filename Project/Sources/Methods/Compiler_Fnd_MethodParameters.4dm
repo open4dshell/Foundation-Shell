@@ -1979,7 +1979,12 @@ If (False)  // So we never run this as code.
 	
 	C_TEXT(Fnd_Tlbr_StatusMessage; $0; $1)
 	
-	C_LONGINT(Fnd_Tlbr_Object_Draw; $1; $3; $4)
+	C_TEXT(Fnd_Tlbr_Appearance; $0; $1; $2)
+	
+	C_TEXT(Fnd_Tlbr_ModernIcon; $0)
+	C_LONGINT(Fnd_Tlbr_ModernIcon; $1)
+	
+	C_LONGINT(Fnd_Tlbr_Object_Draw; $1; $3; $4; $5; $6)
 	C_TEXT(Fnd_Tlbr_Object_Draw; $2)
 	
 	C_TEXT(Fnd_Tlbr_Object_GetNumber; $1)

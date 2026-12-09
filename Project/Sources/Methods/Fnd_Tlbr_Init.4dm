@@ -30,6 +30,7 @@
 //   Added support for menu buttons.
 // Modified by Wayne Stewart, 2018-04-16 - Remove Fnd_Gen_ComponentCheck
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-09 - Holds the settings of Fnd_Tlbr_Appearance
 // ----------------------------------------------------
 
 Fnd_Init  // All Init methods must call this method
@@ -41,7 +42,7 @@ var $emptyPicture_pic : Picture
 If ((Storage.Fnd.Tlbr=Null) || (Not(Bool(Storage.Fnd.Tlbr.Initialized))))  // So we only do this once per session.
 	Use (Storage.Fnd)
 		If (Storage.Fnd.Tlbr=Null)
-			Storage.Fnd.Tlbr:=New shared object("maxObjects"; 20)  // Should match the available form objects.
+			Storage.Fnd.Tlbr:=New shared object("maxObjects"; 20; "strip"; "Auto"; "buttons"; "Plain"; "colour"; "Single")  // maxObjects should match the available form objects.
 		End if 
 		Use (Storage.Fnd.Tlbr)
 			$firstTime_b:=Not(Bool(Storage.Fnd.Tlbr.Initialized))  // Re-tested inside the lock, in case two processes arrive together.
