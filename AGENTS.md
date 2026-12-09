@@ -356,12 +356,13 @@ Details it leaves out:
 
 A host's data-entry form is table-bound and inherits `Fnd_IO_InputForm`, which a
 project form cannot do. **New input forms therefore belong in `Project/Sources/
-TableForms/`, deliberately.** Read `Project/Sources/TableForms/Foundation-Input-Forms.md`
-before creating or editing one: it records why these forms read their own record
-classically and keep state in a process object rather than `Form` (the rule
-there is "classic for the form's own record, ORDA for anything else"), and the
-parent-field and child-listbox patterns. `Guide/06-Input-Forms.md` is the
-host-developer version.
+TableForms/`, deliberately.** Read `Guide/06-Input-Forms.md` before creating or
+editing one: it covers where the form lives, the record handling it inherits,
+and the parent-field and child-listbox patterns. These forms read their own
+record classically and keep their state in a process object rather than `Form`:
+classic for the form's own record, ORDA for anything else. The maintainer keeps
+a longer private note, `Project/Sources/TableForms/Foundation-Input-Forms.md`,
+with the reasoning; read it too if your checkout has it.
 
 Any other form under `TableForms/` is an inherited legacy array-based form:
 preserve its behaviour (stability over elegance), keep related arrays the same
