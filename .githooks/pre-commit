@@ -1,0 +1,117 @@
+#!/bin/sh
+#
+# Foundation pre-commit — classify staged 4D churn.
+#
+# 4D rewrites source on its own: opening the project under a different version
+# flips the declaration toggles (Fnd_FCS_ToggleTypingBlock and
+# Fnd_FCS_ToggleDeclarationBlocks), and the IDE strips or restores :Cnnn command
+# tokens wholesale. Compiler_Fnd_MethodParameters alone moves ~1600 lines that
+# way. The churn is committed deliberately rather than discarded, so a real edit
+# is easy to lose inside it.
+#
+# This hook answers one question: is there anything in this diff that 4D did not
+# write by itself? It reports and never blocks — exit status is always 0.
+#
+# Buckets, per staged .4dm:
+#   tokens        identical once :Cnnn tokens and whitespace are normalised away
+#   toggle        additionally differs by comment markers, in a file carrying a
+#                 "==== BEGIN COMPILER ... BLOCK" marker — i.e. the expected flip
+#   commented     the same, but with no such marker: something was commented out
+#                 or uncommented by hand. Worth a look.
+#   real edit     anything else
+#
+# Enable in a fresh clone with:
+#     git config core.hooksPath .githooks
+#
+# Created by Wayne Stewart (2026-08-13)
+
+# :Cnnn command tokens and all whitespace removed.
+norm_tokens() {
+	perl -pe 's/:C\d+//g; s/\s+//g'
+}
+
+# The same, plus leading // and standalone /* and */ lines.
+norm_full() {
+	perl -pe 's/:C\d+//g; s{^\s*//}{}; s{^\s*/\*\s*$}{}; s{^\s*\*/\s*$}{}; s/\s+//g'
+}
+
+tokens=""
+toggle=""
+commented=""
+real=""
+
+# Modified files only: added, deleted and renamed files have nothing to compare.
+for f in $(git diff --cached --name-only --diff-filter=M -- '*.4dm'); do
+
+	old=$(git show "HEAD:$f" 2>/dev/null) || continue
+	new=$(git show ":$f" 2>/dev/null) || continue
+
+	if [ "$(printf '%s' "$old" | norm_tokens)" = "$(printf '%s' "$new" | norm_tokens)" ]; then
+		tokens="$tokens $f"
+
+	elif [ "$(printf '%s' "$old" | norm_full)" = "$(printf '%s' "$new" | norm_full)" ]; then
+
+		if printf '%s' "$new" | grep -q '==== BEGIN COMPILER .* BLOCK'; then
+			toggle="$toggle $f"
+
+		else
+			commented="$commented $f"
+
+		fi
+
+	else
+		real="$real $f"
+
+	fi
+
+done
+
+# catalog.4DCatalog carries 4D's editor window geometry, which churns on its own.
+catalog=""
+if git diff --cached --quiet -- Project/Sources/catalog.4DCatalog; then
+	:
+
+else
+	body=$(git diff --cached -U0 -- Project/Sources/catalog.4DCatalog \
+		| grep '^[+-]' | grep -v '^\(+++\|---\)')
+	geometry=$(printf '%s\n' "$body" \
+		| grep -v '<table_extra>\|</table_extra>\|editor_table_info\|<color \|<coordinates ')
+
+	if [ -z "$geometry" ]; then
+		catalog="editor geometry only"
+
+	else
+		catalog="structural — review"
+
+	fi
+
+fi
+
+if [ -z "$tokens$toggle$commented$real$catalog" ]; then
+	exit 0
+
+fi
+
+echo "── 4D churn check ──────────────────────────────────────────"
+
+report() {
+	label="$1"
+	shift
+	[ -z "$*" ] && return
+	echo "  $label"
+	for f in $@; do
+		echo "      $(basename "$f")"
+	done
+}
+
+report "4D's own rewrites, nothing to read:" $tokens
+report "declaration toggle, expected:" $toggle
+report "commented out or uncommented by hand — look:" $commented
+report "REAL EDITS:" $real
+
+[ -n "$catalog" ] && echo "  catalog.4DCatalog: $catalog"
+
+echo "────────────────────────────────────────────────────────────"
+
+# Advisory only. Never blocks a commit.
+exit 0

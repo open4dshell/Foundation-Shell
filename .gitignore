@@ -226,3 +226,7 @@ OnValidate-Backups/
 
 # Fnd_Gen_HookReview keeps the host hook methods it replaces here
 Foundation Backups/
+
+# Personal Claude Code instructions, never shared #
+###################################################
+CLAUDE.local.md

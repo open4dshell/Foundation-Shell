@@ -1,7 +1,7 @@
 # AgentNotes
 
 Working notes for Foundation's modernisation: the *why* behind the code. The
-*how* is in `CONTRIBUTING.md` and the `CLAUDE.md` files beside the source;
+*how* is in `CONTRIBUTING.md` and `AGENTS.md`;
 the *what* a host developer needs is in `Guide/`.
 
 Nothing here is required reading. Use it as lookup when a design question comes
@@ -21,8 +21,8 @@ up.
 
 Things that began as notes here are now kept where they are enforced:
 
-- method headers, variadic declaration blocks, tests: `Project/Sources/Methods/CLAUDE.md` and `CONTRIBUTING.md`
-- the form house style: `Project/Sources/Forms/CLAUDE.md` and `CONTRIBUTING.md`
+- method headers, variadic declaration blocks, tests: `AGENTS.md` and `CONTRIBUTING.md`
+- the form house style: `AGENTS.md` and `CONTRIBUTING.md`
 - the release process: `Release/README.md`
 
 ## The private archive
