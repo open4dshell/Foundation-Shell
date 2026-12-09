@@ -1,0 +1,185 @@
+# Pending upgrade notes — capture list
+
+Things a host developer will need to be told, noticed while building them.
+
+This is **ours**, not theirs. `UPGRADING.md` is host-facing and describes only
+what exists; this file holds items that are decided but unbuilt, or built but not
+yet written up. Step 11 of `README.md` drains this list into `UPGRADING.md` at
+release time, and an item leaves here only when it lands there.
+
+Add an item the moment you decide something a host will have to act on. The cost
+of a redundant line here is nothing; the cost of reconstructing it from six weeks
+of commit messages is a morning, and the cost of missing it is someone else's
+database.
+
+Keep each item short and say what the host developer must *do*.
+
+---
+
+## Decided, not yet built
+
+### Foundation stops storing data in the host's 4D lists
+
+`Fnd_VS` and `Fnd_Loc` move to JSON files. Design in
+the maintainer's working notes (unpublished).
+
+The notes must carry:
+
+* **A conversion runs on first use against an existing Foundation 5/6 host, and
+  it asks first.** Say what the prompt looks like and that declining is
+  remembered.
+* **Nothing is destroyed.** The old lists are read, never written, renamed or
+  removed. Rollback is deleting the new files.
+* **Which route applies, and the preparation each needs.** A project-format host
+  converts itself. A binary or built host cannot — the developer runs a supplied
+  method inside the host instead, or converts the structure to project format
+  first. This is the part that must be read *before* upgrading, not after.
+* **Where the files land**: read-only defaults in the host's `<lang>.lproj`,
+  writable overrides beside `Fnd_Pref_Path`.
+* **What is reported rather than converted**: a `Loc_` triple whose three lists
+  differ in length is a pre-existing misalignment and is skipped, not guessed at.
+  The developer has to fix those by hand, and will want to know why.
+
+### For us, carried forward from the beta.4 drain
+
+* Run `Release/Scripts/build-hostforms.sh` whenever a host form changes in FPS and at
+  every Prepare; it rebuilds `HostForms.zip` and maintains `HostFormHashes.json`
+  (`--history <refs>` adds earlier releases' hashes).
+* Run `Release/Scripts/build-hooktemplates.py <release>` (for example `6.0.0-rc.1`)
+  whenever a hook template in `Fnd_Gen_HookTemplate` changes and at every Prepare, before
+  tagging: it records the working tree's templates under that release and
+  every `v6.0.0-*` tag's in `HookTemplates.json`. `Test_Fnd_Gen_Hook` fails if the
+  archive's current templates drift from the method's.
+* Add an entry to `Resources/Fnd_Shell_Installer/changes.json` at every Prepare (newest
+  first, a few host-facing sentences, English only). An entry whose `version` does not
+  match the release leaves the section out of the installer page.
+* Foundation's own colour scheme must stay "inherited"; `check-buildsettings.sh` fails
+  otherwise.
+* Binary hosts are judged for table upgrades by the primary key alone; the upgrade has
+  been run in FPS only.
+
+### An upgrade README in each DMG (6.0)
+
+Ruled 2026-11-15: when nothing is missing, the installer goes on rewriting an
+out-of-date `Fnd_Host_` or compiler method without asking, and each 6.0 upgrade
+DMG carries a README saying so. Built 2026-11-22: `Release/InstructionSheet/README.md`,
+listed in all eight DMG Canvas documents.
+
+### `Fnd_Out_AutomaticAlternate` (6.1, FND-112)
+
+Ruled 2026-12-02. A Foundation constant (Integer, -67) for 4D's automatic
+alternate row colour, which 4D reads back as -67 but names nowhere. A host whose
+output form predates 6.0.0 (fixed light-blue alternate rows) switches every list
+to the scheme's own shade in one line in `Fnd_Hook_Shell_Setup`, without editing
+the form: `Fnd_Out_Default(Fnd_Out_AltFill; Fnd_Out_AutomaticAlternate)`. Goes in
+`Resources/Foundation Constants.xlf` beside `Fnd_Out_AltFill`; the Guide 05
+dark-mode paragraph gains that line. Before building: re-measure -67 on 21 (it
+was measured on 20 LTS only). Test in FPS with a form set to a fixed alternate
+colour, in the dark scheme.
+
+## Built, not yet in UPGRADING
+
+### A modern toolbar, as an alternative to the classic one (FND-97, branch `fnd-97`)
+
+Built, but not yet tried on screen, and the installer does not offer it yet.
+
+* **The classic toolbar is unchanged.** A host that does nothing keeps it.
+* **To adopt the modern one, swap the names of two host forms**, `Fnd_Tlbr_Toolbar` and
+  `Fnd_Tlbr_ToolbarModern`. Forms that inherit the toolbar need no edit. Say how to do
+  the swap safely: whether 4D's Explorer rewrites `inheritedForm` on a rename is untested.
+* **The host needs the `Resources/Foundation/Toolbar` folder**, which holds the icons.
+* **`Fnd_Tlbr_Appearance` sets the look**, once, at startup: `"Strip"` (Auto, Lighter,
+  Darker, Clear), `"Buttons"` (Plain, Round) and `"Colour"` (Single, Tinted).
+* **Only twelve icons have been redrawn**, the Bold and Card groups. The rest show the
+  classic picture. A host's own icon goes in `Resources/Foundation/Toolbar/<name>.png`:
+  four frames, top to bottom, normal, clicked, rollover and disabled, with optional
+  `@2x`, `_dark` and `@2x_dark` files.
+
+Drained into `UPGRADING.md` for 6.0.0-beta.4 on 2026-11-22, the FND-103 item into the
+6.0.0-rc.1 section on 2026-11-23, the fixes of 24 to 26 November at the rc.1 Prepare on
+2026-11-26, and everything built since (the right-click menu, the hook review window,
+FND-126, choice lists, `Fnd_Dev_HookReview`, Fnd_Incl, installer-only hosts compiling, the
+staged Shell hooks, the toolbar's shortcut buttons, the Sort refresh) into the 6.0.0
+section at the 6.0.0 Prepare on 2026-12-01. Since then:
+
+* **Code-editor macros come with Foundation (Additive).** The component now
+  carries a `Macros v2` folder, so a host's Code Editor gains `PHead_f`,
+  `FHead_f`, `OHead_f`, `FMHead_f`, `CHead_f`, `CodeModif_f`, `AutoStart_f`,
+  `AutoWindow_f`, `AccessStorage_f` and `AccessSingleton_f`, dated YYYY-MM-DD.
+  The `_f` suffix keeps them apart from same-named macros in the developer's
+  own `Macros v2` folder. Nothing to do. Optional: to get a header on every new
+  method, copy `Resources/Fnd_Macros/Fnd AutoHeader.xml` from the component
+  into a `Macros v2` folder (the README beside it says where; in the shared 4D
+  folder it also fires in projects without Foundation, and fails there).
+  `AccessSingleton_f` writes a shared singleton, so it needs 4D 20 R5 or later.
+  New shared method `Fnd_Dev_Macro`, called by the macros rather than by hosts.
+  Before UPGRADING: a real build must have run `Fnd_FCS_BuildAddMacros`, and
+  the AutoHeader macro must have been tested.
+* **New shared method `Fnd_List_SetLoadedList` (Additive).** The list editor now
+  gets a host list's reference back through it, called from a formula Foundation
+  runs in the host, instead of through a pointer to a component process variable.
+  Hosts call nothing new and need do nothing; it is shared only so the host's
+  formula can reach it. FND-103, 2026-12-02.
+* **More shared methods can be called from preemptive processes (Additive).** 72 more
+  shared methods are marked "can be run in preemptive processes", including all of
+  `Fnd_Text`, most of `Fnd_Date`, and the `Fnd_Gen` database information and quitting
+  methods. Nothing to do. A host method that calls only these can now be marked capable
+  too. A preemptive process may be the first to call Foundation: the setup that is not
+  thread-safe runs in a short-lived cooperative process, and the caller waits for it.
+  Run in a compiled FPS on 20 LTS. Not run on 4D Server (Wayne, 2026-12-08: not needed). 2026-12-07.
+* **Logging can be called from preemptive processes (Additive).** The shared `Fnd_Log`
+  methods, `Fnd_Gen_BugAlert` and `Fnd_Gen_BugAlert2` are marked "can be run in preemptive
+  processes". In a compiled host the log writer and its timer now run preemptively. The
+  bug alert window still opens in the cooperative UI worker. Nothing to do. Run in a
+  compiled FPS on 20 LTS. Not run on 4D Server (Wayne, 2026-12-08: not needed). 2026-12-07.
+* **A log archive could be lost (Fixed).** With `Fnd_Log_MaximumSize` set, a log that
+  passed the limit twice within one second gave both archives the same name, and the
+  second replaced the first. The second is now named `… (2026-12-07T181713-2).txt.zip`.
+  Present in 6.0.0. 2026-12-07.
+* **Most of Foundation that has no window can be called from preemptive processes
+  (Additive).** With the two items above, 275 of the 692 shared methods are marked "can be
+  run in preemptive processes"; 6.0.0 had 7.
+  - Every shared method: `Fnd_Data`, `Fnd_Ext`, `Fnd_File`, `Fnd_Info`, `Fnd_Log`, `Fnd_Obj`,
+    `Fnd_RegG`, `Fnd_SVG`, `Fnd_Tbl`, `Fnd_Test`, `Fnd_Text`.
+  - All but the one or two that need a cooperative process: `Fnd_Msg` (not
+    `BackgroundProcess`), `Fnd_Pref` (not `Display`, `Editor`), `Fnd_Prnt` (not
+    `LabelEditor`, `QuickReportEditor`), `Fnd_Pswd` (not `BulletEntry`, `GeneratorDialog`),
+    `Fnd_Reltd` (not `ShowSet`), `Fnd_Sort` (not `Display`, `OrderByEditor`), `Fnd_SqNo` (not
+    `Editor`, `EditGroup`), `Fnd_VS` (not `CreateNameLists`, `zProbeHostLists`).
+  - Most: `Fnd_Date` apart from the calendar and entry filter, `Fnd_Reg` apart from its
+    dialogs, `Fnd_Gen` apart from its form, menu and host-method writing methods.
+  - Some: the `Fnd_Shell` and `Fnd_Loc` lookups.
+  - Cooperative: everything else, which is windows, lists, menus, toolbars and dialogs.
+
+  Nothing to do. To know:
+  - Hooks always run cooperatively, so they need no marking.
+  - An alert raised by a preemptive process opens in a cooperative one, and the caller waits
+    until it is dismissed. Do not raise one inside a `Use` block.
+  - Outside a trigger, a preemptive process must pass `Fnd_SqNo_SetRecordID` its table.
+  - A preemptive process must pass `Fnd_Pref_SetWindow` its coordinates.
+  - `Fnd_SqNo`'s warning about a sequence number now has the standard alert icon.
+
+  Run headless in a compiled copy of FPS on 20 LTS, 20 R, 21 LTS and 21 R. By hand in FPS on
+  20 LTS (Wayne), at `e783b65` only: not the modules added after it. 2026-12-08.
+* **A damaged preferences file from before 6.0 stopped the database opening (Fixed).** A
+  broken `.plist` or `.xml` preferences file put the error handler into an endless loop at
+  startup. Present in 6.0.0. 2026-12-08.
+* **A preference could be replaced by its default at startup (Fixed).** A process that
+  asked for a preference while another was still reading the preferences file could miss
+  the value and store its default over it. Present in 6.0.0. 2026-12-08.
+
+## For the release, not for UPGRADING
+
+Site work that FND-105 needs at release, beyond the usual rebuilds in the site
+repository's agent instructions:
+
+* **`foundation/install/index.html`** was generated once from
+  `Resources/Fnd_Shell_Installer/strings.json` and `Fnd_Gen_InstallerItems`.
+  Regenerate it if either has changed since 2026-11-15, and decide whether it
+  joins the tab bar.
+* **Getting started** (`foundation/start/index.html`): the Install step must
+  name `Fnd_Shell_Installer` and link to `/install/`.
+* **Rebuild the guide** from `Guide/03-starting-fresh.md`, which now describes
+  the installer.
+* **`Release/InstructionSheet/Installing Foundation.pdf`**'s links resolve only
+  once the site is deployed (the DMGs already carry it).
