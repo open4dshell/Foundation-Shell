@@ -1,0 +1,1 @@
+<!--Fnd_Tlbr_TintUpdate Does not require any parameters -->## Fnd\_Tlbr\_TintUpdateFnd\_Tlbr\_TintUpdateShows the strip tint the developer chose. Does nothing on the classic toolbar, which has no tint objects.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

@@ -11,6 +11,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) (2026-12-09)
+// Wayne Stewart (Claude), 2026-12-10 - Custom button style, so Windows draws no hover box
 // ----------------------------------------------------
 
 var $i; $left_i; $textWidth_i; $textHeight_i; $total_i; $available_i : Integer
@@ -118,7 +119,8 @@ For ($i; 1; $items_c.length)
 		
 		OBJECT SET TITLE(*; $name_t; $item_o.label)  // Not in the format, where a semicolon would end it
 		// title;picture;background;titlePos;titleVisible;iconVisible;style;hMargin;vMargin;offset;popup;hyperlink;states
-		OBJECT SET FORMAT(*; $name_t; ";"+$icon_t+";;"+Choose($small_b; "3"; "4")+";"+Choose($item_o.label=""; "0"; "1")+";"+Choose($icon_t=""; "0"; "1")+";3;0;0;0;"+Choose($menu_b; "1"; "0")+";0;4")
+		// Style 4 is Custom: Windows draws a hover box of its own on Toolbar (3), over the icon's rollover frame
+		OBJECT SET FORMAT(*; $name_t; ";"+$icon_t+";;"+Choose($small_b; "3"; "4")+";"+Choose($item_o.label=""; "0"; "1")+";"+Choose($icon_t=""; "0"; "1")+";4;0;0;0;"+Choose($menu_b; "1"; "0")+";0;4")
 		Fnd_Tlbr_Object_Draw($i; Choose($menu_b; "menu"; ""); $left_i; $top_i; $item_o.width; $height_i)
 		
 		If ((Fnd.Tlbr.Style_t="Prefs") & (Fnd.Tlbr.Names_c[$i-1]=Fnd.Tlbr.CurrentButton_t))

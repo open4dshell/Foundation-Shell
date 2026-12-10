@@ -23,6 +23,7 @@
 // ----------------------------------------------------
 
 // ==== BEGIN COMPILER TYPING BLOCK — commented out under Direct typing ====
+/*
 
 
 
@@ -2103,5 +2104,6 @@ End if
 
 
 
+*/
 // ==== END COMPILER TYPING BLOCK ====
 

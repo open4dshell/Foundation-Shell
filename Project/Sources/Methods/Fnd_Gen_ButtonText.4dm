@@ -41,17 +41,17 @@
 
 // ==== BEGIN COMPILER DECLARATION BLOCK
 // ---- 4D 20 R3 and later
-//#DECLARE($button_v : Variant; $text_t : Text; $alignment_i : Integer; ... : Variant)->$move_i : Integer
+#DECLARE($button_v : Variant; $text_t : Text; $alignment_i : Integer;  ...  : Variant)->$move_i : Integer
 // ---- 4D 20 R2 and earlier
-C_VARIANT($1; ${4})
-C_TEXT($2)
-C_LONGINT($0; $3)
-var $button_v : Variant
-var $text_t : Text
-var $alignment_i; $move_i : Integer
-$button_v:=$1
-$text_t:=$2
-$alignment_i:=$3
+//C_VARIANT($1; ${4})
+//C_TEXT($2)
+//C_LONGINT($0; $3)
+//var $button_v : Variant
+//var $text_t : Text
+//var $alignment_i; $move_i : Integer
+//$button_v:=$1
+//$text_t:=$2
+//$alignment_i:=$3
 // ==== END COMPILER DECLARATION BLOCK
 
 var $ValueType_i; $left_i; $top_i; $right_i; $bottom_i; $newWidth_i; $originalWidth_i; $diffWidth_i; $height_i; $tableNum_i; $fieldNum_i; $parameter_i : Integer
