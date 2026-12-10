@@ -103,6 +103,10 @@ APPEND MENU ITEM($selectMenu_t; "(-")  // Separator line
 APPEND MENU ITEM($selectMenu_t; Fnd_Loc_GetString("Fnd_Menu"; "SelectViewOptions"))
 SET MENU ITEM METHOD($selectMenu_t; -1; "Fnd_Menu_ViewOptions")
 $items_o.selectViewOptions:=Count menu items($selectMenu_t)
+APPEND MENU ITEM($selectMenu_t; Fnd_Loc_GetString("Fnd_Menu"; "SelectFitColumns"))
+SET MENU ITEM METHOD($selectMenu_t; -1; "Fnd_Menu_FitColumns")
+SET MENU ITEM SHORTCUT($selectMenu_t; -1; "R"; Option key mask)  // Cmd-Option-R, as iLB's column reset was
+$items_o.selectFitColumns:=Count menu items($selectMenu_t)
 APPEND MENU ITEM($selectMenu_t; "(-")  // Separator line
 APPEND MENU ITEM($selectMenu_t; Fnd_Loc_GetString("Fnd_Menu"; "SelectFindRelated"))
 SET MENU ITEM METHOD($selectMenu_t; -1; "Fnd_Menu_FindRelated")

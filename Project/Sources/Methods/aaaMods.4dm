@@ -57,6 +57,38 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 10 December
+
+			: ($ModDate_d=!2026-12-10!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Out_ColumnReplayFit  // New: a replayed width that overflows the list goes back to the declared width
+				Fnd_Out_FormMethod  // Fits the saved widths before replaying them
+				Fnd_Out_OpenDialog  // Drops column order, widths and visible columns saved against other Standard columns; restores spareWidth
+				Fnd_Out_PrefWrite  // Records the Standard columns the state was saved with
+				Fnd_Out_FitColumns  // New: fits the list's columns to the first screens of rows
+				Fnd_Out_FitColumnsStep  // New: measures one screen, then scrolls on or sets the widths
+				Fnd_Out_FitColumnsWidth  // New: the width a fitted column gets
+				Fnd_Menu_FitColumns  // New: Select > Fit Column Widths
+				Fnd_Menu_BuildMenuBar  // Fit Column Widths item, Cmd-Option-R
+				Fnd_Out_ViewOptionsFront  // Enables Fit Column Widths with View Options
+				Fnd_Out_ViewOptionsApply  // "fit" action, from the palette's Fit Column Widths button; applies, saves and resets spareWidth
+				Fnd_Out_SpareWidthTarget  // New: the column that takes the list's spare width
+				Fnd_Out_FillLastColumn  // The spare width goes where spareWidth says: none (the default), last or widest text column
+				Fnd_Out_Init  // Fnd.out.columnSpareWidth
+				Fnd_Out_Default  // New tag spareWidth
+				Fnd_Out_AppearanceMerge  // Merges spareWidth
+				Fnd_Out_ApplyDefaults  // Applies spareWidth
+				Fnd_Out_ViewOptionsState  // Carries spareWidth
+				Fnd_Out_ViewOptionsRedraw  // Spare width popup in the palette
+				Fnd_Out_LayoutList  // Standard layout carries spareWidth
+				Fnd_Out_LayoutApply  // Applies spareWidth; a layout without one means none
+				Fnd_Out_LayoutSaveAs  // Saves spareWidth
+				Fnd_Out_LayoutSaveBuiltIn  // Saves spareWidth
+				Fnd_Out_LayoutPublish  // Publishes spareWidth
+				Fnd_FCS_Constants  // Fnd_Out_SpareWidth and its values; Foundation Toolbar group
+				Fnd_Tlbr_Appearance  // The Strip setting is now Background
+				Fnd_Tlbr_ModernButtons  // Custom button style, so Windows draws no hover box; minimum width 40
+				Test_Fnd_Out  // Tests Fnd_Out_ColumnReplayFit, Fnd_Out_FitColumnsWidth, Fnd_Out_SpareWidthTarget and the spareWidth setting
+
 				//MARK: 9 December
 
 			: ($ModDate_d=!2026-12-09!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")

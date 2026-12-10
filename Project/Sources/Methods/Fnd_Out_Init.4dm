@@ -15,6 +15,7 @@
 // Wayne Stewart 2022-04-21: Rewrite for ORDA
 // Wayne Stewart 2026-05-04: Set maxColumns to 5, this was removed by mistake and prevented the "best guess" column choice, when no config is provided by Fnd_Hook_IO_DisplayTable.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-10 - list setting spareWidth: where the width left over goes
 // ----------------------------------------------------
 
 Fnd_Gen_Trace
@@ -35,6 +36,7 @@ If (Fnd.out=Null)
 	Fnd.out.columnRowHeight:=0
 	Fnd.out.columnRowPixels:=0  // FND-72: row height in pixels; above zero it outranks columnRowHeight (lines)
 	Fnd.out.columnVAlign:=Align center  // Vertical alignment of the cells; a column's own fo_vAlign outranks it
+	Fnd.out.columnSpareWidth:="none"  // Where the width left over in the window goes: "none", "last" or "text" (Fnd_Out_FillLastColumn)
 	Fnd.out.fillColor:=Null  // FND-72: background / alternate background overrides, Null for the form's own
 	Fnd.out.altFillColor:=Null
 	Fnd.out.defaultFill:=Null  // What the form itself draws, captured by Fnd_Out_ApplyAppearance's first call

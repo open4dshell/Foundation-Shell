@@ -2550,6 +2550,11 @@
 				"editable": true
 			},
 			{
+				"text": "SelectFitColumns",
+				"ref": 0,
+				"editable": true
+			},
+			{
 				"text": "SelectFindRelated",
 				"ref": 40,
 				"editable": false
@@ -2762,6 +2767,11 @@
 			},
 			{
 				"text": "View Options.../J",
+				"ref": 0,
+				"editable": true
+			},
+			{
+				"text": "Fit Column Widths",
 				"ref": 0,
 				"editable": true
 			},
@@ -2979,6 +2989,11 @@
 			{
 				"text": "Options de présentation.../J",
 				"ref": 24,
+				"editable": true
+			},
+			{
+				"text": "Ajuster la largeur des colonnes",
+				"ref": 0,
 				"editable": true
 			},
 			{

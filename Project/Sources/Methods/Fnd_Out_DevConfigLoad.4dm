@@ -6,7 +6,7 @@
 //   in the host's own Resources when run as a component; a file not there is
 //   read from Resources/Fnd_Out/<Table>.json, where earlier betas saved it) and returns it with
 //   every property defaulted: offer.hide, offer.only, formulas, builtInLayouts,
-//   appearance (any of fontName, textSize, rowHeight, rowPixels, vAlign, fill, altFill),
+//   appearance (any of fontName, textSize, rowHeight, rowPixels, vAlign, spareWidth, fill, altFill),
 //   allowCustomColumns (Boolean, True), standard (the table's own Standard layout,
 //   shaped like a built-in layout without default; Null when the file has none).
 //   A missing file, or one that fails to parse, comes back as the all-defaults

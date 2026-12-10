@@ -5,7 +5,7 @@
 // Rebuilds everything the palette's form draws from Form.candidates and
 //   Form.state: the Layout popup (layout names, a separator, then Save/Save
 //   As.../Rename.../Delete, plus the developer-only built-in actions), the
-//   Font, Text size, Row height and vertical Align popups, and the Show Columns
+//   Font, Text size, Row height, vertical Align and Spare width popups, and the Show Columns
 //   hierarchical listbox ("lb_columns" on Fnd_Out_ViewOptionsList), filled by
 //   Fnd_Out_ViewOptionsListBuild in the palette's own form context. Called
 //   from the form method's On Load and again after every
@@ -26,12 +26,13 @@
 
 // Created by Wayne Stewart (Claude) on 2026-09-15
 //     FND-72 Phase B2; the Show Columns grid subform became the list 2026-10
+// Wayne Stewart, 2026-12-10 - Spare width popup
 // ----------------------------------------------------
 
 var $items_c; $textSizes_c; $rowHeights_c : Collection
 var $custom_t; $title_t : Text
 var $item_o : Object
-var $textSizeIndex_i; $rowHeightIndex_i; $vAlignIndex_i; $i_i; $fill_i : Integer
+var $textSizeIndex_i; $rowHeightIndex_i; $vAlignIndex_i; $spareWidthIndex_i; $i_i; $fill_i : Integer
 
 //MARK:- Layout popup
 
@@ -88,6 +89,13 @@ If (Value type(Form.state.vAlign)=Is real) && (Form.state.vAlign>=Align top) && 
 	$vAlignIndex_i:=Form.state.vAlign-Align top
 End if
 Form.vAlignChoice:=New object("values"; New collection("Top"; "Center"; "Bottom"); "index"; $vAlignIndex_i)
+
+// none, last, text: anything else (or Null) reads as none, the default
+$spareWidthIndex_i:=New collection("none"; "last"; "text").indexOf(String(Form.state.spareWidth))
+If ($spareWidthIndex_i<0)
+	$spareWidthIndex_i:=0
+End if
+Form.spareWidthChoice:=New object("values"; New collection("Leave empty"; "Last column"; "Widest text column"); "index"; $spareWidthIndex_i)
 
 // The standard font is shown as Default, which is what the popup sends back for it
 Form.fontChoice:=Fnd_Out_FontChoice(Choose(String(Form.state.fontName)=String(Form.state.standardFontName); ""; String(Form.state.fontName)))

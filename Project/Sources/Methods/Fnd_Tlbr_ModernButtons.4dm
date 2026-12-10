@@ -11,7 +11,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) (2026-12-09)
-// Wayne Stewart (Claude), 2026-12-10 - Custom button style, so Windows draws no hover box
+// Wayne Stewart (Claude), 2026-12-10 - Custom button style, so Windows draws no hover box; minimum width 40
 // ----------------------------------------------------
 
 var $i; $left_i; $textWidth_i; $textHeight_i; $total_i; $available_i : Integer
@@ -75,8 +75,8 @@ For ($i; 1; Fnd.Tlbr.UsedObjects_i)
 			$item_o.width:=$textWidth_i+12+Choose($item_o.icon=""; 0; 20)+Choose($item_o.menu; 12; 0)
 		Else 
 			$item_o.width:=$textWidth_i+8
-			If ($item_o.width<60)
-				$item_o.width:=60
+			If ($item_o.width<40)
+				$item_o.width:=40
 			End if 
 		End if 
 		$total_i:=$total_i+$item_o.width+$gap_i

@@ -3,11 +3,11 @@
 // Project Method: Fnd_Tlbr_Style ({style name}) --> Text
 
 // Sets and gets the toolbar style name.
-// Can be:
-//   "Large"
-//   "Prefs"
-//   "Small1"
-//   "Small2"
+// Can be (use the constants rather than the strings):
+//   Fnd_Tlbr_StyleLarge ("Large")
+//   Fnd_Tlbr_StylePrefs ("Prefs")
+//   Fnd_Tlbr_StyleSmall1 ("Small1")
+//   Fnd_Tlbr_StyleSmall2 ("Small2")
 
 // Access: Shared
 

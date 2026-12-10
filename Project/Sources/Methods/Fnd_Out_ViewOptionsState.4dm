@@ -21,11 +21,12 @@
 
 // Returns:
 //   $state_o : Object : tableName, layout, edited, fontName, standardFontName, textSize, rowHeight,
-//               rowPixels, vAlign, fillColor, altFillColor, visibleColumns, layouts,
+//               rowPixels, vAlign, spareWidth, fillColor, altFillColor, visibleColumns, layouts,
 //               developerMode, collapsed, columnOverrides, rowStyle, allowCustom, publishAllowed;
 //               ruleSelect (the position of a row-style rule just added, once only)
 
 // Created by Wayne Stewart (Claude) on 2026-09-15
+// Wayne Stewart, 2026-12-10 - state carries spareWidth
 // ----------------------------------------------------
 
 #DECLARE()->$state_o : Object
@@ -45,6 +46,7 @@ $state_o.textSize:=Fnd.out.columnFontSize
 $state_o.rowHeight:=Fnd.out.columnRowHeight
 $state_o.rowPixels:=Fnd.out.columnRowPixels
 $state_o.vAlign:=Fnd.out.columnVAlign
+$state_o.spareWidth:=Fnd.out.columnSpareWidth
 $state_o.fillColor:=Fnd.out.fillColor
 $state_o.altFillColor:=Fnd.out.altFillColor
 $state_o.defaultFill:=Fnd.out.defaultFill  // The form's own colors, for the palette's swatches when nothing overrides them

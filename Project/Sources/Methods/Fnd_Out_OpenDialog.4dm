@@ -13,6 +13,7 @@
 // Created by Dave Batton on Nov 20, 2005
 // Wayne Stewart 2022-04-21: Rewrite for ORDA
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-10 - drops column order and widths saved against other Standard columns; restores spareWidth
 // ----------------------------------------------------
 
 
@@ -60,6 +61,9 @@ If ($visualDefault_o#Null)
 	If ($visualDefault_o.vAlign#Null)
 		Fnd.out.columnVAlign:=$visualDefault_o.vAlign
 	End if 
+	If ($visualDefault_o.spareWidth#Null)
+		Fnd.out.columnSpareWidth:=$visualDefault_o.spareWidth
+	End if 
 	If ($visualDefault_o.fillColor#Null)
 		Fnd.out.fillColor:=$visualDefault_o.fillColor
 	End if 
@@ -77,6 +81,7 @@ Fnd.out.standardTextSize:=Fnd.out.columnFontSize
 Fnd.out.standardRowHeight:=Fnd.out.columnRowHeight
 Fnd.out.standardRowPixels:=Fnd.out.columnRowPixels
 Fnd.out.standardVAlign:=Fnd.out.columnVAlign
+Fnd.out.standardSpareWidth:=Fnd.out.columnSpareWidth
 Fnd.out.standardFill:=Fnd.out.fillColor
 Fnd.out.standardAltFill:=Fnd.out.altFillColor
 
@@ -86,6 +91,17 @@ $windowPrefName_t:="Fnd_IO: "+$processName_t  // DB041109 - Added.
 
 Fnd_Gen_Trace
 $listBoxConfiguration_o:=Fnd_Out_PrefRead(Fnd.out.currentTable)
+
+// Column order, widths and visible columns saved against other Standard columns describe
+//   a list that no longer exists: replayed, the columns still there jump to the front at
+//   their old widths, a former last column at the width it was stretched to. Start again
+//   from the new Standard; layouts, appearance and column overrides are kept.
+//   Compare strings: = and # would read an @ in a formula column as a wildcard.
+If (Compare strings(String($listBoxConfiguration_o.standardFields); Fnd.out.standardFields.join("|"); sk char codes)#0)
+	OB REMOVE($listBoxConfiguration_o; "columns")
+	OB REMOVE($listBoxConfiguration_o; "visibleColumns")
+	Fnd_Out_PrefWrite(Fnd.out.currentTable; $listBoxConfiguration_o)  // Stamps the new Standard
+End if 
 
 // FND-72 Phase B1: decide what to open with - a saved pref, a built-in
 //   default layout, a shared default layout, or Standard (the hook's own
@@ -129,6 +145,9 @@ If (($layoutChoice_t="Standard") && Not($openStandardOverride_b))
 	End if 
 	If ($listBoxConfiguration_o.vAlign#Null)
 		Fnd.out.columnVAlign:=$listBoxConfiguration_o.vAlign
+	End if 
+	If ($listBoxConfiguration_o.spareWidth#Null)
+		Fnd.out.columnSpareWidth:=$listBoxConfiguration_o.spareWidth
 	End if 
 	If ($listBoxConfiguration_o.fillColor#Null)
 		Fnd.out.fillColor:=$listBoxConfiguration_o.fillColor

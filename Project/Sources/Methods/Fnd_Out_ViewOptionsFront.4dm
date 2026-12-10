@@ -38,6 +38,7 @@ Fnd_Out_Init
 If ((Fnd_Gen_CurrentFormType=Fnd_Gen_OutputForm) && (Fnd_Out_Active))
 
 	ENABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectViewOptions))
+	ENABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectFitColumns))
 
 	$frontChanged_b:=False
 
@@ -68,6 +69,7 @@ If ((Fnd_Gen_CurrentFormType=Fnd_Gen_OutputForm) && (Fnd_Out_Active))
 Else
 
 	DISABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectViewOptions))
+	DISABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectFitColumns))
 
 	// Own window front with no output form: Fnd_IO_MultiWindow(False) shows the
 	//   record in the list's own window, so the palette has nothing to serve.

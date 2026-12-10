@@ -13,6 +13,7 @@
 // Created by Dave Batton on Nov 21, 2005
 // Wayne Stewart 2022-04-21: Rewrite for ORDA
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-10 - a saved width that overflows the list goes back to the declared width
 // ----------------------------------------------------
 
 #DECLARE($inFormEvent_i : Integer)
@@ -20,8 +21,8 @@
 var $headerName_t; $ColumnName_t; $columnLabel_t; $columnObjectName_t; $headerObjectName_t; $listBoxName_t; $baseLabel_t : Text
 var $column_i; $formEvent_i; $maxColumns_i; $NumberofColumns_i; $CurrentColumn_i; $remaining_i : Integer
 var $headerVariable_ptr : Pointer
-var $columnDefinition_o; $Config_o; $thisColumn_o : Object
-var $Columns_c : Collection
+var $columnDefinition_o; $Config_o; $thisColumn_o; $declaredWidths_o : Object
+var $Columns_c; $replay_c : Collection
 
 If (Count parameters=1)
 	$formEvent_i:=$inFormEvent_i
@@ -90,8 +91,27 @@ Case of
 							$Columns_c.push($thisColumn_o.columnName)
 						End if 
 					End for each 
-					// Positions count only the columns that are really here
-					For each ($thisColumn_o; Fnd_Out_ColumnReplayPlan($Config_o.columns; $Columns_c))
+					// Positions count only the columns that are really here. A saved width that would
+					//   push the columns past the list, wider than declared, is the stretch
+					//   Fnd_Out_FillLastColumn gave a former last column: it goes back to the declared width.
+					$declaredWidths_o:=New object
+					ARRAY BOOLEAN($visibleColumns_ab; 0)
+					ARRAY POINTER($columnVars_aptr; 0)
+					ARRAY POINTER($headerVars_aptr; 0)
+					ARRAY POINTER($styles_aptr; 0)
+					ARRAY TEXT($columnNames_at; 0)
+					ARRAY TEXT($headerNames_at; 0)
+					LISTBOX GET ARRAYS(*; $listBoxName_t; $columnNames_at; $headerNames_at; \
+						$columnVars_aptr; $headerVars_aptr; $visibleColumns_ab; $styles_aptr)
+					For ($column_i; 1; Size of array($columnNames_at))
+						If ($visibleColumns_ab{$column_i})
+							$declaredWidths_o[$columnNames_at{$column_i}]:=LISTBOX Get column width(*; $columnNames_at{$column_i})
+						End if 
+					End for 
+					OBJECT GET COORDINATES(*; $listBoxName_t; $listBoxLeft_i; $listBoxTop_i; $listBoxRight_i; $listBoxBottom_i)
+					$replay_c:=Fnd_Out_ColumnReplayPlan($Config_o.columns; $Columns_c)
+					$replay_c:=Fnd_Out_ColumnReplayFit($replay_c; $declaredWidths_o; ($listBoxRight_i-$listBoxLeft_i)-15)  // 15: the vertical scroll bar
+					For each ($thisColumn_o; $replay_c)
 						LISTBOX MOVE COLUMN(*; $thisColumn_o.columnName; $thisColumn_o.position)
 						LISTBOX SET COLUMN WIDTH(*; $thisColumn_o.columnName; $thisColumn_o.width)
 					End for each 

@@ -22,6 +22,7 @@
 //   $success_b : Boolean : False when no layout by that name was found
 
 // Created by Wayne Stewart (Claude) on 2026-09-15
+// Wayne Stewart, 2026-12-10 - applies spareWidth
 // ----------------------------------------------------
 
 #DECLARE($inName_t : Text)->$success_b : Boolean
@@ -77,6 +78,12 @@ Else
 		Fnd.out.columnVAlign:=$found_o.vAlign
 	End if
 
+	// And a layout saved without spareWidth leaves the space empty.
+	Fnd.out.columnSpareWidth:="none"
+	If (Value type($found_o.spareWidth)=Is text)
+		Fnd.out.columnSpareWidth:=$found_o.spareWidth
+	End if
+
 	$state_o:=Fnd_Out_ViewOptionsLoad()
 	$state_o.layout:=$inName_t
 	$state_o.edited:=False
@@ -86,6 +93,7 @@ Else
 	$state_o.rowHeight:=Fnd.out.columnRowHeight
 	$state_o.rowPixels:=Fnd.out.columnRowPixels
 	$state_o.vAlign:=Fnd.out.columnVAlign
+	$state_o.spareWidth:=Fnd.out.columnSpareWidth
 	$state_o.fillColor:=Fnd.out.fillColor
 	$state_o.altFillColor:=Fnd.out.altFillColor
 

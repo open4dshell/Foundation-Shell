@@ -159,8 +159,9 @@ section at the 6.0.0 Prepare on 2026-12-01. Since then:
   - A preemptive process must pass `Fnd_Pref_SetWindow` its coordinates.
   - `Fnd_SqNo`'s warning about a sequence number now has the standard alert icon.
 
-  Run headless in a compiled copy of FPS on 20 LTS, 20 R, 21 LTS and 21 R. By hand in FPS on
-  20 LTS (Wayne), at `e783b65` only: not the modules added after it. 2026-12-08.
+  Run headless in a compiled copy of FPS on 20 LTS, 20 R, 21 LTS and 21 R. By hand in a compiled
+  FPS on 20 LTS (Wayne, at `e783b65`) and on 21 R (Wayne, 2026-12-10: an alert raised by a
+  preemptive process, the Sort window, the print editors, window positions, quitting). 2026-12-08.
 * **A damaged preferences file from before 6.0 stopped the database opening (Fixed).** A
   broken `.plist` or `.xml` preferences file put the error handler into an endless loop at
   startup. Present in 6.0.0. 2026-12-08.

@@ -17,6 +17,10 @@
 //   Fnd_Out_RowPixels ("rowPixels") : Integer : row height in pixels, outranks lines
 //   Fnd_Out_VAlign ("vAlign") : Integer : vertical alignment of the cells: Align top,
 //               Align center (the default) or Align bottom. A column's own fo_vAlign outranks it
+//   Fnd_Out_SpareWidth ("spareWidth") : Text : where the width left over in the window goes:
+//               Fnd_Out_SpareNone ("none", the default; the space stays empty),
+//               Fnd_Out_SpareLast ("last", the last visible column takes it) or
+//               Fnd_Out_SpareText ("text", the widest visible text column takes it)
 //   Fnd_Out_Fill ("fill") : Integer : background colour, as OBJECT SET RGB COLORS takes it
 //   Fnd_Out_AltFill ("altFill") : Integer : alternate background colour
 //   Fnd_Out_RelationDepth ("maxRelationDepth") : Integer : relations deep the palette offers
@@ -40,6 +44,7 @@
 //   $result_v : Variant : The stored value, Null when unset or refused
 
 // Created by Wayne Stewart (Claude) on 2026-10-14
+// Wayne Stewart, 2026-12-10 - new tag spareWidth
 // ----------------------------------------------------
 
 #DECLARE($tag_t : Text; $value_v : Variant)->$result_v : Variant
@@ -54,7 +59,7 @@ Fnd_Out_Init
 $numberOfParameters_i:=Count parameters
 $result_v:=Null
 
-$tags_c:=New collection("fontName"; "textSize"; "rowHeight"; "rowPixels"; "vAlign"; "fill"; "altFill"; "maxRelationDepth"; "maxColumns"; "allowCustom"; "allowPublish")
+$tags_c:=New collection("fontName"; "textSize"; "rowHeight"; "rowPixels"; "vAlign"; "spareWidth"; "fill"; "altFill"; "maxRelationDepth"; "maxColumns"; "allowCustom"; "allowPublish")
 $tagIndex_i:=$tags_c.indexOf($tag_t)
 
 If ($tagIndex_i<0)
@@ -72,6 +77,8 @@ Else
 				$valid_b:=(Value type($value_v)=Is text)
 			: (($canonical_t="allowCustom") || ($canonical_t="allowPublish"))
 				$valid_b:=(Value type($value_v)=Is boolean)
+			: ($canonical_t="spareWidth")
+				$valid_b:=(Value type($value_v)=Is text) && (New collection("none"; "last"; "text").indexOf($value_v)>=0)
 			: ($canonical_t="vAlign")
 				$valid_b:=((Value type($value_v)=Is real) || (Value type($value_v)=Is longint)) && (($value_v=Align top) || ($value_v=Align center) || ($value_v=Align bottom))
 			Else

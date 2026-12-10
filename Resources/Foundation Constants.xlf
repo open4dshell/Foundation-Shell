@@ -4,49 +4,52 @@
   <file datatype="x-4DK#" original="x-undefined" source-language="x-none" target-language="x-none">
     <body>
       <group resname="themes">
-        <trans-unit id="thm_1" resname="0AAB6245CCF94FB19F59F1A5F18DD5BC" translate="no">
+        <trans-unit id="thm_1" resname="3DDF3F6A11FA4952A07A7F7D2427E28C" translate="no">
           <source>Foundation</source>
         </trans-unit>
-        <trans-unit id="thm_2" resname="3C8987319A11400182A5CF5E03342F53" translate="no">
+        <trans-unit id="thm_2" resname="DA73D519EBFA4C7B95031895269F3977" translate="no">
           <source>Foundation Dialog</source>
         </trans-unit>
-        <trans-unit id="thm_3" resname="F5EB7D6448F84F9A94B81CCCCBBC60EC" translate="no">
+        <trans-unit id="thm_3" resname="6994D94A77614635845CA758306258D8" translate="no">
           <source>Foundation Find</source>
         </trans-unit>
-        <trans-unit id="thm_4" resname="BED182B4B0C945749F10BC5F2BAEA69D" translate="no">
+        <trans-unit id="thm_4" resname="935B71B79C3A4DC28C188D773D9917FA" translate="no">
           <source>Foundation Form Types</source>
         </trans-unit>
-        <trans-unit id="thm_5" resname="602AF1E433354D0D81046F8064BEF355" translate="no">
+        <trans-unit id="thm_5" resname="DFF137DEC9BD4090AAC9CE6565840D04" translate="no">
           <source>Foundation Log</source>
         </trans-unit>
-        <trans-unit id="thm_6" resname="CF8F57C234004DD1A68D0619BE85E59C" translate="no">
+        <trans-unit id="thm_6" resname="47922DF7C4DC4BCD8154107EB778B0FC" translate="no">
           <source>Foundation Miscellaneous</source>
         </trans-unit>
-        <trans-unit id="thm_7" resname="64D91394FA6E4F309929B2E8ED34BF2F" translate="no">
+        <trans-unit id="thm_7" resname="AB41C45976004228911D8B402455F15A" translate="no">
           <source>Foundation Types</source>
         </trans-unit>
-        <trans-unit id="thm_8" resname="7FF33E1595B54EFF9F084FF8021B9E45" translate="no">
+        <trans-unit id="thm_8" resname="01A6E7EFBBFF471F8BEE96B2C2C80E74" translate="no">
           <source>Foundation Preferences</source>
         </trans-unit>
-        <trans-unit id="thm_9" resname="88992A9D18264E1E92B9C1B935201676" translate="no">
+        <trans-unit id="thm_9" resname="7F507FDB695541E19BB14526FEEA7FE9" translate="no">
           <source>Foundation Registration</source>
         </trans-unit>
-        <trans-unit id="thm_10" resname="DEDAA82BE9BC4700AFCA5360F412D76A" translate="no">
+        <trans-unit id="thm_10" resname="12ACCFA005634155B04A682E32134E93" translate="no">
           <source>Foundation Windows</source>
         </trans-unit>
-        <trans-unit id="thm_11" resname="9D686381A8764BA5810339BD754DD805" translate="no">
+        <trans-unit id="thm_11" resname="2E42E574AFA248C0B3B1097E7F9E3768" translate="no">
           <source>Foundation Password</source>
         </trans-unit>
-        <trans-unit id="thm_12" resname="6AE5B35DB43E4373A7BA6F080656D3DA" translate="no">
+        <trans-unit id="thm_12" resname="A7B1E00C476C4204BF1CCC538BAB1E3C" translate="no">
           <source>Foundation Out</source>
         </trans-unit>
+        <trans-unit id="thm_13" resname="6E4A8B078FE14E76ADB1A4A4E52DFAD4" translate="no">
+          <source>Foundation Toolbar</source>
+        </trans-unit>
       </group>
-      <group d4:groupName="0AAB6245CCF94FB19F59F1A5F18DD5BC" restype="x-4DK#">
-        <trans-unit d4:value="20261103:S" id="k_1">
+      <group d4:groupName="3DDF3F6A11FA4952A07A7F7D2427E28C" restype="x-4DK#">
+        <trans-unit d4:value="20261210b:S" id="k_1">
           <source>Fnd_LastConstantUpdate</source>
         </trans-unit>
       </group>
-      <group d4:groupName="3C8987319A11400182A5CF5E03342F53" restype="x-4DK#">
+      <group d4:groupName="DA73D519EBFA4C7B95031895269F3977" restype="x-4DK#">
         <trans-unit d4:value="1:L" id="k_2">
           <source>Fnd_Dlg_CenterOnScreen</source>
         </trans-unit>
@@ -75,7 +78,7 @@
           <source>Fnd_Dlg_WarnIcon</source>
         </trans-unit>
       </group>
-      <group d4:groupName="F5EB7D6448F84F9A94B81CCCCBBC60EC" restype="x-4DK#">
+      <group d4:groupName="6994D94A77614635845CA758306258D8" restype="x-4DK#">
         <trans-unit d4:value="Fnd_Find_DummyAttribute:S" id="k_11">
           <source>Fnd_Find_DummyAttribute</source>
         </trans-unit>
@@ -83,7 +86,7 @@
           <source>Fnd_Find_Semaphore</source>
         </trans-unit>
       </group>
-      <group d4:groupName="BED182B4B0C945749F10BC5F2BAEA69D" restype="x-4DK#">
+      <group d4:groupName="935B71B79C3A4DC28C188D773D9917FA" restype="x-4DK#">
         <trans-unit d4:value="6:L" id="k_13">
           <source>Fnd_Gen_AboutForm</source>
         </trans-unit>
@@ -109,7 +112,7 @@
           <source>Fnd_Gen_UnknownForm</source>
         </trans-unit>
       </group>
-      <group d4:groupName="602AF1E433354D0D81046F8064BEF355" restype="x-4DK#">
+      <group d4:groupName="DFF137DEC9BD4090AAC9CE6565840D04" restype="x-4DK#">
         <trans-unit d4:value="$Fnd_Log_Writer:S" id="k_21">
           <source>Fnd_Log_Writer</source>
         </trans-unit>
@@ -174,7 +177,7 @@
           <source>Fnd_Log_IncludeMachineName</source>
         </trans-unit>
       </group>
-      <group d4:groupName="CF8F57C234004DD1A68D0619BE85E59C" restype="x-4DK#">
+      <group d4:groupName="47922DF7C4DC4BCD8154107EB778B0FC" restype="x-4DK#">
         <trans-unit d4:value="2:L" id="k_42">
           <source>Fnd_Gen_ApplicationWide</source>
         </trans-unit>
@@ -206,12 +209,12 @@
           <source>Fnd_UI_WorkerName</source>
         </trans-unit>
       </group>
-      <group d4:groupName="64D91394FA6E4F309929B2E8ED34BF2F" restype="x-4DK#">
+      <group d4:groupName="AB41C45976004228911D8B402455F15A" restype="x-4DK#">
         <trans-unit d4:value="-1:L" id="k_52">
           <source>Is Window Coordinates</source>
         </trans-unit>
       </group>
-      <group d4:groupName="7FF33E1595B54EFF9F084FF8021B9E45" restype="x-4DK#">
+      <group d4:groupName="01A6E7EFBBFF471F8BEE96B2C2C80E74" restype="x-4DK#">
         <trans-unit d4:value="0:L" id="k_53">
           <source>Fnd_Pref_Local</source>
         </trans-unit>
@@ -234,7 +237,7 @@
           <source>Fnd_Pref_FileFormat</source>
         </trans-unit>
       </group>
-      <group d4:groupName="88992A9D18264E1E92B9C1B935201676" restype="x-4DK#">
+      <group d4:groupName="7F507FDB695541E19BB14526FEEA7FE9" restype="x-4DK#">
         <trans-unit d4:value="23002:L" id="k_60">
           <source>Fnd_Reg_Demo</source>
         </trans-unit>
@@ -248,7 +251,7 @@
           <source>Fnd_Reg_Registered</source>
         </trans-unit>
       </group>
-      <group d4:groupName="DEDAA82BE9BC4700AFCA5360F412D76A" restype="x-4DK#">
+      <group d4:groupName="12ACCFA005634155B04A682E32134E93" restype="x-4DK#">
         <trans-unit d4:value="1:L" id="k_64">
           <source>Fnd_Wnd_CenterOnScreen</source>
         </trans-unit>
@@ -304,7 +307,7 @@
           <source>Fnd_Wnd_StackVOffset</source>
         </trans-unit>
       </group>
-      <group d4:groupName="9D686381A8764BA5810339BD754DD805" restype="x-4DK#">
+      <group d4:groupName="2E42E574AFA248C0B3B1097E7F9E3768" restype="x-4DK#">
         <trans-unit d4:value="🔒:S" id="k_82">
           <source>Fnd_Pswd_BulletCharacter</source>
         </trans-unit>
@@ -318,7 +321,7 @@
           <source>Fnd_Pswd_TypeRandom</source>
         </trans-unit>
       </group>
-      <group d4:groupName="6AE5B35DB43E4373A7BA6F080656D3DA" restype="x-4DK#">
+      <group d4:groupName="A7B1E00C476C4204BF1CCC538BAB1E3C" restype="x-4DK#">
         <trans-unit d4:value="fo_column:S" id="k_86">
           <source>fo_column</source>
         </trans-unit>
@@ -355,9 +358,6 @@
         <trans-unit d4:value="fo_format:S" id="k_97">
           <source>fo_format</source>
         </trans-unit>
-        <trans-unit d4:value="fo_operator:S" id="k_109">
-          <source>fo_operator</source>
-        </trans-unit>
         <trans-unit d4:value="fontName:S" id="k_98">
           <source>Fnd_Out_FontName</source>
         </trans-unit>
@@ -373,23 +373,85 @@
         <trans-unit d4:value="vAlign:S" id="k_102">
           <source>Fnd_Out_VAlign</source>
         </trans-unit>
-        <trans-unit d4:value="fill:S" id="k_103">
+        <trans-unit d4:value="spareWidth:S" id="k_103">
+          <source>Fnd_Out_SpareWidth</source>
+        </trans-unit>
+        <trans-unit d4:value="none:S" id="k_104">
+          <source>Fnd_Out_SpareNone</source>
+        </trans-unit>
+        <trans-unit d4:value="last:S" id="k_105">
+          <source>Fnd_Out_SpareLast</source>
+        </trans-unit>
+        <trans-unit d4:value="text:S" id="k_106">
+          <source>Fnd_Out_SpareText</source>
+        </trans-unit>
+        <trans-unit d4:value="fill:S" id="k_107">
           <source>Fnd_Out_Fill</source>
         </trans-unit>
-        <trans-unit d4:value="altFill:S" id="k_104">
+        <trans-unit d4:value="altFill:S" id="k_108">
           <source>Fnd_Out_AltFill</source>
         </trans-unit>
-        <trans-unit d4:value="maxRelationDepth:S" id="k_105">
+        <trans-unit d4:value="maxRelationDepth:S" id="k_109">
           <source>Fnd_Out_RelationDepth</source>
         </trans-unit>
-        <trans-unit d4:value="maxColumns:S" id="k_106">
+        <trans-unit d4:value="maxColumns:S" id="k_110">
           <source>Fnd_Out_MaxColumns</source>
         </trans-unit>
-        <trans-unit d4:value="allowCustom:S" id="k_107">
+        <trans-unit d4:value="allowCustom:S" id="k_111">
           <source>Fnd_Out_AllowCustom</source>
         </trans-unit>
-        <trans-unit d4:value="allowPublish:S" id="k_108">
+        <trans-unit d4:value="allowPublish:S" id="k_112">
           <source>Fnd_Out_AllowPublish</source>
+        </trans-unit>
+      </group>
+      <group d4:groupName="6E4A8B078FE14E76ADB1A4A4E52DFAD4" restype="x-4DK#">
+        <trans-unit d4:value="background:S" id="k_113">
+          <source>Fnd_Tlbr_Background</source>
+        </trans-unit>
+        <trans-unit d4:value="Auto:S" id="k_114">
+          <source>Fnd_Tlbr_BackgroundAuto</source>
+        </trans-unit>
+        <trans-unit d4:value="Lighter:S" id="k_115">
+          <source>Fnd_Tlbr_BackgroundLighter</source>
+        </trans-unit>
+        <trans-unit d4:value="Darker:S" id="k_116">
+          <source>Fnd_Tlbr_BackgroundDarker</source>
+        </trans-unit>
+        <trans-unit d4:value="Clear:S" id="k_117">
+          <source>Fnd_Tlbr_BackgroundClear</source>
+        </trans-unit>
+        <trans-unit d4:value="buttons:S" id="k_118">
+          <source>Fnd_Tlbr_Buttons</source>
+        </trans-unit>
+        <trans-unit d4:value="Plain:S" id="k_119">
+          <source>Fnd_Tlbr_ButtonsPlain</source>
+        </trans-unit>
+        <trans-unit d4:value="Round:S" id="k_120">
+          <source>Fnd_Tlbr_ButtonsRound</source>
+        </trans-unit>
+        <trans-unit d4:value="colour:S" id="k_121">
+          <source>Fnd_Tlbr_Colour</source>
+        </trans-unit>
+        <trans-unit d4:value="colour:S" id="k_122">
+          <source>Fnd_Tlbr_Color</source>
+        </trans-unit>
+        <trans-unit d4:value="Single:S" id="k_123">
+          <source>Fnd_Tlbr_ColourSingle</source>
+        </trans-unit>
+        <trans-unit d4:value="Tinted:S" id="k_124">
+          <source>Fnd_Tlbr_ColourTinted</source>
+        </trans-unit>
+        <trans-unit d4:value="Large:S" id="k_125">
+          <source>Fnd_Tlbr_StyleLarge</source>
+        </trans-unit>
+        <trans-unit d4:value="Prefs:S" id="k_126">
+          <source>Fnd_Tlbr_StylePrefs</source>
+        </trans-unit>
+        <trans-unit d4:value="Small1:S" id="k_127">
+          <source>Fnd_Tlbr_StyleSmall1</source>
+        </trans-unit>
+        <trans-unit d4:value="Small2:S" id="k_128">
+          <source>Fnd_Tlbr_StyleSmall2</source>
         </trans-unit>
       </group>
     </body>

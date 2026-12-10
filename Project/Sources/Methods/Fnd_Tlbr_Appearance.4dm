@@ -4,10 +4,14 @@
 
 // Sets and gets how the modern toolbar form looks. The classic toolbar ignores it.
 // The settings apply to every process, so call this once, at startup.
-//   "Strip"    "Auto", "Lighter", "Darker" or "Clear"
-//   "Buttons"  "Plain" or "Round"
-//   "Colour"   "Single" or "Tinted"
-// "Auto" is darker than the window in light mode and lighter in dark mode.
+// Use the constants rather than the strings:
+//   Fnd_Tlbr_Background  Fnd_Tlbr_BackgroundAuto, Fnd_Tlbr_BackgroundLighter,
+//                        Fnd_Tlbr_BackgroundDarker or Fnd_Tlbr_BackgroundClear
+//   Fnd_Tlbr_Buttons     Fnd_Tlbr_ButtonsPlain or Fnd_Tlbr_ButtonsRound
+//   Fnd_Tlbr_Colour      Fnd_Tlbr_ColourSingle or Fnd_Tlbr_ColourTinted
+//                        (Fnd_Tlbr_Color is the same setting)
+// The background is the band behind the buttons. Auto makes it darker than the
+//   window in light mode and lighter in dark mode.
 // The small toolbar styles always have plain buttons.
 
 // Access: Shared
@@ -20,6 +24,7 @@
 //   $0 : Text : The setting's value
 
 // Created by Wayne Stewart (Claude) (2026-12-09)
+// Wayne Stewart (Claude), 2026-12-10 - the Strip setting is now Background; constants
 // ----------------------------------------------------
 
 #DECLARE($setting_t : Text; $value_t : Text) : Text
@@ -32,7 +37,7 @@ Fnd_Tlbr_Init
 
 $setting_t:=Lowercase($setting_t)  // Object keys are case-sensitive
 $choices_o:=New object
-$choices_o.strip:=New collection("Auto"; "Lighter"; "Darker"; "Clear")
+$choices_o.background:=New collection("Auto"; "Lighter"; "Darker"; "Clear")
 $choices_o.buttons:=New collection("Plain"; "Round")
 $choices_o.colour:=New collection("Single"; "Tinted")
 

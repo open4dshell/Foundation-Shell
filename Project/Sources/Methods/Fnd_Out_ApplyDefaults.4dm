@@ -5,7 +5,7 @@
 // Lays the programmed defaults (Fnd_Out_Default) and then the table's developer
 //   file "appearance" over what Fnd.out holds, which is taken to be the form's
 //   own: columnFontName, columnFontSize, columnRowHeight, columnRowPixels,
-//   columnVAlign, fillColor, altFillColor and maxColumns. Nothing set leaves a value alone. Also
+//   columnVAlign, columnSpareWidth, fillColor, altFillColor and maxColumns. Nothing set leaves a value alone. Also
 //   seeds Fnd.out.allowCustom from the application default and the table's
 //   allowCustomColumns, unless the list's own Fnd_Out_AllowCustomColumns call has set it.
 
@@ -17,6 +17,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-10-14
+// Wayne Stewart, 2026-12-10 - applies spareWidth
 // ----------------------------------------------------
 
 #DECLARE($inTableNumber_i : Integer)
@@ -32,6 +33,7 @@ $formOwn_o:=New object(\
 	"rowHeight"; Fnd.out.columnRowHeight; \
 	"rowPixels"; Fnd.out.columnRowPixels; \
 	"vAlign"; Fnd.out.columnVAlign; \
+	"spareWidth"; Fnd.out.columnSpareWidth; \
 	"fill"; Fnd.out.fillColor; \
 	"altFill"; Fnd.out.altFillColor)
 
@@ -42,6 +44,7 @@ Fnd.out.columnFontSize:=$merged_o.textSize
 Fnd.out.columnRowHeight:=$merged_o.rowHeight
 Fnd.out.columnRowPixels:=$merged_o.rowPixels
 Fnd.out.columnVAlign:=Choose($merged_o.vAlign#Null; $merged_o.vAlign; Align center)
+Fnd.out.columnSpareWidth:=Choose($merged_o.spareWidth#Null; $merged_o.spareWidth; "none")
 Fnd.out.fillColor:=$merged_o.fill
 Fnd.out.altFillColor:=$merged_o.altFill
 

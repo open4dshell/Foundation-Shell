@@ -13,7 +13,7 @@
 //   "apply" (default, omit $inAction_t) - visibility/text size/row height
 //               changes from the palette's checkboxes and popups [candidates,
 //               fontName - "" for the standard font, textSize, rowHeight,
-//               rowPixels, vAlign, fillColor, altFillColor - a
+//               rowPixels, vAlign, spareWidth ("none", "last" or "text"), fillColor, altFillColor - a
 //               negative color clears that override]; marks the saved layout
 //               edited
 //   "layout" - switch to a named layout, discarding edits [name]
@@ -30,6 +30,7 @@
 //   "sharedDefault" - toggle whether a shared layout is the default for new
 //               machines [name]
 //   "reset" - discard edits and return to Standard
+//   "fit" - fit the columns to their contents (Fnd_Out_FitColumns)
 //   "manageLayouts" - open the Manage Layouts dialog (Fnd_Out_ManageLayouts) with
 //               the palette hidden [prompt]. The current table returns to
 //               Standard when its settings were wiped or the layout in force was
@@ -88,6 +89,7 @@
 //               list window's own process, where the status is available
 
 // Created by Wayne Stewart (Claude) on 2026-09-15
+// Wayne Stewart, 2026-12-10 - applies, saves and resets spareWidth
 // ----------------------------------------------------
 
 #DECLARE($inState_o : Object; $inAction_t : Text)->$status_o : Object
@@ -346,6 +348,9 @@ Case of
 	: ($action_t="reset")
 		$status_o:=New object("success"; Fnd_Out_LayoutReset())
 
+	: ($action_t="fit")
+		Fnd_Out_FitColumns  // Finishes in later steps of its own
+
 	: ($action_t="saveBuiltIn")
 		$status_o:=Fnd_Out_LayoutSaveBuiltIn($inState_o.name)
 		If (Not($status_o.success))
@@ -385,6 +390,7 @@ Case of
 			"rowHeight"; Fnd.out.columnRowHeight; \
 			"rowPixels"; Fnd.out.columnRowPixels; \
 			"vAlign"; Fnd.out.columnVAlign; \
+			"spareWidth"; Fnd.out.columnSpareWidth; \
 			"fillColor"; Fnd.out.fillColor; \
 			"altFillColor"; Fnd.out.altFillColor); Fnd_Pref_Local)
 
@@ -397,6 +403,7 @@ Case of
 		Fnd.out.columnRowHeight:=0
 		Fnd.out.columnRowPixels:=0
 		Fnd.out.columnVAlign:=Align center
+		Fnd.out.columnSpareWidth:="none"
 		Fnd.out.fillColor:=Null
 		Fnd.out.altFillColor:=Null
 		Fnd_Out_ApplyDefaults(Fnd.out.currentTable)
@@ -407,6 +414,7 @@ Case of
 		Fnd.out.standardRowHeight:=Fnd.out.columnRowHeight
 		Fnd.out.standardRowPixels:=Fnd.out.columnRowPixels
 		Fnd.out.standardVAlign:=Fnd.out.columnVAlign
+		Fnd.out.standardSpareWidth:=Fnd.out.columnSpareWidth
 		Fnd.out.standardFill:=Fnd.out.fillColor
 		Fnd.out.standardAltFill:=Fnd.out.altFillColor
 
@@ -416,6 +424,7 @@ Case of
 		$savedState_o.rowHeight:=Fnd.out.columnRowHeight
 		$savedState_o.rowPixels:=Fnd.out.columnRowPixels
 		$savedState_o.vAlign:=Fnd.out.columnVAlign
+		$savedState_o.spareWidth:=Fnd.out.columnSpareWidth
 		$savedState_o.fillColor:=Fnd.out.fillColor
 		$savedState_o.altFillColor:=Fnd.out.altFillColor
 		Fnd_Out_ViewOptionsSave($savedState_o)
@@ -573,6 +582,10 @@ Case of
 			Fnd.out.columnVAlign:=$inState_o.vAlign
 		End if
 
+		If ($inState_o.spareWidth#Null)
+			Fnd.out.columnSpareWidth:=$inState_o.spareWidth
+		End if
+
 		// A negative color clears the override. Null means "not sent", so it
 		//   can't also mean "clear".
 		If ($inState_o.fillColor#Null)
@@ -599,6 +612,7 @@ Case of
 		$savedState_o.rowHeight:=Fnd.out.columnRowHeight
 		$savedState_o.rowPixels:=Fnd.out.columnRowPixels
 		$savedState_o.vAlign:=Fnd.out.columnVAlign
+		$savedState_o.spareWidth:=Fnd.out.columnSpareWidth
 		$savedState_o.fillColor:=Fnd.out.fillColor
 		$savedState_o.altFillColor:=Fnd.out.altFillColor
 		Fnd_Out_ViewOptionsSave($savedState_o)
@@ -629,6 +643,7 @@ Form.listBoxConfiguration.textSize:=$savedState_o.textSize
 Form.listBoxConfiguration.rowHeight:=$savedState_o.rowHeight
 Form.listBoxConfiguration.rowPixels:=$savedState_o.rowPixels
 Form.listBoxConfiguration.vAlign:=$savedState_o.vAlign
+Form.listBoxConfiguration.spareWidth:=$savedState_o.spareWidth
 Form.listBoxConfiguration.fillColor:=$savedState_o.fillColor
 Form.listBoxConfiguration.altFillColor:=$savedState_o.altFillColor
 

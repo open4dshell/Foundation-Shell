@@ -177,11 +177,11 @@ Fnd_Test_Assert($result_t=""; "the status text should be cleared but is '"+$resu
 
 //MARK:- Fnd_Tlbr_Appearance
 
-$name_t:=Fnd_Tlbr_Appearance("Strip")
-$result_t:=Fnd_Tlbr_Appearance("strip"; "DARKER")
-Fnd_Test_Assert(Compare strings($result_t; "Darker"; sk char codes)=0; "the strip should be Darker, in our spelling, but is "+$result_t)
-$result_t:=Fnd_Tlbr_Appearance("Strip"; $name_t)
-Fnd_Test_Assert($result_t=$name_t; "the strip should be back to "+$name_t+" but is "+$result_t)
+$name_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Background)
+$result_t:=Fnd_Tlbr_Appearance("background"; "DARKER")
+Fnd_Test_Assert(Compare strings($result_t; "Darker"; sk char codes)=0; "the background should be Darker, in our spelling, but is "+$result_t)
+$result_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Background; $name_t)
+Fnd_Test_Assert($result_t=$name_t; "the background should be back to "+$name_t+" but is "+$result_t)
 
 $name_t:=Fnd_Tlbr_Appearance("Buttons")
 $result_t:=Fnd_Tlbr_Appearance("Buttons"; "Round")

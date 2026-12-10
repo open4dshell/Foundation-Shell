@@ -98,8 +98,10 @@ files to copy from.
 `Fnd_Out_Default(tag; value)` sets a programmed default for every list in the
 session; one argument reads it back. Tags are the constants `Fnd_Out_FontName`,
 `Fnd_Out_TextSize`, `Fnd_Out_RowHeight`, `Fnd_Out_RowPixels`, `Fnd_Out_VAlign`,
-`Fnd_Out_Fill`, `Fnd_Out_AltFill`, `Fnd_Out_RelationDepth`, `Fnd_Out_MaxColumns`,
-`Fnd_Out_AllowCustom` and `Fnd_Out_AllowPublish`. Set them in
+`Fnd_Out_SpareWidth`, `Fnd_Out_Fill`, `Fnd_Out_AltFill`, `Fnd_Out_RelationDepth`, `Fnd_Out_MaxColumns`,
+`Fnd_Out_AllowCustom` and `Fnd_Out_AllowPublish`. `Fnd_Out_SpareWidth` takes
+`"none"` (the default: leftover width stays empty), `"last"` or `"text"` (the
+widest text column). Set them in
 `Fnd_Hook_Shell_Setup` or at the top of `Fnd_Hook_IO_DisplayTable`, as FPS sets
 `Fnd_Out_Default("allowPublish"; True)`.
 
@@ -119,18 +121,24 @@ list window is in front.
 
 - **Appearance**: a Layout menu, the list's font (Default is the application's
   list font), text size (with a custom size), row height in
-  lines or pixels, vertical alignment, background and alternate colours.
+  lines or pixels, vertical alignment, spare width (where the width left over in the window goes: nowhere, the last
+  column or the widest text column), background and alternate colours.
   **Save** makes the font, size, height and colours the default for every list on
   this machine; **Reset** returns this list to the programmed default.
 - **Columns**: a tick list in blocks, the table's own fields first, then one
   block per related table, then Custom Columns. Ticking inserts the column;
   dragging a header in the window reorders; dragging a border resizes, and the
-  last column fills the window. **Reset to Standard** discards every change.
+  spare width goes where Appearance says. **Reset to Standard** discards every change.
 - **Advanced** widens the palette for the highlighted column: title, font (the
   column's cells only; its header keeps the list's font), horizontal
   and vertical alignment, bold, italic, format, and **Use Default** to drop the
   overrides; below it, **Row Styles** (next section) and the formula box for
   custom columns, when the developer allows them.
+
+**Select > Fit Column Widths** (Cmd-Option-R), also a button on the palette's
+Columns page, sizes every visible column to its title and the rows of the
+first three screens, at most two-fifths of the list's width; picture columns
+keep theirs. A host can call `Fnd_Out_FitColumns({pages})` itself.
 
 Everything the user does is saved when the window closes, in
 `<active 4D folder>/<DatabaseName>/Fnd_Out/<Table>.json` on that machine (on a Mac,

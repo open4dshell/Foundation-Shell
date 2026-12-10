@@ -23,9 +23,10 @@
 // Returns:
 //   $layouts_c : Collection : Objects with name, kind ("standard", "builtin",
 //               "user" or "shared"), visibleColumns, columns, fontName, textSize,
-//               rowHeight, rowPixels, vAlign, fillColor, altFillColor, default
+//               rowHeight, rowPixels, vAlign, spareWidth, fillColor, altFillColor, default
 
 // Created by Wayne Stewart (Claude) on 2026-09-15
+// Wayne Stewart, 2026-12-10 - layouts carry spareWidth
 // ----------------------------------------------------
 
 #DECLARE()->$layouts_c : Collection
@@ -45,6 +46,7 @@ $standardEntry_o.textSize:=Fnd.out.standardTextSize
 $standardEntry_o.rowHeight:=Fnd.out.standardRowHeight
 $standardEntry_o.rowPixels:=Fnd.out.standardRowPixels
 $standardEntry_o.vAlign:=Fnd.out.standardVAlign
+$standardEntry_o.spareWidth:=Fnd.out.standardSpareWidth
 $standardEntry_o.fillColor:=Fnd.out.standardFill
 $standardEntry_o.altFillColor:=Fnd.out.standardAltFill
 $standardEntry_o.default:=False

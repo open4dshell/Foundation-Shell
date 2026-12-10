@@ -25,14 +25,14 @@
 
 // ==== BEGIN COMPILER DECLARATION BLOCK
 // ---- 4D 20 R3 and later
-#DECLARE($moduleName_t : Text; $internalLabel_t : Text;  ...  : Text)->$localString_t : Text
-
-// ---- 4D 20 R2 and earlier
-//C_TEXT($0; $1; $2; ${3})
-//var $moduleName_t; $internalLabel_t; $localString_t : Text
-//$moduleName_t:=$1
-//$internalLabel_t:=$2
+//#DECLARE($moduleName_t : Text; $internalLabel_t : Text; ... : Text)->$localString_t : Text
 //
+// ---- 4D 20 R2 and earlier
+C_TEXT($0; $1; $2; ${3})
+var $moduleName_t; $internalLabel_t; $localString_t : Text
+$moduleName_t:=$1
+$internalLabel_t:=$2
+
 // ==== END COMPILER DECLARATION BLOCK
 
 var $labelElement_i; $numberOfOptionalParameters_i : Integer

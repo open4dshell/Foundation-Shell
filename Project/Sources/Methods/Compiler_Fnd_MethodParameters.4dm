@@ -23,7 +23,6 @@
 // ----------------------------------------------------
 
 // ==== BEGIN COMPILER TYPING BLOCK — commented out under Direct typing ====
-/*
 
 
 
@@ -1415,6 +1414,15 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_Out_PaletteIsOpen; $0)
 	
 	C_COLLECTION(Fnd_Out_ColumnReplayPlan; $0; $1; $2)
+	C_COLLECTION(Fnd_Out_ColumnReplayFit; $0; $1)
+	C_LONGINT(Fnd_Out_FitColumns; $1)
+	C_OBJECT(Fnd_Out_FitColumnsStep; $1)
+	C_LONGINT(Fnd_Out_FitColumnsWidth; $0; $1; $2; $3)
+	C_OBJECT(Fnd_Out_ColumnReplayFit; $2)
+	C_LONGINT(Fnd_Out_ColumnReplayFit; $3)
+
+	C_TEXT(Fnd_Out_SpareWidthTarget; $0; $1)
+	C_COLLECTION(Fnd_Out_SpareWidthTarget; $2)
 	
 	C_LONGINT(Fnd_Out_ListWindowRegister; $0; $1)
 	C_BOOLEAN(Fnd_Out_ListWindowRegister; $2)
@@ -2104,6 +2112,5 @@ End if
 
 
 
-*/
 // ==== END COMPILER TYPING BLOCK ====
 

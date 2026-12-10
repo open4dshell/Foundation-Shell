@@ -37,8 +37,12 @@ var $pkListed_b; $formulaListed_b; $nameVisible_b; $valuePresent_b; $nameStillPr
 var $headerFound_b; $headerAddedAsColumn_b : Boolean
 var $i_i; $vAlign_i : Integer
 var $savedListWindows_c : Collection
+var $fitWidths_o : Object
+var $fitPlan_c; $fitted_c : Collection
 var $remaining_i : Integer
 var $plan_c; $roundTripColumns_c : Collection
+var $spareColumns_c : Collection  // Fnd_Out_SpareWidthTarget
+var $spareTarget_t : Text
 
 // FND-72 programmed defaults
 var $merged_o; $savedAppearance_o; $appearanceFolderDevConfig_o : Object
@@ -981,6 +985,28 @@ Fnd_Test_Assert(($plan_c[0].columnName="B_Col") && ($plan_c[0].position=1) && ($
 Fnd_Test_Assert(($plan_c[1].columnName="A_Col") && ($plan_c[1].position=2) && ($plan_c[1].width=75); "A should follow at position 2, width 75 but is "+JSON Stringify($plan_c[1]))
 Fnd_Test_Assert(Fnd_Out_ColumnReplayPlan(Null; New collection("A_Col")).length=0; "no saved columns should give an empty plan")
 
+// A former last column saved at its stretched width overflows the list and goes back to
+//   its declared width; a wide column that fits, a narrow one and a hidden one stay as saved.
+$fitWidths_o:=New object("Stored_Col"; 36; "Vet_Col"; 60; "Date_Col"; 72; "Client_Col"; 165; "Summary_Col"; 120; "Fee_Col"; 72)
+$fitPlan_c:=New collection(New object("columnName"; "Summary_Col"; "position"; 1; "width"; 1275))
+$fitted_c:=Fnd_Out_ColumnReplayFit($fitPlan_c; $fitWidths_o; 1500)
+Fnd_Test_Assert($fitted_c[0].width=120; "a saved width past the list should go back to 120 but is "+String($fitted_c[0].width))
+Fnd_Test_Assert($fitPlan_c[0].width=1275; "the plan passed in should be left alone but is "+String($fitPlan_c[0].width))
+$fitted_c:=Fnd_Out_ColumnReplayFit($fitPlan_c; $fitWidths_o; 2500)
+Fnd_Test_Assert($fitted_c[0].width=1275; "a wide saved width that fits should stay 1275 but is "+String($fitted_c[0].width))
+$fitPlan_c:=New collection(New object("columnName"; "Client_Col"; "position"; 1; "width"; 50); New object("columnName"; "Hidden_Col"; "position"; 2; "width"; 3000))
+$fitted_c:=Fnd_Out_ColumnReplayFit($fitPlan_c; $fitWidths_o; 400)
+Fnd_Test_Assert($fitted_c[0].width=50; "a saved width narrower than declared should stay 50 but is "+String($fitted_c[0].width))
+Fnd_Test_Assert($fitted_c[1].width=3000; "a hidden column should keep its saved width but has "+String($fitted_c[1].width))
+Fnd_Test_Assert(Fnd_Out_ColumnReplayFit(Null; $fitWidths_o; 400).length=0; "no plan should give an empty plan")
+
+// Fit Column Widths: room for the widest cell, never narrower than the title, within the cap
+Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(100; 40; 500)=108; "a 100 px cell should give 108 but gives "+String(Fnd_Out_FitColumnsWidth(100; 40; 500)))
+Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(20; 60; 500)=76; "a 60 px title should give 76 but gives "+String(Fnd_Out_FitColumnsWidth(20; 60; 500)))
+Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(2000; 60; 500)=500; "a long cell should stop at the 500 px cap but gives "+String(Fnd_Out_FitColumnsWidth(2000; 60; 500)))
+Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(0; 0; 500)=24; "an empty column should get 24 but gets "+String(Fnd_Out_FitColumnsWidth(0; 0; 500)))
+Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(2000; 60; 0)=2008; "no cap should leave 2008 but gives "+String(Fnd_Out_FitColumnsWidth(2000; 60; 0)))
+
 Fnd_Out_PrefWrite(Table(->[Fnd_Pref]); $savedDefinition_o)
 
 //MARK:- Fnd_Out_Default / Fnd_Out_ApplyDefaults / Fnd_Out_AppearanceMerge (FND-72)
@@ -1011,6 +1037,10 @@ Fnd_Test_Assert(Fnd_Out_Default("fontName"; 7)=Null; "a number should be refused
 Fnd_Test_Assert(Fnd_Out_Default("fontName"; "Menlo")="Menlo"; "a font name should be stored")
 Fnd_Test_Assert(Fnd_Out_Default("vAlign"; 7)=Null; "a number that is no alignment should be refused for vAlign")
 Fnd_Test_Assert(Fnd_Out_Default("vAlign"; Align bottom)=Align bottom; "Align bottom should be accepted for vAlign")
+Fnd_Test_Assert(Fnd_Out_Default("spareWidth"; 7)=Null; "a number should be refused for spareWidth")
+Fnd_Test_Assert(Fnd_Out_Default("spareWidth"; "wide")=Null; "a mode that is none, last or text should be the only one accepted for spareWidth")
+Fnd_Test_Assert(Fnd_Out_Default("spareWidth"; "text")="text"; "text should be accepted for spareWidth")
+Fnd_Test_Assert(Fnd_Out_Default("spareWidth")="text"; "the stored spareWidth should read back as text but is "+String(Fnd_Out_Default("spareWidth")))
 
 // Fnd_Out_AppearanceMerge: last non-Null layer wins; colours may be spelt either way
 $merged_o:=Fnd_Out_AppearanceMerge(\
@@ -1026,6 +1056,12 @@ Fnd_Test_Assert($merged_o.altFill=Null; "nothing set should stay Null")
 Fnd_Test_Assert($merged_o.vAlign=Null; "an unset vAlign should stay Null")
 $merged_o:=Fnd_Out_AppearanceMerge(New object("vAlign"; Align center); New object("vAlign"; Align top); Null; Null; Null)
 Fnd_Test_Assert($merged_o.vAlign=Align top; "the programmed vAlign should beat the form's: "+String($merged_o.vAlign))
+$merged_o:=Fnd_Out_AppearanceMerge(New object("textSize"; 11); Null; Null; Null; Null)
+Fnd_Test_Assert($merged_o.spareWidth=Null; "an unset spareWidth should stay Null")
+$merged_o:=Fnd_Out_AppearanceMerge(New object("spareWidth"; "none"); New object("spareWidth"; "last"); Null; Null; Null)
+Fnd_Test_Assert($merged_o.spareWidth="last"; "the programmed spareWidth should beat the form's: "+String($merged_o.spareWidth))
+$merged_o:=Fnd_Out_AppearanceMerge(New object("spareWidth"; "none"); New object("spareWidth"; "last"); New object("spareWidth"; "text"); Null; Null)
+Fnd_Test_Assert($merged_o.spareWidth="text"; "the table's spareWidth should beat the programmed one: "+String($merged_o.spareWidth))
 $merged_o:=Fnd_Out_AppearanceMerge(New object("textSize"; 11); New object("textSize"; 13); New object("textSize"; 14); New object("textSize"; 15); New object("textSize"; 16))
 Fnd_Test_Assert($merged_o.textSize=16; "the saved layer should win last: "+String($merged_o.textSize))
 $merged_o:=Fnd_Out_AppearanceMerge(New object("textSize"; 11); New object("textSize"; 13); New object("textSize"; 14); Null; Null)
@@ -1054,11 +1090,13 @@ Fnd.out.columnFontSize:=9
 Fnd.out.columnRowHeight:=0
 Fnd.out.columnRowPixels:=0
 Fnd.out.columnVAlign:=Align center
+Fnd.out.columnSpareWidth:="none"
 Fnd.out.fillColor:=Null
 Fnd.out.altFillColor:=Null
 Fnd.out.maxColumns:=5
 Fnd_Out_Default("rowPixels"; 30)
 Fnd_Out_Default("vAlign"; Align top)
+Fnd_Out_Default("spareWidth"; "last")
 Fnd_Out_Default("fill"; 100)
 Fnd_Out_Default("altFill"; 200)
 Fnd_Out_Default("maxColumns"; 8)
@@ -1067,9 +1105,37 @@ Fnd_Test_Assert(Fnd.out.columnFontName="Menlo"; "the programmed font should reac
 Fnd_Test_Assert(Fnd.out.columnFontSize=12; "the programmed size should reach Fnd.out: "+String(Fnd.out.columnFontSize))
 Fnd_Test_Assert(Fnd.out.columnRowPixels=30; "the programmed pixels should reach Fnd.out")
 Fnd_Test_Assert(Fnd.out.columnVAlign=Align top; "the programmed vAlign should reach Fnd.out: "+String(Fnd.out.columnVAlign))
+Fnd_Test_Assert(Fnd.out.columnSpareWidth="last"; "the programmed spareWidth should reach Fnd.out: "+String(Fnd.out.columnSpareWidth))
 Fnd_Test_Assert(Fnd.out.fillColor=100; "the programmed fill should reach Fnd.out")
 Fnd_Test_Assert(Fnd.out.altFillColor=300; "the table's altFill should beat the programmed one: "+String(Fnd.out.altFillColor))
 Fnd_Test_Assert(Fnd.out.maxColumns=8; "the programmed maxColumns should reach Fnd.out")
+
+// Fnd_Out_SpareWidthTarget: the column that takes the spare width
+$spareColumns_c:=New collection(\
+	New object("name"; "Id_Col"; "width"; 40; "isText"; False); \
+	New object("name"; "Name_Col"; "width"; 120; "isText"; True); \
+	New object("name"; "Notes_Col"; "width"; 120; "isText"; True); \
+	New object("name"; "Amount_Col"; "width"; 200; "isText"; False))
+$spareTarget_t:=Fnd_Out_SpareWidthTarget("none"; $spareColumns_c)
+Fnd_Test_Assert($spareTarget_t=""; "none should widen nothing but returns \""+$spareTarget_t+"\"")
+$spareTarget_t:=Fnd_Out_SpareWidthTarget("last"; $spareColumns_c)
+Fnd_Test_Assert($spareTarget_t="Amount_Col"; "last should return the last column but returns \""+$spareTarget_t+"\"")
+$spareTarget_t:=Fnd_Out_SpareWidthTarget("text"; $spareColumns_c)
+Fnd_Test_Assert($spareTarget_t="Name_Col"; "text should return the leftmost of the widest text columns but returns \""+$spareTarget_t+"\"")
+$spareColumns_c[2].width:=150
+$spareTarget_t:=Fnd_Out_SpareWidthTarget("text"; $spareColumns_c)
+Fnd_Test_Assert($spareTarget_t="Notes_Col"; "text should return the widest text column but returns \""+$spareTarget_t+"\"")
+$spareColumns_c:=New collection(\
+	New object("name"; "Id_Col"; "width"; 40; "isText"; False); \
+	New object("name"; "Amount_Col"; "width"; 200; "isText"; False))
+$spareTarget_t:=Fnd_Out_SpareWidthTarget("text"; $spareColumns_c)
+Fnd_Test_Assert($spareTarget_t="Amount_Col"; "text with no text column should fall back to the last but returns \""+$spareTarget_t+"\"")
+$spareTarget_t:=Fnd_Out_SpareWidthTarget("text"; New collection)
+Fnd_Test_Assert($spareTarget_t=""; "an empty collection should return \"\" for text but returns \""+$spareTarget_t+"\"")
+$spareTarget_t:=Fnd_Out_SpareWidthTarget("last"; New collection)
+Fnd_Test_Assert($spareTarget_t=""; "an empty collection should return \"\" for last but returns \""+$spareTarget_t+"\"")
+$spareTarget_t:=Fnd_Out_SpareWidthTarget("sideways"; $spareColumns_c)
+Fnd_Test_Assert($spareTarget_t=""; "an unknown mode should read as none but returns \""+$spareTarget_t+"\"")
 
 //MARK:- Fnd_Out_AllowCustomColumns / Fnd_Out_CustomAllowed: application AND table AND list (FND-72)
 

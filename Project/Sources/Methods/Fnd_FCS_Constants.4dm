@@ -17,6 +17,7 @@
 // Created by Wayne Stewart (2022-04-18)
 // Based on Cannon Smith's Constant routines
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-10 - Fnd_Out_SpareWidth and its values; Foundation Toolbar group
 // ----------------------------------------------------
 
 #DECLARE($autoRestart_b : Boolean)
@@ -24,7 +25,7 @@
 var $lastConstantUpdate_t : Text
 
 // Bump this whenever a constant below is added, removed or changed.
-$lastConstantUpdate_t:="20261103"
+$lastConstantUpdate_t:="20261210b"
 
 If (False)
 	Fnd_FCS_Constants
@@ -176,12 +177,38 @@ If ($lastConstantUpdate_t#Fnd_LastConstantUpdate)
 	Constants_AddString("Fnd_Out_RowHeight"; "rowHeight")
 	Constants_AddString("Fnd_Out_RowPixels"; "rowPixels")
 	Constants_AddString("Fnd_Out_VAlign"; "vAlign")
+	Constants_AddString("Fnd_Out_SpareWidth"; "spareWidth")
+	Constants_AddString("Fnd_Out_SpareNone"; "none")  // Fnd_Out_SpareWidth values
+	Constants_AddString("Fnd_Out_SpareLast"; "last")
+	Constants_AddString("Fnd_Out_SpareText"; "text")
 	Constants_AddString("Fnd_Out_Fill"; "fill")
 	Constants_AddString("Fnd_Out_AltFill"; "altFill")
 	Constants_AddString("Fnd_Out_RelationDepth"; "maxRelationDepth")
 	Constants_AddString("Fnd_Out_MaxColumns"; "maxColumns")
 	Constants_AddString("Fnd_Out_AllowCustom"; "allowCustom")
 	Constants_AddString("Fnd_Out_AllowPublish"; "allowPublish")
+	
+	
+	//Mark: Foundation Toolbar
+	Constants_NewGroup("Foundation Toolbar")
+	// Fnd_Tlbr_Appearance settings and their values
+	Constants_AddString("Fnd_Tlbr_Background"; "background")
+	Constants_AddString("Fnd_Tlbr_BackgroundAuto"; "Auto")
+	Constants_AddString("Fnd_Tlbr_BackgroundLighter"; "Lighter")
+	Constants_AddString("Fnd_Tlbr_BackgroundDarker"; "Darker")
+	Constants_AddString("Fnd_Tlbr_BackgroundClear"; "Clear")
+	Constants_AddString("Fnd_Tlbr_Buttons"; "buttons")
+	Constants_AddString("Fnd_Tlbr_ButtonsPlain"; "Plain")
+	Constants_AddString("Fnd_Tlbr_ButtonsRound"; "Round")
+	Constants_AddString("Fnd_Tlbr_Colour"; "colour")
+	Constants_AddString("Fnd_Tlbr_Color"; "colour")
+	Constants_AddString("Fnd_Tlbr_ColourSingle"; "Single")
+	Constants_AddString("Fnd_Tlbr_ColourTinted"; "Tinted")
+	// Fnd_Tlbr_Style
+	Constants_AddString("Fnd_Tlbr_StyleLarge"; "Large")
+	Constants_AddString("Fnd_Tlbr_StylePrefs"; "Prefs")
+	Constants_AddString("Fnd_Tlbr_StyleSmall1"; "Small1")
+	Constants_AddString("Fnd_Tlbr_StyleSmall2"; "Small2")
 	
 	Constants_SaveFile
 	

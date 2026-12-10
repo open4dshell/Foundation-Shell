@@ -18,6 +18,7 @@
 //   $status_o : Object : success:Boolean, error:Text
 
 // Created by Wayne Stewart (Claude) on 2026-10-15
+// Wayne Stewart, 2026-12-10 - publishes spareWidth
 // ----------------------------------------------------
 
 #DECLARE($inName_t : Text)->$status_o : Object
@@ -58,6 +59,7 @@ Case of
 			$newLayout_o.rowHeight:=$state_o.rowHeight
 			$newLayout_o.rowPixels:=$state_o.rowPixels
 			$newLayout_o.vAlign:=$state_o.vAlign
+			$newLayout_o.spareWidth:=$state_o.spareWidth
 			$newLayout_o.fillColor:=$state_o.fillColor
 			$newLayout_o.altFillColor:=$state_o.altFillColor
 			$newLayout_o.columnOverrides:=OB Copy($state_o.columnOverrides)
