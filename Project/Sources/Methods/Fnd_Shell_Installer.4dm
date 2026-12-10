@@ -12,6 +12,10 @@
 //   information, marked superseded or edited; Install never changes them, and they alone never
 //   open the installer. When nothing is missing, it still opens the page, which says so and lists
 //   what has changed in this release, with a Close button.
+// The page also shows the modern toolbar's icon sets, a tab of examples for each in light and
+//   dark mode and in each button style, with a box for each below it: the sets ticked
+//   are copied into your Resources folder when the page closes, which also brings an
+//   installed set up to date.
 // It runs in a process of its own, one at a time; the call returns at once.
 
 // Access: Shared
@@ -21,6 +25,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-11-15
+// Wayne Stewart (Claude), 2026-12-11 - toolbar icon sets
 // ----------------------------------------------------
 
 var $shownBefore_i : Integer

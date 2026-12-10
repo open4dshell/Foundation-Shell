@@ -62,8 +62,13 @@ Case of
 			: ($ModDate_d=!2026-12-11!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
 				Fnd_Out_SearchRun  // A cleared search box goes to Fnd_Hook_Out_Search too, so a host filter survives it
 				Fnd_Gen_HookTemplate  // Fnd_Hook_Out_Search template: empty text now arrives
-				Fnd_Tlbr_ModernIcon  // Icon sets; the alternative picture folder first; Foundation's own copy before the classic picture
-				Fnd_Tlbr_Appearance  // Icons setting: Lucide or Phosphor
+				Fnd_Tlbr_ModernIcon  // Icon sets, per button too; the alternative picture folder first; Foundation's own copy before the classic picture
+				Fnd_Tlbr_Button_Add  // Optional icon set for the button
+				Fnd_Tlbr_Button_Insert  // Optional icon set for the button
+				Fnd_Tlbr_Button_Icon  // Optional icon set for the button
+				Fnd_Gen_InstallerRun  // Toolbar icon sets: a tab of examples each, a box for each, copied when ticked
+				Fnd_Gen_InstallerIconHtml  // New: the Toolbar icons section, with its tabs and previews
+				Fnd_Tlbr_Appearance  // Icons setting: Lucide, Phosphor or Classic
 				Fnd_Tlbr_IconStem  // New: the bare name of a toolbar icon
 				Fnd_Dev_ToolbarIcons  // New: copies an icon set, or chosen icons, into the host
 				Fnd_FCS_Constants  // Fnd_Tlbr_Icons and its values

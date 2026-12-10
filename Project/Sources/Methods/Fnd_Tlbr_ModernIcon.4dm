@@ -4,10 +4,12 @@
 
 // Returns the icon of a modern toolbar button, as OBJECT SET FORMAT wants it, or an
 //   empty string if the button has no icon.
-// Modern icons are four-frame pictures. For a Foundation icon the first of these is used:
+// Modern icons are four-frame pictures. A Foundation icon comes from the button's own icon
+//   set, or else the one Fnd_Tlbr_Appearance sets, and the first of these is used:
 //   the host's own picture in its alternative picture folder (Fnd_Bttn_AlternativePicturePath),
 //     when that folder is inside the host's Resources folder
 //   the host's copy of the icon set, in Resources/Foundation/Toolbar/<set>/<colour>/
+//     (Classic, with one colouring, has no colour folder)
 //   Foundation's own copy of the set, which cannot change with dark mode while the form is open
 //   the classic picture, as the classic toolbar draws it
 // The developer's own icon comes from the host's Resources/Foundation/Toolbar folder, or
@@ -22,12 +24,12 @@
 //   $icon_t : Text : The picture part of the display format
 
 // Created by Wayne Stewart (Claude) (2026-12-09)
-// Wayne Stewart (Claude), 2026-12-11 - icon sets, the alternative picture folder and Foundation's own copy
+// Wayne Stewart (Claude), 2026-12-11 - icon sets, per button too; the alternative picture folder first
 // ----------------------------------------------------
 
 #DECLARE($objectNumber_i : Integer)->$icon_t : Text
 
-var $name_t; $size_t; $file_t; $set_t; $alt_t; $resources_t; $variant_t : Text
+var $name_t; $size_t; $file_t; $setName_t; $set_t; $alt_t; $resources_t; $variant_t : Text
 var $normal_pic; $clicked_pic; $disabled_pic; $frames_pic : Picture
 var $source_f : 4D.File
 
@@ -47,7 +49,14 @@ If ($name_t#"")
 		Else 
 			$file_t:="Fnd_Bttn_"+$size_t+$name_t+".png"
 		End if 
-		$set_t:="Foundation/Toolbar/"+Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons)+"/"+Fnd_Tlbr_Appearance(Fnd_Tlbr_Colour)+"/"
+		$setName_t:=String(Fnd.Tlbr.IconSets_c[$objectNumber_i-1])
+		If ($setName_t="")
+			$setName_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons)
+		End if 
+		$set_t:="Foundation/Toolbar/"+$setName_t+"/"
+		If ($setName_t#"Classic")  // Classic has one colouring
+			$set_t:=$set_t+Fnd_Tlbr_Appearance(Fnd_Tlbr_Colour)+"/"
+		End if 
 		$name_t:="Fnd_Bttn_"+$size_t+$name_t  // The classic picture's name
 		
 		// A file: path is relative to the host's Resources folder, so an alternative folder elsewhere is not used

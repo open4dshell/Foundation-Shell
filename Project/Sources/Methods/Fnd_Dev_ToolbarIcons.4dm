@@ -6,6 +6,7 @@
 //   at Resources/Foundation/Toolbar/<set>/, where the modern toolbar finds it. 4D then
 //   picks the sharp and dark-mode pictures itself, which it cannot do for the copy
 //   inside Foundation. Files already there are replaced; the set's licence comes too.
+// The installer offers the sets when it runs; this does the same at any other time.
 // Pass a collection of icon names to copy only those, every size and variant of each.
 //   A name may be given as "Fess", "Fnd_Bttn_Fess" or "Fnd_Bttn_24_Fess".
 // Pictures of your own in the alternative picture folder are not touched, and still
@@ -17,7 +18,8 @@
 // Access: Shared
 
 // Parameters:
-//   $set_t : Text : Fnd_Tlbr_IconsLucide or Fnd_Tlbr_IconsPhosphor (optional, default the set in use)
+//   $set_t : Text : Fnd_Tlbr_IconsLucide, Fnd_Tlbr_IconsPhosphor or Fnd_Tlbr_IconsClassic (optional,
+//     default the set Fnd_Tlbr_Appearance sets)
 //   $names_c : Collection : The icons to copy (optional, default all)
 
 // Returns:
@@ -30,7 +32,7 @@
 
 var $colour_t; $name_t : Text
 var $wanted_c : Collection
-var $source_d; $target_d : 4D.Folder
+var $source_d; $target_d; $from_d; $to_d : 4D.Folder
 var $file_f : 4D.File
 
 If ($set_t="")
@@ -53,19 +55,33 @@ If ($source_d.exists)
 		$source_d.file("LICENSE.txt").copyTo($target_d; fk overwrite)
 	End if 
 	
-	For each ($colour_t; New collection("Single"; "Tinted"))
-		$target_d.folder($colour_t).create()
-		For each ($file_f; $source_d.folder($colour_t).files(fk ignore invisible))
-			If ($names_c=Null)
-				$file_f.copyTo($target_d.folder($colour_t); fk overwrite)
-				$count_i:=$count_i+1
+	For each ($colour_t; New collection(""; "Single"; "Tinted"))  // Classic has one colouring, so no colour folders
+		If ($colour_t="")
+			$from_d:=$source_d
+		Else 
+			$from_d:=$source_d.folder($colour_t)
+		End if 
+		If ($from_d.exists)
+			If ($colour_t="")
+				$to_d:=$target_d
 			Else 
-				If ($wanted_c.indexOf(Fnd_Tlbr_IconStem($file_f.name))>=0)
-					$file_f.copyTo($target_d.folder($colour_t); fk overwrite)
-					$count_i:=$count_i+1
-				End if 
+				$to_d:=$target_d.folder($colour_t)
 			End if 
-		End for each 
+			$to_d.create()
+			For each ($file_f; $from_d.files(fk ignore invisible))
+				If ($file_f.extension=".png")
+					If ($names_c=Null)
+						$file_f.copyTo($to_d; fk overwrite)
+						$count_i:=$count_i+1
+					Else 
+						If ($wanted_c.indexOf(Fnd_Tlbr_IconStem($file_f.name))>=0)
+							$file_f.copyTo($to_d; fk overwrite)
+							$count_i:=$count_i+1
+						End if 
+					End if 
+				End if 
+			End for each 
+		End if 
 	End for each 
 	
 Else 

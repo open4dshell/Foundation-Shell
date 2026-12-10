@@ -18,6 +18,11 @@ End if
 
 OBJECT SET TITLE(*; "readMore"; Form.strings.readMore)
 
+// The toolbar icon sets; Form.iconClassic, Form.iconModern and Form.iconLight are the boxes' values
+OBJECT SET TITLE(*; "iconClassic"; Form.strings.iconClassic)
+OBJECT SET TITLE(*; "iconModern"; Form.strings.iconModern)
+OBJECT SET TITLE(*; "iconLight"; Form.strings.iconLight)
+
 // Form.offerStartup is set by Fnd_Gen_InstallerRun when the host lacks On Startup or On Exit, and Form.startFoundation is the box's value.
 If (Bool(Form.offerStartup))
 	OBJECT SET TITLE(*; "startFoundation"; Form.strings.startFoundation)

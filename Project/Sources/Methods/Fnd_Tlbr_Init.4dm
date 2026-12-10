@@ -60,6 +60,7 @@ If (Fnd.Tlbr=Null)  // So we only do this once per process.
 	Fnd.Tlbr.Names_c:=New collection
 	Fnd.Tlbr.Labels_c:=New collection
 	Fnd.Tlbr.IconNames_c:=New collection
+	Fnd.Tlbr.IconSets_c:=New collection  // Each button's own icon set; empty for the one in Fnd_Tlbr_Appearance
 	Fnd.Tlbr.Types_c:=New collection
 	Fnd.Tlbr.Enabled_c:=New collection
 	Fnd.Tlbr.Methods_c:=New collection
@@ -70,6 +71,7 @@ If (Fnd.Tlbr=Null)  // So we only do this once per process.
 		Fnd.Tlbr.Names_c.push("")
 		Fnd.Tlbr.Labels_c.push("")
 		Fnd.Tlbr.IconNames_c.push("")
+		Fnd.Tlbr.IconSets_c.push("")
 		Fnd.Tlbr.Types_c.push(0)
 		Fnd.Tlbr.Enabled_c.push(False)
 		Fnd.Tlbr.Methods_c.push("")

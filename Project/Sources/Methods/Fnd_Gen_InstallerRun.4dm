@@ -28,6 +28,10 @@
 //   database method, the dialog also offers a ticked box, "Start Foundation when this database
 //   opens": Install then creates each missing one with a single line calling Fnd_Shell_OnStartup
 //   or Fnd_Shell_OnExit. A database method the host already has is never read or changed.
+//   The page always shows the modern toolbar's icon sets (Classic, Modern and Modern Light),
+//   a tab of examples for each, with a box for each below the page, ticked for a set already in the host; when Install or Done
+//   closes the page, each ticked set is copied into the host's Resources/Foundation/Toolbar
+//   (see Fnd_Dev_ToolbarIcons), bringing an installed one up to date.
 //   Whenever it returns True, the running release is recorded as answered, so the start-up
 //   notice (Fnd_Gen_UpdateNotice) does not offer it again. Call it only after Fnd_Gen_Init has run.
 
@@ -41,6 +45,7 @@
 //   $installed_b : Boolean : True if the developer chose Install (or nothing was missing)
 
 // Created by Wayne Stewart (Claude) on 2026-11-15
+// Wayne Stewart (Claude), 2026-12-11 - toolbar icon sets
 // ----------------------------------------------------
 
 #DECLARE($showAlways_b : Boolean; $showChanges_b : Boolean)->$installed_b : Boolean
@@ -53,6 +58,8 @@ var $tablesMissing_b; $nothingToInstall_b; $offerStartup_b : Boolean
 var $changes_c; $missing_c; $kinds_c; $kindItems_c; $failed_c; $changed_c; $hooks_c; $parts_c : Collection
 var $strings_o; $all_o; $form_o; $kind_o; $item_o; $entry_o; $record_o : Object
 var $startup_file; $exit_file : 4D.File
+var $iconSets_c; $iconsCopied_c : Collection
+var $set_o : Object
 var $created_c : Collection
 var $changes_file : 4D.File
 var $escape_f : 4D.Function
@@ -163,6 +170,17 @@ If (Fnd_Gen_RunningInHost && (Not(Is compiled mode(*))))
 
 		End for each
 
+		// The toolbar icon sets, always offered: each is copied into the host's Resources when its box is ticked
+		$iconSets_c:=New collection
+		$iconSets_c.push(New object("set"; "Classic"; "tab"; "tabClassic"; "box"; "iconClassic"; "text"; "iconsClassic"; "size"; "iconsSizeClassic"))
+		$iconSets_c.push(New object("set"; "Lucide"; "tab"; "tabModern"; "box"; "iconModern"; "text"; "iconsModern"; "size"; "iconsSizeModern"))
+		$iconSets_c.push(New object("set"; "Phosphor"; "tab"; "tabLight"; "box"; "iconLight"; "text"; "iconsLight"; "size"; "iconsSizeLight"))
+		For each ($set_o; $iconSets_c)
+			$set_o.installed:=Folder("/RESOURCES/Foundation/Toolbar/"+$set_o.set; *).exists
+		End for each 
+		
+		$sections_t:=$sections_t+Fnd_Gen_InstallerIconHtml($iconSets_c; $strings_o; $escape_f)
+		
 		// Hook methods already in the host that Foundation has changed: only counted here, reviewed in their own window after this one closes
 		$hooks_c:=Fnd_Gen_HookStates
 
@@ -214,6 +232,10 @@ If (Fnd_Gen_RunningInHost && (Not(Is compiled mode(*))))
 		$html_t:=Replace string($html_t; "{{sections}}"; $sections_t; *)
 
 		$form_o:=New object("strings"; $strings_o; "html"; $html_t; "nothingToInstall"; $nothingToInstall_b; "offerStartup"; $offerStartup_b; "startFoundation"; $offerStartup_b)
+		
+		For each ($set_o; $iconSets_c)  // An installed set starts ticked, so installing again brings it up to date
+			$form_o[$set_o.box]:=$set_o.installed
+		End for each 
 
 		// Counted before the dialog, so Fnd_Shell_Installer can tell whether it was shown
 		Use (Storage.Fnd.Gen)
@@ -224,6 +246,19 @@ If (Fnd_Gen_RunningInHost && (Not(Is compiled mode(*))))
 		DIALOG("Fnd_Shell_Installer"; $form_o)
 		CLOSE WINDOW  // No reference: one raises error 69 for a window opened by Open form window
 		$installed_b:=((OK=1) || $nothingToInstall_b)  // Nothing missing: True whichever button closed it
+		
+		// The icon sets ticked, whether Install or Done closed the page
+		$iconsCopied_c:=New collection
+		
+		If (OK=1)
+			For each ($set_o; $iconSets_c)
+				If (Bool($form_o[$set_o.box]))
+					If (Fnd_Dev_ToolbarIcons($set_o.set)>0)
+						$iconsCopied_c.push($strings_o[$set_o.box])
+					End if 
+				End if 
+			End for each 
+		End if 
 
 		// The developer has now dealt with this release, so the start-up notice is not due for it; a "Never ask" is kept
 		If ($installed_b)
@@ -368,6 +403,10 @@ If (Fnd_Gen_RunningInHost && (Not(Is compiled mode(*))))
 			If ($created_c.length>0)
 				$parts_c.push($strings_o.startupCreated+" "+$created_c.join(", "))
 			End if
+			
+			If ($iconsCopied_c.length>0)
+				$parts_c.push($strings_o.iconsCopied+" "+$iconsCopied_c.join(", "))
+			End if 
 
 			// Both created: nothing is left to add. Otherwise some method of the developer's still needs its line
 			If ($created_c.length<2)

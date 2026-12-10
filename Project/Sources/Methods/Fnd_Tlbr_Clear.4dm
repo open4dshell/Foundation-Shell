@@ -30,6 +30,7 @@ For ($objectNumber_i; 1; Storage.Fnd.Tlbr.maxObjects)
 	Fnd.Tlbr.Names_c[$objectNumber_i-1]:=""
 	Fnd.Tlbr.Labels_c[$objectNumber_i-1]:=""
 	Fnd.Tlbr.IconNames_c[$objectNumber_i-1]:=""
+	Fnd.Tlbr.IconSets_c[$objectNumber_i-1]:=""
 	Fnd.Tlbr.Types_c[$objectNumber_i-1]:=0
 	Fnd.Tlbr.Enabled_c[$objectNumber_i-1]:=False
 	Fnd.Tlbr.Methods_c[$objectNumber_i-1]:=""

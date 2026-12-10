@@ -26,7 +26,7 @@
 var $lastConstantUpdate_t : Text
 
 // Bump this whenever a constant below is added, removed or changed.
-$lastConstantUpdate_t:="20261211"
+$lastConstantUpdate_t:="20261211b"
 
 If (False)
 	Fnd_FCS_Constants
@@ -208,6 +208,7 @@ If ($lastConstantUpdate_t#Fnd_LastConstantUpdate)
 	Constants_AddString("Fnd_Tlbr_Icons"; "icons")
 	Constants_AddString("Fnd_Tlbr_IconsLucide"; "Lucide")
 	Constants_AddString("Fnd_Tlbr_IconsPhosphor"; "Phosphor")
+	Constants_AddString("Fnd_Tlbr_IconsClassic"; "Classic")
 	// Fnd_Tlbr_Style
 	Constants_AddString("Fnd_Tlbr_StyleLarge"; "Large")
 	Constants_AddString("Fnd_Tlbr_StylePrefs"; "Prefs")

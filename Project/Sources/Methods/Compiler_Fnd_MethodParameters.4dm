@@ -845,6 +845,9 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_Gen_ConfirmHostChanges; $0)
 	C_COLLECTION(Fnd_Gen_InstallerItems; $0)
 	C_BOOLEAN(Fnd_Gen_InstallerItems; $1)
+	C_TEXT(Fnd_Gen_InstallerIconHtml; $0)
+	C_COLLECTION(Fnd_Gen_InstallerIconHtml; $1)
+	C_OBJECT(Fnd_Gen_InstallerIconHtml; $2; $3)
 	C_BOOLEAN(Fnd_Gen_InstallerRun; $0)
 	C_BOOLEAN(Fnd_Gen_InstallerRun; $1)
 	C_BOOLEAN(Fnd_Gen_InstallerRun; $2)
@@ -1949,16 +1952,16 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_Text_EqualStrings; $0)
 	
 	//MARK: Fnd_Tlbr2
-	C_TEXT(Fnd_Tlbr_Button_Add; $1; $2; $3; $4; $5)
+	C_TEXT(Fnd_Tlbr_Button_Add; $1; $2; $3; $4; $5; $6)
 	
 	C_LONGINT(Fnd_Tlbr_Button_Count; $0)
 	
 	C_TEXT(Fnd_Tlbr_Button_Enabled; $1)
 	C_BOOLEAN(Fnd_Tlbr_Button_Enabled; $2)
 	
-	C_TEXT(Fnd_Tlbr_Button_Icon; $0; $1; $2)
+	C_TEXT(Fnd_Tlbr_Button_Icon; $0; $1; $2; $3)
 	
-	C_TEXT(Fnd_Tlbr_Button_Insert; $1; $2; $3; $4; $5; $6)
+	C_TEXT(Fnd_Tlbr_Button_Insert; $1; $2; $3; $4; $5; $6; $7)
 	
 	C_TEXT(Fnd_Tlbr_Button_Label; $0; $1; $2)
 	

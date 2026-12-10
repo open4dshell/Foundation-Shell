@@ -435,6 +435,7 @@
 			"Fnd_Gen_Info",
 			"Fnd_Gen_Init",
 			"Fnd_Gen_InstallerItems",
+			"Fnd_Gen_InstallerIconHtml",
 			"Fnd_Gen_InstallerRun",
 			"Fnd_Gen_InstallHostForm",
 			"Fnd_Gen_IsRunning",

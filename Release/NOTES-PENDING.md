@@ -87,13 +87,21 @@ Built, but not yet tried on screen, and the installer does not offer it yet.
 * **To adopt the modern one, swap the names of two host forms**, `Fnd_Tlbr_Toolbar` and
   `Fnd_Tlbr_ToolbarModern`. Forms that inherit the toolbar need no edit. Say how to do
   the swap safely: whether 4D's Explorer rewrites `inheritedForm` on a rename is untested.
-* **Two icon sets ship inside Foundation**, Lucide (the default) and Phosphor, covering
-  every classic `Fnd_Bttn_` name, plus Fess. They work as they are, but are sharpest
-  and follow dark mode only when copied into the host: `Fnd_Dev_ToolbarIcons` copies a
-  set, or chosen icons, to `Resources/Foundation/Toolbar/<set>/`.
+* **Three icon sets ship inside Foundation**: Modern (Lucide, the default), Modern Light
+  (Phosphor) and Classic (the Harmony icons in the modern format, with the 32-pixel
+  pictures upscaled for @2x; no dark versions except Fess). They cover every classic
+  `Fnd_Bttn_` name. A set is sharpest, and follows dark mode, once installed in the
+  host at `Resources/Foundation/Toolbar/<set>/`: the installer now shows each set in a tab
+  of examples (light and dark, 1x and 2x, each button style and background), with a box
+  for each, and `Fnd_Dev_ToolbarIcons` installs a set, or chosen icons, at any time.
+* **A button can use its own set**: a trailing optional parameter on
+  `Fnd_Tlbr_Button_Add`, `Fnd_Tlbr_Button_Insert` and `Fnd_Tlbr_Button_Icon`, for
+  example `Fnd_Tlbr_Button_Add("btn"; "Label"; "Fnd_Bttn_Star"; "Method"; "";
+  Fnd_Tlbr_IconsClassic)`.
 * **`Fnd_Tlbr_Appearance` sets the look**, once, at startup, with constants:
   `Fnd_Tlbr_Background` (Auto, Lighter, Darker, Clear), `Fnd_Tlbr_Buttons` (Plain,
-  Round), `Fnd_Tlbr_Colour` (Single, Tinted) and `Fnd_Tlbr_Icons` (Lucide, Phosphor).
+  Round), `Fnd_Tlbr_Colour` (Single, Tinted; Classic ignores it) and `Fnd_Tlbr_Icons`
+  (Lucide, Phosphor, Classic).
 * **A Foundation icon is looked for in this order:** a modern picture of the same name
   in the alternative picture folder (`Fnd_Bttn_AlternativePicturePath`, when it is
   inside the host's Resources folder), the host's copy of the set, Foundation's copy,

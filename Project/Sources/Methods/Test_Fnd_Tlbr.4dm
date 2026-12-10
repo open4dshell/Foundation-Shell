@@ -83,6 +83,10 @@ Fnd_Test_Assert($result_t="Changed"; "the label should have stayed Changed but i
 $result_t:=Fnd_Tlbr_Button_Icon("btn_first"; "Fnd_Bttn_Alarm")
 Fnd_Test_Assert($result_t="Fnd_Bttn_Alarm"; "setting the icon should answer Fnd_Bttn_Alarm but answers "+$result_t)
 
+$result_t:=Fnd_Tlbr_Button_Icon("btn_first"; "Fnd_Bttn_Alarm"; Fnd_Tlbr_IconsClassic)
+$name_t:=Fnd.Tlbr.IconSets_c[Fnd_Tlbr_Object_GetNumber("btn_first")-1]
+Fnd_Test_Assert($name_t="Classic"; "the button's own icon set should be Classic but is "+$name_t)
+
 $result_t:=Fnd_Tlbr_Button_Method("btn_first"; "AnotherMethod")
 Fnd_Test_Assert($result_t="AnotherMethod"; "setting the method should answer AnotherMethod but answers "+$result_t)
 
@@ -192,6 +196,8 @@ $name_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons)
 Fnd_Test_Assert(($name_t="Lucide") | ($name_t="Phosphor"); "the icon set should be Lucide or Phosphor but is "+$name_t)
 $result_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons; Fnd_Tlbr_IconsPhosphor)
 Fnd_Test_Assert($result_t="Phosphor"; "the icon set should be Phosphor but is "+$result_t)
+$result_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons; Fnd_Tlbr_IconsClassic)
+Fnd_Test_Assert($result_t="Classic"; "the icon set should be Classic but is "+$result_t)
 $result_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons; $name_t)
 
 //MARK:- Fnd_Tlbr_IconStem
@@ -204,6 +210,9 @@ $result_t:=Fnd_Tlbr_IconStem("Fnd_Bttn_24_DocMag")
 Fnd_Test_Assert(Compare strings($result_t; "docmag"; sk char codes)=0; "Fnd_Bttn_24_DocMag should give docmag but gives "+$result_t)
 
 //MARK:- the icon sets inside Foundation
+
+Fnd_Test_Assert(File("/RESOURCES/Foundation/Toolbar/Classic/Fnd_Bttn_24_Star@2x.png").exists; "Classic should have Star")
+Fnd_Test_Assert(File("/RESOURCES/Foundation/Toolbar/Classic/Fnd_Bttn_Round_Fess@2x_dark.png").exists; "Classic should have a dark Fess")
 
 For each ($name_t; New collection("Lucide"; "Phosphor"))
 	$count_i:=Folder("/RESOURCES/Foundation/Toolbar/"+$name_t+"/Tinted").files().length

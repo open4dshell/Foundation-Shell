@@ -34,6 +34,7 @@ If ($buttonNumber_i>0)
 		Fnd.Tlbr.Names_c[$buttonNumber_i-1]:=Fnd.Tlbr.Names_c[$buttonNumber_i]
 		Fnd.Tlbr.Labels_c[$buttonNumber_i-1]:=Fnd.Tlbr.Labels_c[$buttonNumber_i]
 		Fnd.Tlbr.IconNames_c[$buttonNumber_i-1]:=Fnd.Tlbr.IconNames_c[$buttonNumber_i]
+		Fnd.Tlbr.IconSets_c[$buttonNumber_i-1]:=Fnd.Tlbr.IconSets_c[$buttonNumber_i]
 		Fnd.Tlbr.Types_c[$buttonNumber_i-1]:=Fnd.Tlbr.Types_c[$buttonNumber_i]
 		Fnd.Tlbr.Enabled_c[$buttonNumber_i-1]:=Fnd.Tlbr.Enabled_c[$buttonNumber_i]
 		Fnd.Tlbr.Methods_c[$buttonNumber_i-1]:=Fnd.Tlbr.Methods_c[$buttonNumber_i]
