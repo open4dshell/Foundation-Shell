@@ -552,6 +552,9 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Dev_CompilerCheck; $1)
 	C_TEXT(Fnd_Dev_Macro; $1)
 	C_TEXT(Fnd_Dev_MacroTemplate; $0; $1)
+	C_LONGINT(Fnd_Dev_ToolbarIcons; $0)
+	C_TEXT(Fnd_Dev_ToolbarIcons; $1)
+	C_COLLECTION(Fnd_Dev_ToolbarIcons; $2)
 	
 	C_TEXT(Fnd_FCS_ParseParameterLine; $1)
 	C_OBJECT(Fnd_FCS_ParseParameterLine; $0)
@@ -1992,6 +1995,8 @@ If (False)  // So we never run this as code.
 	
 	C_TEXT(Fnd_Tlbr_ModernIcon; $0)
 	C_LONGINT(Fnd_Tlbr_ModernIcon; $1)
+	
+	C_TEXT(Fnd_Tlbr_IconStem; $0; $1)
 	
 	C_LONGINT(Fnd_Tlbr_Object_Draw; $1; $3; $4; $5; $6)
 	C_TEXT(Fnd_Tlbr_Object_Draw; $2)

@@ -87,13 +87,21 @@ Built, but not yet tried on screen, and the installer does not offer it yet.
 * **To adopt the modern one, swap the names of two host forms**, `Fnd_Tlbr_Toolbar` and
   `Fnd_Tlbr_ToolbarModern`. Forms that inherit the toolbar need no edit. Say how to do
   the swap safely: whether 4D's Explorer rewrites `inheritedForm` on a rename is untested.
-* **The host needs the `Resources/Foundation/Toolbar` folder**, which holds the icons.
-* **`Fnd_Tlbr_Appearance` sets the look**, once, at startup: `"Strip"` (Auto, Lighter,
-  Darker, Clear), `"Buttons"` (Plain, Round) and `"Colour"` (Single, Tinted).
-* **Only twelve icons have been redrawn**, the Bold and Card groups. The rest show the
-  classic picture. A host's own icon goes in `Resources/Foundation/Toolbar/<name>.png`:
-  four frames, top to bottom, normal, clicked, rollover and disabled, with optional
-  `@2x`, `_dark` and `@2x_dark` files.
+* **Two icon sets ship inside Foundation**, Lucide (the default) and Phosphor, covering
+  every classic `Fnd_Bttn_` name, plus Fess. They work as they are, but are sharpest
+  and follow dark mode only when copied into the host: `Fnd_Dev_ToolbarIcons` copies a
+  set, or chosen icons, to `Resources/Foundation/Toolbar/<set>/`.
+* **`Fnd_Tlbr_Appearance` sets the look**, once, at startup, with constants:
+  `Fnd_Tlbr_Background` (Auto, Lighter, Darker, Clear), `Fnd_Tlbr_Buttons` (Plain,
+  Round), `Fnd_Tlbr_Colour` (Single, Tinted) and `Fnd_Tlbr_Icons` (Lucide, Phosphor).
+* **A Foundation icon is looked for in this order:** a modern picture of the same name
+  in the alternative picture folder (`Fnd_Bttn_AlternativePicturePath`, when it is
+  inside the host's Resources folder), the host's copy of the set, Foundation's copy,
+  then the classic picture. Icons of the host's own, such as 4Vet's, keep their classic
+  pictures until modern ones are added. A modern picture is four frames, top to bottom,
+  normal, clicked, rollover and disabled, with optional `@2x`, `_dark` and `@2x_dark`
+  files. A host icon not named `Fnd_Bttn_` goes in `Resources/Foundation/Toolbar/<name>.png`.
+* **About box:** Lucide and Phosphor are credited; each set's licence ships with it.
 
 Drained into `UPGRADING.md` for 6.0.0-beta.4 on 2026-11-22, the FND-103 item into the
 6.0.0-rc.1 section on 2026-11-23, the fixes of 24 to 26 November at the rc.1 Prepare on

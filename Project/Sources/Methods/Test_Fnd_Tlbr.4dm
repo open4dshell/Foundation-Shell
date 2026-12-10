@@ -188,6 +188,30 @@ $result_t:=Fnd_Tlbr_Appearance("Buttons"; "Round")
 Fnd_Test_Assert($result_t="Round"; "the buttons should be Round but are "+$result_t)
 $result_t:=Fnd_Tlbr_Appearance("Buttons"; $name_t)
 
+$name_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons)
+Fnd_Test_Assert(($name_t="Lucide") | ($name_t="Phosphor"); "the icon set should be Lucide or Phosphor but is "+$name_t)
+$result_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons; Fnd_Tlbr_IconsPhosphor)
+Fnd_Test_Assert($result_t="Phosphor"; "the icon set should be Phosphor but is "+$result_t)
+$result_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons; $name_t)
+
+//MARK:- Fnd_Tlbr_IconStem
+
+For each ($name_t; New collection("Fess"; "Fnd_Bttn_Fess"; "Fnd_Bttn_24_Fess"; "Fnd_Bttn_16_Fess@2x"; "Fnd_Bttn_Round_Fess_dark"; "Fnd_Bttn_24_Fess@2x_dark"))
+	$result_t:=Fnd_Tlbr_IconStem($name_t)
+	Fnd_Test_Assert(Compare strings($result_t; "fess"; sk char codes)=0; $name_t+" should give fess but gives "+$result_t)
+End for each 
+$result_t:=Fnd_Tlbr_IconStem("Fnd_Bttn_24_DocMag")
+Fnd_Test_Assert(Compare strings($result_t; "docmag"; sk char codes)=0; "Fnd_Bttn_24_DocMag should give docmag but gives "+$result_t)
+
+//MARK:- the icon sets inside Foundation
+
+For each ($name_t; New collection("Lucide"; "Phosphor"))
+	$count_i:=Folder("/RESOURCES/Foundation/Toolbar/"+$name_t+"/Tinted").files().length
+	Fnd_Test_Assert($count_i=Folder("/RESOURCES/Foundation/Toolbar/"+$name_t+"/Single").files().length; $name_t+" should have as many Tinted pictures as Single ones")
+	Fnd_Test_Assert(File("/RESOURCES/Foundation/Toolbar/"+$name_t+"/Single/Fnd_Bttn_24_Fess@2x_dark.png").exists; $name_t+" should have Fess")
+	Fnd_Test_Assert(File("/RESOURCES/Foundation/Toolbar/"+$name_t+"/LICENSE.txt").exists; $name_t+" should ship its licence")
+End for each 
+
 //MARK:- leave the process as it was found
 
 Fnd_Tlbr_Clear

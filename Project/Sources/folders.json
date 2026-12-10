@@ -167,6 +167,7 @@
 			"Fnd_Dev_SanityCheck",
 			"Fnd_Dev_SchedStart",
 			"Fnd_Dev_SchedStop",
+			"Fnd_Dev_ToolbarIcons",
 			"Fnd_Dev_WriteClassDocumentation",
 			"Fnd_Dev_WriteDocumentation"
 		],
@@ -1278,6 +1279,7 @@
 			"Fnd_Tlbr_Divider_GetPicture",
 			"Fnd_Tlbr_FormMethod",
 			"Fnd_Tlbr_Info",
+			"Fnd_Tlbr_IconStem",
 			"Fnd_Tlbr_Init",
 			"Fnd_Tlbr_ModernButtons",
 			"Fnd_Tlbr_ModernIcon",

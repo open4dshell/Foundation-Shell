@@ -57,6 +57,8 @@ Date Entry component by Tom Dillon<br/>
 Dictionary module by Rob Laveaux<br/>
 Text comparison from Dani Beaubien's<br/>
 CodeAnalysis, after Matthias Hertel<br/>
+Toolbar icons from Lucide (ISC License)<br/>
+and Phosphor Icons (MIT License)<br/>
 Developed with DevSync and DevQuickOpen,<br/>
 also by Cannon Smith<br/>
 <br/>

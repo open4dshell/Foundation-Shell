@@ -57,6 +57,8 @@ Composant Date Entry de Tom Dillon<br/>
 Module Dictionary de Rob Laveaux<br/>
 Comparaison de textes tirée de CodeAnalysis<br/>
 de Dani Beaubien, d'après Matthias Hertel<br/>
+Icônes de barre d'outils Lucide (licence ISC)<br/>
+et Phosphor Icons (licence MIT)<br/>
 Développé avec DevSync et DevQuickOpen,<br/>
 également de Cannon Smith<br/>
 <br/>

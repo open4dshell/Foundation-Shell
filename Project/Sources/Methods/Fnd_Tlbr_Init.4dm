@@ -42,7 +42,7 @@ var $emptyPicture_pic : Picture
 If ((Storage.Fnd.Tlbr=Null) || (Not(Bool(Storage.Fnd.Tlbr.Initialized))))  // So we only do this once per session.
 	Use (Storage.Fnd)
 		If (Storage.Fnd.Tlbr=Null)
-			Storage.Fnd.Tlbr:=New shared object("maxObjects"; 20; "background"; "Auto"; "buttons"; "Plain"; "colour"; "Single")  // maxObjects should match the available form objects.
+			Storage.Fnd.Tlbr:=New shared object("maxObjects"; 20; "background"; "Auto"; "buttons"; "Plain"; "colour"; "Single"; "icons"; "Lucide")  // maxObjects should match the available form objects.
 		End if 
 		Use (Storage.Fnd.Tlbr)
 			$firstTime_b:=Not(Bool(Storage.Fnd.Tlbr.Initialized))  // Re-tested inside the lock, in case two processes arrive together.

@@ -4,8 +4,14 @@
 
 // Returns the icon of a modern toolbar button, as OBJECT SET FORMAT wants it, or an
 //   empty string if the button has no icon.
-// Modern icons are four-frame pictures in the host's Resources/Foundation/Toolbar
-//   folder. An icon with no picture there is shown as the classic toolbar draws it.
+// Modern icons are four-frame pictures. For a Foundation icon the first of these is used:
+//   the host's own picture in its alternative picture folder (Fnd_Bttn_AlternativePicturePath),
+//     when that folder is inside the host's Resources folder
+//   the host's copy of the icon set, in Resources/Foundation/Toolbar/<set>/<colour>/
+//   Foundation's own copy of the set, which cannot change with dark mode while the form is open
+//   the classic picture, as the classic toolbar draws it
+// The developer's own icon comes from the host's Resources/Foundation/Toolbar folder, or
+//   is drawn as the classic toolbar draws it.
 
 // Access: Private
 
@@ -16,12 +22,14 @@
 //   $icon_t : Text : The picture part of the display format
 
 // Created by Wayne Stewart (Claude) (2026-12-09)
+// Wayne Stewart (Claude), 2026-12-11 - icon sets, the alternative picture folder and Foundation's own copy
 // ----------------------------------------------------
 
 #DECLARE($objectNumber_i : Integer)->$icon_t : Text
 
-var $name_t; $path_t; $size_t : Text
+var $name_t; $size_t; $file_t; $set_t; $alt_t; $resources_t; $variant_t : Text
 var $normal_pic; $clicked_pic; $disabled_pic; $frames_pic : Picture
+var $source_f : 4D.File
 
 $name_t:=String(Fnd.Tlbr.IconNames_c[$objectNumber_i-1])
 
@@ -34,29 +42,55 @@ If ($name_t#"")
 			$name_t:=Substring($name_t; 4)
 		End if 
 		
-		$path_t:="Foundation/Toolbar/"+Fnd_Tlbr_Appearance("Colour")+"/Fnd_Bttn_"
-		If ((Fnd_Tlbr_Appearance("Buttons")="Round") & ($size_t="24_"))
-			$path_t:=$path_t+"Round_"+$name_t+".png"
+		If ((Fnd_Tlbr_Appearance(Fnd_Tlbr_Buttons)="Round") & ($size_t="24_"))
+			$file_t:="Fnd_Bttn_Round_"+$name_t+".png"
 		Else 
-			$path_t:=$path_t+$size_t+$name_t+".png"
+			$file_t:="Fnd_Bttn_"+$size_t+$name_t+".png"
 		End if 
-		$name_t:="Fnd_Bttn_"+$size_t+$name_t
+		$set_t:="Foundation/Toolbar/"+Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons)+"/"+Fnd_Tlbr_Appearance(Fnd_Tlbr_Colour)+"/"
+		$name_t:="Fnd_Bttn_"+$size_t+$name_t  // The classic picture's name
+		
+		// A file: path is relative to the host's Resources folder, so an alternative folder elsewhere is not used
+		$alt_t:=Fnd_Bttn_AlternativePicturePath
+		$resources_t:=Get 4D folder(Current resources folder; *)
+		If (($alt_t#"") & (Position($resources_t; $alt_t)=1))
+			If (File($alt_t+$file_t; fk platform path).exists)
+				$icon_t:="file:"+Replace string(Substring($alt_t; Length($resources_t)+1); Folder separator; "/")+$file_t
+			End if 
+		End if 
+		
+		If ($icon_t="")
+			If (File("/RESOURCES/"+$set_t+$file_t; *).exists)
+				$icon_t:="file:"+$set_t+$file_t  // By path, so 4D finds the @2x and _dark files itself
+			End if 
+		End if 
+		
+		If ($icon_t="")  // Foundation's copy is out of reach of a file: path, so it is loaded at double resolution
+			$variant_t:=Replace string($file_t; ".png"; "@2x"+Choose(FORM Get color scheme="dark"; "_dark"; "")+".png")
+			$source_f:=File("/RESOURCES/"+$set_t+$variant_t)
+			If ($source_f.exists)
+				BLOB TO PICTURE($source_f.getContent(); $frames_pic; ".png")
+			End if 
+		End if 
 		
 	Else   // The developer's own
-		$path_t:="Foundation/Toolbar/"+$name_t+".png"
+		$file_t:="Foundation/Toolbar/"+$name_t+".png"
+		If (File("/RESOURCES/"+$file_t; *).exists)
+			$icon_t:="file:"+$file_t
+		End if 
 	End if 
 	
-	If (File("/RESOURCES/"+$path_t; *).exists)
-		$icon_t:="file:"+$path_t  // By path, so 4D finds the @2x and _dark files itself
-		
-	Else 
+	If (($icon_t="") & (Picture size($frames_pic)=0))
 		$normal_pic:=Fnd_Bttn_GetIcon($name_t)
 		If (Picture size($normal_pic)>0)
 			$clicked_pic:=Fnd_Bttn_GetIcon($name_t; "selected")
 			$disabled_pic:=Fnd_Bttn_GetIcon($name_t; "disabled")
 			$frames_pic:=$normal_pic/$clicked_pic/$normal_pic/$disabled_pic  // Normal, clicked, rollover, disabled
-			EXECUTE METHOD("Fnd_Host_Tlbr_SetBtnPict"; *; $objectNumber_i; $frames_pic)
-			$icon_t:="Fnd_Tlbr_ButtonImage"+String($objectNumber_i)+"_pic"
 		End if 
+	End if 
+	
+	If (($icon_t="") & (Picture size($frames_pic)>0))
+		EXECUTE METHOD("Fnd_Host_Tlbr_SetBtnPict"; *; $objectNumber_i; $frames_pic)
+		$icon_t:="Fnd_Tlbr_ButtonImage"+String($objectNumber_i)+"_pic"
 	End if 
 End if 

@@ -45,7 +45,7 @@
         </trans-unit>
       </group>
       <group d4:groupName="3DDF3F6A11FA4952A07A7F7D2427E28C" restype="x-4DK#">
-        <trans-unit d4:value="20261210b:S" id="k_1">
+        <trans-unit d4:value="20261211:S" id="k_1">
           <source>Fnd_LastConstantUpdate</source>
         </trans-unit>
       </group>
@@ -452,6 +452,15 @@
         </trans-unit>
         <trans-unit d4:value="Small2:S" id="k_128">
           <source>Fnd_Tlbr_StyleSmall2</source>
+        </trans-unit>
+        <trans-unit d4:value="icons:S" id="k_129">
+          <source>Fnd_Tlbr_Icons</source>
+        </trans-unit>
+        <trans-unit d4:value="Lucide:S" id="k_130">
+          <source>Fnd_Tlbr_IconsLucide</source>
+        </trans-unit>
+        <trans-unit d4:value="Phosphor:S" id="k_131">
+          <source>Fnd_Tlbr_IconsPhosphor</source>
         </trans-unit>
       </group>
     </body>

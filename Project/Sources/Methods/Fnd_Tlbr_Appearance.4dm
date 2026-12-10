@@ -10,9 +10,12 @@
 //   Fnd_Tlbr_Buttons     Fnd_Tlbr_ButtonsPlain or Fnd_Tlbr_ButtonsRound
 //   Fnd_Tlbr_Colour      Fnd_Tlbr_ColourSingle or Fnd_Tlbr_ColourTinted
 //                        (Fnd_Tlbr_Color is the same setting)
+//   Fnd_Tlbr_Icons       Fnd_Tlbr_IconsLucide or Fnd_Tlbr_IconsPhosphor
 // The background is the band behind the buttons. Auto makes it darker than the
 //   window in light mode and lighter in dark mode.
 // The small toolbar styles always have plain buttons.
+// The icon set is Lucide unless set otherwise. Fnd_Dev_ToolbarIcons copies a set into
+//   the host, where 4D picks the sharp and dark-mode pictures itself.
 
 // Access: Shared
 
@@ -25,6 +28,7 @@
 
 // Created by Wayne Stewart (Claude) (2026-12-09)
 // Wayne Stewart (Claude), 2026-12-10 - the Strip setting is now Background; constants
+// Wayne Stewart (Claude), 2026-12-11 - Icons setting: Lucide or Phosphor
 // ----------------------------------------------------
 
 #DECLARE($setting_t : Text; $value_t : Text) : Text
@@ -40,6 +44,7 @@ $choices_o:=New object
 $choices_o.background:=New collection("Auto"; "Lighter"; "Darker"; "Clear")
 $choices_o.buttons:=New collection("Plain"; "Round")
 $choices_o.colour:=New collection("Single"; "Tinted")
+$choices_o.icons:=New collection("Lucide"; "Phosphor")
 
 If ($choices_o[$setting_t]=Null)
 	Fnd_Gen_BugAlert(Current method name; "Unrecognised setting: "+$setting_t)

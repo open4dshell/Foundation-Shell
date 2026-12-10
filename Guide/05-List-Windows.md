@@ -287,7 +287,8 @@ the system's order.
 
 For anything the declared fields cannot express, `Fnd_Hook_Out_Search` is called first
 and may return an entity selection to display; returning Null falls back to the
-declared fields.
+declared fields. It is called with empty text too, when the box is cleared, so a
+table with its own filter can keep it; Null then shows every record.
 
 ## Working with the list from your code
 

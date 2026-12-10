@@ -5,7 +5,7 @@
 //   declared by Fnd_Hook_Out_SearchFields are searched.
 
 // Return an entity selection to display it, or Null to let Foundation search the declared fields.
-//   The search covers the whole table; empty text never reaches this method. Fnd_Out_SearchDate reads
+//   The search covers the whole table. Empty text (a cleared box) arrives too: return Null to show every record. Fnd_Out_SearchDate reads
 //   the text as a date, returning !00-00-00! when it is not one.
 
 // Access: Shared

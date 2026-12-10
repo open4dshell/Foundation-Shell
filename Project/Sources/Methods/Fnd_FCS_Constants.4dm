@@ -18,6 +18,7 @@
 // Based on Cannon Smith's Constant routines
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
 // Wayne Stewart, 2026-12-10 - Fnd_Out_SpareWidth and its values; Foundation Toolbar group
+// Wayne Stewart, 2026-12-11 - Fnd_Tlbr_Icons and its values
 // ----------------------------------------------------
 
 #DECLARE($autoRestart_b : Boolean)
@@ -25,7 +26,7 @@
 var $lastConstantUpdate_t : Text
 
 // Bump this whenever a constant below is added, removed or changed.
-$lastConstantUpdate_t:="20261210b"
+$lastConstantUpdate_t:="20261211"
 
 If (False)
 	Fnd_FCS_Constants
@@ -204,6 +205,9 @@ If ($lastConstantUpdate_t#Fnd_LastConstantUpdate)
 	Constants_AddString("Fnd_Tlbr_Color"; "colour")
 	Constants_AddString("Fnd_Tlbr_ColourSingle"; "Single")
 	Constants_AddString("Fnd_Tlbr_ColourTinted"; "Tinted")
+	Constants_AddString("Fnd_Tlbr_Icons"; "icons")
+	Constants_AddString("Fnd_Tlbr_IconsLucide"; "Lucide")
+	Constants_AddString("Fnd_Tlbr_IconsPhosphor"; "Phosphor")
 	// Fnd_Tlbr_Style
 	Constants_AddString("Fnd_Tlbr_StyleLarge"; "Large")
 	Constants_AddString("Fnd_Tlbr_StylePrefs"; "Prefs")

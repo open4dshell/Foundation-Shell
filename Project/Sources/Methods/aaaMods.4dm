@@ -57,6 +57,17 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 11 December
+				
+			: ($ModDate_d=!2026-12-11!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Out_SearchRun  // A cleared search box goes to Fnd_Hook_Out_Search too, so a host filter survives it
+				Fnd_Gen_HookTemplate  // Fnd_Hook_Out_Search template: empty text now arrives
+				Fnd_Tlbr_ModernIcon  // Icon sets; the alternative picture folder first; Foundation's own copy before the classic picture
+				Fnd_Tlbr_Appearance  // Icons setting: Lucide or Phosphor
+				Fnd_Tlbr_IconStem  // New: the bare name of a toolbar icon
+				Fnd_Dev_ToolbarIcons  // New: copies an icon set, or chosen icons, into the host
+				Fnd_FCS_Constants  // Fnd_Tlbr_Icons and its values
+				
 				//MARK: 10 December
 
 			: ($ModDate_d=!2026-12-10!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")

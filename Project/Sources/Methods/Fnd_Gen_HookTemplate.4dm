@@ -577,7 +577,7 @@ Case of
 		$lines_c.push("//   declared by Fnd_Hook_Out_SearchFields are searched.")
 		$lines_c.push("")
 		$lines_c.push("// Return an entity selection to display it, or Null to let Foundation search the declared fields.")
-		$lines_c.push("//   The search covers the whole table; empty text never reaches this method. Fnd_Out_SearchDate reads")
+		$lines_c.push("//   The search covers the whole table. Empty text (a cleared box) arrives too: return Null to show every record. Fnd_Out_SearchDate reads")
 		$lines_c.push("//   the text as a date, returning !00-00-00! when it is not one.")
 		$lines_c.push("")
 		$lines_c.push("// Access: Shared")
