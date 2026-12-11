@@ -1,6 +1,7 @@
 # Foundation — release process
 
-Written 2026-08-11 for FND-5. **This document is the source of truth.** If a
+Written 2026-08-11 for FND-5; brought up to date for the public repository on
+2026-12-12. **This document is the source of truth.** If a
 script, a workflow or a 4D method disagrees with it, the document is right and
 the code should be fixed. That convention is borrowed from the Native Object
 Tools release system, which this is a simplified relative of.
@@ -27,7 +28,7 @@ letter someone typed.
 bare semantic version with no prefix:
 
 ```json
-"CFBundleShortVersionString": "6.0.0-beta.1"
+"CFBundleShortVersionString": "6.1.0-beta.1"
 ```
 
 `__BuildComponent` runs `Fnd_FCS_BuildComponent` in a process of its own and shows
@@ -75,40 +76,36 @@ otherwise. Run it before tagging.
 
 ## Remotes
 
-Until 1 December 2026 development happens in a private repository with the
-full history, and each beta is a **snapshot** of one tagged commit exported by
-`Release/Scripts/stage.sh` into the public repository `open4dshell/Foundation-Shell`,
-with `.staged-from` recording the source commit. From 1 December the public
-repository is the development repository, from a fresh checkout, and the private
-one becomes a read-only archive. Commit hashes quoted in these notes before that
-date refer to the private history and are meaningless in the public repository;
-refer to **tags** (`v6.0.0-beta.1`), which exist in both.
+From 1 December 2026 the public repository `open4dshell/Foundation-Shell` is the
+development repository, and its one remote, `origin`, is the only place a release is
+pushed. Everything before 6.0.0 lives in the private history, now a read-only archive.
+Commit hashes quoted in these notes before 6.0.0 refer to that history and mean
+nothing here; refer to **tags** (`v6.0.0-beta.1`), which exist in both.
+
+`Release/Scripts/stage.sh` and `exclusions.md` made the public snapshot from the
+private repository up to 6.0.0. A release no longer needs them: the tag is made in
+this repository and built from it directly.
 
 ## Naming and tagging
 
-Semantic versioning. Beta drops are `6.0.0-beta.1`, `-beta.2` and so on; 1
-December 2026 ships `6.0.0`; fixes are `6.0.1`.
+Semantic versioning. A minor release is preceded by betas: `6.1.0-beta.1`,
+`-beta.2` and so on, optionally `6.1.0-rc.1`, then `6.1.0`. Fixes to a release are
+`6.1.1`.
 
-**One annotated tag per release**, `v<version>` (for example `v6.0.0-beta.1`),
-pushed to both remotes. Every release ships **four** notarised DMGs from that one
-commit, all carrying the same version: `20L`, `20R`, `21L`, `21R`.
+**One annotated tag per release**, `v<version>` (for example `v6.1.0-beta.1`),
+pushed to `origin`. Every release ships **four** notarised DMGs, and a ZIP of each,
+from that one commit, all carrying the same version: `20L`, `20R`, `21L`, `21R`.
 
-Every target is built from the tagged commit with that target's 4D. Since beta.3
-that is done **headless, from a `git archive` of the tag**, by
-`Release/Scripts/build-headless.sh` (see step 5): nothing is opened in the f6
-working tree, so the tree is not rewritten and 4D sessions holding f6 or FPS are
-left alone. Building by opening f6 in each 4D in turn still works and is described
-after it; it rewrites tracked files, so the tree is restored to the tag afterwards
-and that churn is never committed.
-`Release/Scripts/stage.sh` is only the `Foundation-Shell` snapshot export; what it
-removes is listed, with reasons, in `exclusions.md`. Pointed at an empty folder it
-writes a fresh export; pointed at the existing `Foundation-Shell` checkout (clean,
-on `main`) it refreshes that checkout in place and leaves the changes staged, so a
-further beta is: tag in `f6`, `stage.sh v<version> ../Foundation-Shell`, commit
-`Foundation <version>`, tag, push. `stage-fps.sh` does the same for FPS, whose publish checkout is `../Foundation-Product-Sales`.
+Every target is built from the tagged commit with that target's 4D, **headless,
+from a `git archive` of the tag**, by `Release/Scripts/build-headless.sh` (see
+step 6). Nothing is opened in the working tree, so it is not rewritten and 4D
+sessions holding this project or a host are left alone. Building by opening the
+project in each 4D in turn still works and is described after it; it rewrites
+tracked files, so the tree is restored to the tag afterwards and that churn is
+never committed.
 
 The older `release/foundation-20/…` and `release/foundation-21/…` tags, and
-`20-LTS.0`, stay as history. They are not extended.
+`20-LTS.0`, stay as history in the private archive. They are not extended.
 
 ## Signing takes as long as it takes
 
@@ -150,20 +147,36 @@ and the log disproved it. On 2026-08-13 the host was macOS 27.0 seed build
 not involved at all.
 
 A build stopped at the signing stage also leaves the documentation half
-regenerated — see step 7.
+regenerated — see step 6, the fourth item of the route by hand.
 
 ## The procedure, by hand
 
 The beta is built by hand. The tag-driven runner (below) follows it.
 
-1. **Working tree clean.** `git status --porcelain` must be empty.
-2. **Set the version** in `Resources/InfoPlist.json` and commit. Drain
-   `NOTES-PENDING.md` into `UPGRADING.md` and write the `releases.md` entry's
-   unchanged parts now; commit.
-3. **Tag**: `git tag -a v<version> -m "Foundation <version>"` on that commit.
+1. **On `main`, working tree clean.** Every branch meant for the release is merged
+   and `git status --porcelain` is empty.
+2. **Prepare.** Run the steps that must happen at every release, and commit what
+   they change:
+   * `Release/Scripts/build-hostforms.sh`, which rebuilds `HostForms.zip` and
+     maintains `HostFormHashes.json`.
+   * `Release/Scripts/build-hooktemplates.py <version>`, which records the hook
+     templates under this release in `HookTemplates.json`; `Test_Fnd_Gen_Hook`
+     fails if it is skipped after a template changed.
+   * A `<version>` entry, newest first, in `Resources/Fnd_Shell_Installer/changes.json`:
+     a few host-facing sentences, English only. An entry whose `version` does not
+     match the release is left off the installer page.
+   * Each module's `_Info("version")`, raised only where the module changed
+     substantially (see *Where the version lives*).
+   * `Fnd_FCS_WriteDocumentation` for every changed header, so
+     `Documentation/Methods` matches the code.
+3. **Set the version** in `Resources/InfoPlist.json`. Drain `NOTES-PENDING.md`
+   into a new `<version>` section of `UPGRADING.md` (an item leaves the pending list
+   only when it has landed there), and write the `releases.md` entry's unchanged
+   parts now. Commit.
+4. **Tag**: `git tag -a v<version> -m "Foundation <version>"` on that commit.
    Do not push it until the builds have succeeded.
-4. **Check the build settings**: `Release/Scripts/check-buildsettings.sh`.
-5. **Build the four targets, headless:**
+5. **Check the build settings**: `Release/Scripts/check-buildsettings.sh`.
+6. **Build the four targets, headless:**
 
    ```
    Release/Scripts/build-headless.sh v<version> --test
@@ -177,12 +190,12 @@ The beta is built by hand. The tag-driven runner (below) follows it.
    build fewer (`… 20L 21R`); `--no-install` leaves `Builds/Components` alone.
    A headless run always fails three `Test_Fnd_Wnd` window checks and stops
    `Test_Fnd_Nav` on `Storage.font`; anything else is a real failure. Then go to
-   step 5.5 to package. The script's header lists what else to expect.
+   step 6.5 to package. The script's header lists what else to expect.
 
    **Or, by hand, for each target** (20L, 20R, 21L, 21R), in that target's 4D.
    This is the route to use when the headless one fails and you need to see why.
    Before each build, HEAD is the release tag and `git status --porcelain` is empty.
-   1. Open `Project/Foundation 6.4DProject` in f6 with that target's 4D, making
+   1. Open `Project/Foundation 6.4DProject` in this checkout with that target's 4D, making
       sure no other 4D holds it. The declaration form is frozen at build time,
       so the holder decides it.
    2. Compile check: 0 errors. Warnings are not a gate.
@@ -193,7 +206,7 @@ The beta is built by hand. The tag-driven runner (below) follows it.
       between leaves the private-method Markdown deleted, and
       `Fnd_FCS_WriteDocumentation(""; True; False)` recovers it. The output is
       `Builds/Components/Foundation-<target>/`.
-   5. **Package** (step 5.5; after the targets you need are built, by either
+   5. **Package** (step 6.5; after the targets you need are built, by either
       route; it can run for all four at once):
       `Release/Scripts/package.sh <version> [--dry-run] [targets]`.
       It checks the component's signature and the version, then makes, signs,
@@ -219,53 +232,56 @@ The beta is built by hand. The tag-driven runner (below) follows it.
    (toggled per 4D version) and the `Documentation/Methods` passes. After the last
    build, `git restore .` returns the tree to the tag. That churn is never
    committed.
-6. **Push the tag** to both remotes, once all four builds exist.
-7. **Record** the release in `releases.md`: one entry, four artefacts, four
-   SHA-256s, the 4D build used for each, and anything unusual.
-8. **Write the upgrade notes** in `UPGRADING.md`. Written from the commit range,
-   while the reasoning is still recoverable. A release with nothing to say still
-   gets a section saying so. **Drain `NOTES-PENDING.md` first**: an item leaves
-   it only when it has landed in `UPGRADING.md`.
-9. **Restore the tree.** `git restore .` if not already done; none of the build churn is committed.
+7. **Record** the release in `releases.md`: one entry, four targets, the SHA-256 of
+   each DMG and ZIP (from `Foundation-<version>-checksums.txt`), the 4D build used
+   for each, and anything unusual. Commit it after the tag; the entry describes the
+   tagged commit, so it does not belong in it.
+8. **Restore the tree.** `git restore .` if a build by hand left churn; none of it
+   is committed.
+9. **Push** `main` and the tag to `origin`, once all four builds exist. Pushing is
+   public: only on the maintainer's word.
+10. **Publish.**
+    * Upload the DMGs, ZIPs and checksums file to the release's download folder,
+      and add the release to `foundation/download/releases.json` in the
+      `open4dshell.com` site repository (its `AGENTS.md` describes the page build
+      and the News item).
+    * Create the GitHub release from the tag. A beta or release candidate is a
+      **pre-release**, so it is never shown as Latest:
 
-Steps 1, 5.1, 5.2, 5.3, 7 and 8 are the ones that were missing.
+      ```
+      gh release create v<version> --prerelease --title "Foundation <version>" --notes-file <notes>
+      ```
+
+      The notes point to the download page, list the four targets with the 4D
+      each was built on, give the SHA-256s, and summarise the `UPGRADING.md`
+      section. A final release omits `--prerelease`.
+    * Announce it to testers. Public notices are for readers who have never
+      heard of Foundation: no module names, which stay in the release notes.
 
 ## The FPS demo
 
-Foundation Product Sales (FPS) is the demo database and ships as **its own
-repository**, `open4dshell/Foundation-Product-Sales`, not in `Foundation-Shell`
-(`exclusions.md` strips `FPS/`). `f6/FPS` stays the development and test host.
-The repository's publish checkout is on the volume, on `main`; nothing is
-written to it except by this script.
-
-Refresh it from the release commit:
-
-```
-Release/Scripts/stage-fps.sh v<version> <fps-checkout>
-```
+Foundation Product Sales (FPS) is the demo database and has **its own
+repository**, `open4dshell/Foundation-Product-Sales`, developed directly in its
+own checkout. During development its `Components/` folder points at this
+repository, so FPS always runs the Foundation being worked on; that link is not
+committed.
 
 FPS ships **without Foundation** (ruled 2026-12-01): the developer downloads the
 component for their 4D and puts it in `Components/`, as the FPS README and
 `Components/Where is Foundation.txt` say. The checkout's `.gitignore` keeps
 `**/Foundation.4dbase/*` out of the repository.
 
-The script refuses unless `<fps-checkout>` is a clean git repository on `main`.
-It replaces everything except `.git`, `.gitignore` and `.gitattributes` with
-`git archive <commit>:FPS`, removes what `fps-exclusions.md` lists (reasons are
-there), restores the checkout's tracked `Components/` (the note), and stages the
-result. A `Foundation.4dbase` you had placed in the checkout to try it is
-deleted with everything else. It does not commit or push: read
-`git status --short`, commit with the suggested message, and push by hand. Its
-optional third argument, a built component folder, bundles that component and
-is not used. The `Hide …` component folders are untracked in `f6` and are not
-exported.
+At a release, tag the FPS commit that was tested with it, with the same
+`v<version>`, and push it with the Foundation tag. `Release/Scripts/stage-fps.sh`
+and `fps-exclusions.md`, which exported FPS from the private repository up to
+6.0.0, are no longer used.
 
 ## What the runner changes, and what it does not
 
 The iMac Pro running a self-hosted GitHub Actions runner removes step 1
 entirely: CI checks out a tag, so **the tree is clean by construction** and a
 dirty-tree guard becomes unnecessary rather than merely automated. It also fixes
-step 4, since nothing else is running there.
+step 5, since nothing else is running there.
 
 Everything else stays as written. The workflow should write a sentinel file per
 stage so a failure is attributable to a stage rather than to "the build broke",

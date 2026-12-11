@@ -4,7 +4,7 @@ Things a host developer will need to be told, noticed while building them.
 
 This is **ours**, not theirs. `UPGRADING.md` is host-facing and describes only
 what exists; this file holds items that are decided but unbuilt, or built but not
-yet written up. Step 11 of `README.md` drains this list into `UPGRADING.md` at
+yet written up. Step 3 of `README.md` drains this list into `UPGRADING.md` at
 release time, and an item leaves here only when it lands there.
 
 Add an item the moment you decide something a host will have to act on. The cost
@@ -88,7 +88,7 @@ table of the processes running, and every 3 seconds the windows or processes it 
 for. At the 30-second timeout it names every process left. The files accumulate (one per
 attempt) until the host deletes them.
 
-### A modern toolbar, as an alternative to the classic one (FND-97, branch `fnd-97`)
+### A modern toolbar, as an alternative to the classic one (FND-97)
 
 Tried on screen in the demo host on 20 LTS and 21 R5, on the Mac in light and dark mode,
 and on Windows.

@@ -2,8 +2,8 @@
 # build-headless.sh <tag-or-commit> [--test] [--no-install] [--keep] [targets...]
 #
 # Builds the Foundation component for each target from a git archive of the
-# commit, with that target's 4D running headless. Nothing is opened in the f6
-# working tree, so 4D sessions that have f6 or FPS open are left alone and the
+# commit, with that target's 4D running headless. Nothing is opened in the
+# working tree, so 4D sessions that have this project or FPS open are left alone and the
 # tree is not rewritten. This is how beta.3, beta.4 and rc.1 were built.
 #
 # Targets: 20L 20R 21L 21R (default: all four). For each one it
