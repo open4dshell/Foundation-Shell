@@ -77,6 +77,10 @@ Case of
 				Fnd_Gen_InstallerRun  // The stored classic and modern toolbars
 				Fnd_Gen_InstallHostForm  // Pictures in subfolders of the archive's Resources are copied too
 				Fnd_Gen_HostFileStates  // A modern Fnd_Tlbr_Toolbar is compared with Fnd_Tlbr_ToolbarModern
+				Fnd_Shell_ShutdownLog  // New: a stage of a quit and the processes running, to a log file in the host's Logs folder
+				Fnd_Shell_Quitter  // Logs each stage of a quit, and why it was cancelled
+				Fnd_Shell_QuitAllProcesses  // Logs the processes it waits for every 3 seconds, and those left at the timeout
+				Fnd_Wnd_CloseAllWindows  // During a quit, logs the windows it waits for every 3 seconds
 				
 				//MARK: 11 December
 				

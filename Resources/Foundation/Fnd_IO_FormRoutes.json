@@ -1,0 +1,242 @@
+﻿{
+	"routes": {
+		"0/___testform": "dialog",
+		"0/___testformlarge": "dialog",
+		"0/_demoform": "dialog",
+		"0/fnd_art_about": "dialog",
+		"0/fnd_art_startupdialog": "dialog",
+		"0/fnd_date_calendarpopup": "dialog",
+		"0/fnd_dev_onvalidate": "dialog",
+		"0/fnd_dlg_messagedialog": "dialog",
+		"0/fnd_dlg_osx_dialog": "dialog",
+		"0/fnd_find_dialog": "dialog",
+		"0/fnd_fontdiscovery": "dialog",
+		"0/fnd_incl_list": "dialog",
+		"0/fnd_io_inputform": "dialog",
+		"0/fnd_list_choicelist": "dialog",
+		"0/fnd_list_editone": "dialog",
+		"0/fnd_list_editor": "dialog",
+		"0/fnd_loc_editor": "dialog",
+		"0/fnd_nav_palette": "dialog",
+		"0/fnd_out_managelayouts": "dialog",
+		"0/fnd_out_search": "dialog",
+		"0/fnd_out_viewoptionslist": "dialog",
+		"0/fnd_pref_editor": "dialog",
+		"0/fnd_pswd_generator": "modify",
+		"0/fnd_rec_modformula": "dialog",
+		"0/fnd_rec_modify": "dialog",
+		"0/fnd_reg_demodialog": "dialog",
+		"0/fnd_reg_registerdialog": "dialog",
+		"0/fnd_shell_documentation": "dialog",
+		"0/fnd_shell_hookreview": "dialog",
+		"0/fnd_shell_installer": "dialog",
+		"0/fnd_sort_dialog": "dialog",
+		"0/fnd_sqno_editgroup": "dialog",
+		"0/fnd_sqno_editor": "dialog"
+	},
+	"forms": [
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "___TestForm",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "___TestFormLarge",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "_DemoForm",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Art_About",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Art_StartupDialog",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Date_CalendarPopup",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Dev_OnValidate",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Dlg_MessageDialog",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Dlg_OSX_Dialog",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Find_Dialog",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_FontDiscovery",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Incl_List",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_IO_InputForm",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_List_ChoiceList",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_List_EditOne",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_List_Editor",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Loc_Editor",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Nav_Palette",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Out_ManageLayouts",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Out_Search",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Out_ViewOptionsList",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Pref_Editor",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Pswd_Generator",
+			"route": "modify"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Rec_ModFormula",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Rec_Modify",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Reg_DemoDialog",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Reg_RegisterDialog",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Shell_Documentation",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Shell_HookReview",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Shell_Installer",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_Sort_Dialog",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_SqNo_EditGroup",
+			"route": "dialog"
+		},
+		{
+			"table": 0,
+			"tableName": "",
+			"form": "Fnd_SqNo_Editor",
+			"route": "dialog"
+		}
+	],
+	"methods": [
+		"Fnd_FCS_SanityEventMap",
+		"Fnd_IO_InputFormMethod",
+		"Fnd_Log_FormEventAsText"
+	]
+}

@@ -1828,6 +1828,9 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_Shell_QuitAllProcesses; $0)
 	
 	C_POINTER(Fnd_Shell_SelectTable; $0)
+
+	C_TEXT(Fnd_Shell_ShutdownLog; $1)
+	C_BOOLEAN(Fnd_Shell_ShutdownLog; $2)
 	
 	C_TEXT(Fnd_Shell_Storage; $0)
 	

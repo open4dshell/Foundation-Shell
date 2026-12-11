@@ -22,11 +22,12 @@
 // Created by Dave Batton on Sep 8, 2003
 // WBS 4 November 2024: Swap to var syntax for declarations
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-12 - during a quit, logs the windows it waits for
 // ----------------------------------------------------
 
 #DECLARE($wait_b : Boolean)->$completed_b : Boolean
 
-var $processNumber_i : Integer
+var $processNumber_i; $nextLog_i : Integer
 
 If (Count parameters=0)
 	$wait_b:=False
@@ -44,8 +45,13 @@ $processNumber_i:=New process("Fnd_Wnd_CloseAllWindows2"; Fnd_Gen_DefaultStackSi
 
 If ($wait_b)  // Wait for the new process to finish.
 	
-	Repeat 
+	$nextLog_i:=Tickcount+180
+	Repeat
 		DELAY PROCESS(Current process; 10)
+		If ((Tickcount>=$nextLog_i) & (Fnd_Gen_QuitNow))  // Every 3 seconds, so a stalled quit shows what it waits for
+			Fnd_Shell_ShutdownLog("Waiting for windows to close: "+Fnd_Wnd_Windows(New object("closeable"; True)).extract("title").join(", "))
+			$nextLog_i:=Tickcount+180
+		End if
 	Until (Not(Bool(Storage.Fnd.Wnd.closing)))
 	
 	If (Fnd_Wnd_Windows(New object("closeable"; True)).length#0)

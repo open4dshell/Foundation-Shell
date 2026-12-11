@@ -21,6 +21,7 @@
 // This command CANNOT be called from a component in v12.1 or less
 // Modified by: Walt Nelson (5/14/11) - v12.2 returns the SET MENU BAR to v11 behavior
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-12 - logs each stage of a quit to Fnd_Shell_ShutdownLog
 // ----------------------------------------------------
 
 var $quitIsOK_b : Boolean
@@ -32,29 +33,40 @@ Fnd_Shell_Init
 //    that haven't been initialized will cause problems.
 If (Bool(Storage.Fnd.Shell.running))
 	
+	Fnd_Shell_ShutdownLog("Quit requested"; True)
+
 	//First, close all windows that have requested a Close message.
 	// Pass True to wait for all of the windows to close.
 	If (Fnd_Wnd_CloseAllWindows(True))
-		
+		Fnd_Shell_ShutdownLog("Windows closed")
+
 		// If they all closed (nobody canceled the attempt) then tell all of the other processes to end.
 		If (Fnd_Shell_QuitAllProcesses)
-			
+			Fnd_Shell_ShutdownLog("Processes ended")
+
 			Fnd_Pref_SavePrefs  // Save the user's preferences.
-			
+
 			$quitIsOK_b:=True
 			If (Fnd_Shell_DoesMethodExist("Fnd_Hook_Shell_Quit")=1)
 				EXECUTE METHOD("Fnd_Hook_Shell_Quit"; $quitIsOK_b)
-			End if 
-			
+				Fnd_Shell_ShutdownLog("Fnd_Hook_Shell_Quit returned "+Choose($quitIsOK_b; "True"; "False: quit cancelled"))
+			End if
+
 			If ($quitIsOK_b)  // See if the developer will allow us to quit.
 				Fnd_Log_Shutdown  // Producers have finished; drain excluded log workers.
 				Use (Storage.Fnd.Shell)
 					Storage.Fnd.Shell.running:=False  // Checked below and by Fnd_Shell_Restart.
-				End use 
-			End if 
-		End if 
-	End if 
-End if 
+				End use
+			End if
+
+		Else
+			Fnd_Shell_ShutdownLog("Quit cancelled: a process did not end, or the quit was cancelled meanwhile")
+		End if
+
+	Else
+		Fnd_Shell_ShutdownLog("Quit cancelled: windows still open: "+Fnd_Wnd_Windows(New object("closeable"; True)).extract("title").join(", "))
+	End if
+End if
 
 Fnd_Gen_QuitNow(False)  // We're done trying to quit.
 
@@ -63,8 +75,12 @@ If (Not(Bool(Storage.Fnd.Shell.running)))
 	//   Application type constants, which are now 4D Local mode, 4D Volume desktop,
 	//   4D Desktop, 4D Remote mode, 4D Server and tool4d.
 	If ((Is compiled mode) | (Macintosh option down) | (Application type=4D Desktop))
+		If (String(Storage.Fnd.Shell.shutdownLog)#"")  // Not when the shell never ran
+			Fnd_Shell_ShutdownLog("QUIT 4D")
+		End if
 		QUIT 4D
 	Else 
+		Fnd_Shell_ShutdownLog("Foundation reset; interpreted, so no QUIT 4D")
 		Fnd_Gen_Reset  // So all of our variables will get re-initialized if we startup again.
 		
 		$4D_version_i:=Num(Application version)

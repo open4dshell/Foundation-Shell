@@ -19,12 +19,14 @@
 // Modified by Dave Batton on Mar 25, 2004
 //   Localized the alert message.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-12 - logs the processes it waits for, and those left at the timeout
 // ----------------------------------------------------
 
 #DECLARE()->$completed_b : Boolean
 
 var $done_b; $timeoutReached_b : Boolean
-var $timeout_i : Integer
+var $timeout_i; $nextLog_i : Integer
+var $waiting_c : Collection
 var $currentProcessName_t; $problemProcess_t : Text
 var $activity_o; $process_o : Object
 
@@ -34,9 +36,11 @@ If (Fnd_Gen_QuitNow)
 	$timeout_i:=Tickcount+(30*60)  // 30 second timout.
 	
 	$currentProcessName_t:=Current process name
-	Repeat 
+	$nextLog_i:=Tickcount+180
+	Repeat
 		$done_b:=True
-		
+		$waiting_c:=New collection
+
 		// Re-read each pass: processes disappear as they honour the request.
 		//   Only existing processes are listed and 4D's own carry a negative
 		//   type, which is what the state and origin guards used to establish.
@@ -53,17 +57,23 @@ If (Fnd_Gen_QuitNow)
 						POST OUTSIDE CALL($process_o.number)  // Ask it to call Fnd_Gen_QuitNow.
 						$done_b:=False  // Don't leave this loop yet.
 						$problemProcess_t:=$process_o.name  // In case something won't quit, we can tell on it.
-					End if 
-					
-				End if 
-				
-			End if 
-			
-		End for each 
+						$waiting_c.push($process_o.name)
+					End if
+
+				End if
+
+			End if
+
+		End for each
 		$timeoutReached_b:=(Tickcount>=$timeout_i)  // So we can check this twice with equal results.
+		If ((Not($done_b)) & (Tickcount>=$nextLog_i))  // Every 3 seconds, so a stalled quit shows what it waits for
+			Fnd_Shell_ShutdownLog("Waiting for processes to end: "+$waiting_c.join(", "))
+			$nextLog_i:=Tickcount+180
+		End if
 	Until (($done_b) | (Not(Fnd_Gen_QuitNow)) | ($timeoutReached_b))
-	
+
 	If ($timeoutReached_b)
+		Fnd_Shell_ShutdownLog("Timed out after 30 seconds; still running: "+$waiting_c.join(", "))
 		ALERT(Fnd_Loc_GetString("Fnd_Gen"; "QuitTimeoutMessage"))  // DB040325 - Localized.
 		$completed_b:=False
 		Fnd_Gen_CancelQuit

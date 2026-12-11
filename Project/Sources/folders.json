@@ -1120,6 +1120,7 @@
 			"Fnd_Shell_SelectTable",
 			"Fnd_Shell_Show4DSplashScreen",
 			"Fnd_Shell_ShowAll",
+			"Fnd_Shell_ShutdownLog",
 			"Fnd_Shell_Sort",
 			"Fnd_Shell_SpecialFunctions",
 			"Fnd_Shell_Storage",

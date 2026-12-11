@@ -79,6 +79,14 @@ colour, in the dark scheme.
 
 ## Built, not yet in UPGRADING
 
+### A shutdown log when a quit stalls (FND-134)
+
+Each quit attempt now writes `Fnd_Shell Shutdown (<date and time>).txt` to the host's Logs
+folder: each stage of the quit, a table of the processes running, and every 3 seconds the
+windows or processes it is still waiting for. At the 30-second timeout it names every process
+left. Nothing for the host to do; tell them where to look when a quit hangs, and that the
+files accumulate (one per attempt) until they delete them.
+
 ### A modern toolbar, as an alternative to the classic one (FND-97, branch `fnd-97`)
 
 Tried on screen in the demo host on 20 LTS and 21 R5, on the Mac in light and dark mode,
