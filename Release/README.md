@@ -180,7 +180,10 @@ The beta is built by hand. The tag-driven runner (below) follows it.
 3. **Set the version** in `Resources/InfoPlist.json`. Drain `NOTES-PENDING.md`
    into a new `<version>` section of `UPGRADING.md` (an item leaves the pending list
    only when it has landed there), and write the `releases.md` entry's unchanged
-   parts now. Commit.
+   parts now. Gather each item's **For users:** line into a new `<version>` section
+   of `USAGE-NOTES.md`, written for the people using a host application (no
+   Foundation, module or method names; mark items that depend on a developer's
+   choice *If your application…*); a release with none says so. Commit.
 4. **Tag**: `git tag -a v<version> -m "Foundation <version>"` on that commit.
    Do not push it until the builds have succeeded.
 5. **Check the build settings**: `Release/Scripts/check-buildsettings.sh`.
@@ -233,6 +236,9 @@ The beta is built by hand. The tag-driven runner (below) follows it.
       does it fall back to the scrubbed `Release/Templates/` copies, which need
       `Release/notary.local` (see `notary.local.example`) and the password in the
       keychain item `Foundation-Notary`.
+      `USAGE-NOTES.md` is not yet in the DMGs: until it is added by hand to the
+      DMG Canvas documents (beside `InstructionSheet/README.md`), attach it to
+      the GitHub release and link it from the download page.
    6. Quit 4D, then `git restore .` before the next target.
 
    Opening and building rewrite tracked files: `InfoPlist.json` and

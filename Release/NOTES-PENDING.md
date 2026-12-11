@@ -14,6 +14,10 @@ database.
 
 Keep each item short and say what the host developer must *do*.
 
+End each built item with a **For users:** line: what the people using a host
+application will notice, in their words, or `none`. Step 3 of `README.md` drains
+those lines into `USAGE-NOTES.md`, as the rest goes into `UPGRADING.md`.
+
 ---
 
 ## Decided, not yet built
@@ -85,6 +89,8 @@ Each released build carries a build number and commit (for example "build 72 (ab
 shows on the About box's Foundation tab, in the component's Get Info string, and is returned
 by `Fnd_Info("build")`. Nothing for the host to do.
 
+**For users:** none (the About box shows the build; nothing to explain).
+
 ### A shutdown log when a quit stalls (FND-134)
 
 The shutdown log is off by default. A host turns it on with `Fnd_Shell_ShutdownLogEnable(True)`,
@@ -93,6 +99,8 @@ for example in `Fnd_Hook_Shell_Startup`. Each quit attempt then writes
 table of the processes running, and every 3 seconds the windows or processes it is still waiting
 for. At the 30-second timeout it names every process left. The files accumulate (one per
 attempt) until the host deletes them.
+
+**For users:** none.
 
 ### A modern toolbar, as an alternative to the classic one (FND-97)
 
@@ -142,6 +150,31 @@ and on Windows.
   normal, clicked, rollover and disabled, with optional `@2x`, `_dark` and `@2x_dark`
   files. A host icon not named `Fnd_Bttn_` goes in `Resources/Foundation/Toolbar/<name>.png`.
 * **About box:** Lucide and Phosphor are credited; each set's licence ships with it.
+
+**For users:** in `USAGE-NOTES.md` 6.1.0-beta.1: Choosing the toolbar's look, A tidier View
+Options palette, New toolbar icons.
+
+### Fit Column Widths and spare width in lists (Fnd_Out, for 4Vet)
+
+* **Select > Fit Column Widths** (Cmd-Option-R), also a button on the View Options
+  Columns page, sizes each visible column to its title and the first three screens of
+  rows, at most two-fifths of the list; picture columns keep theirs. A host can call
+  `Fnd_Out_FitColumns({pages})`.
+* **New list setting, spare width** (`Fnd_Out_SpareWidth`, values `Fnd_Out_SpareNone`,
+  `Fnd_Out_SpareLast`, `Fnd_Out_SpareText`): where the width left over goes. Carried by
+  layouts, defaults and the palette; the default, none, is the 6.0 behaviour.
+* A saved width that overflows the list goes back to the declared width, and a user's
+  saved column order and widths are dropped when the developer's Standard columns have
+  changed.
+* `Fnd_Out_SearchRun` now passes a cleared search box to `Fnd_Hook_Out_Search` as well, so
+  a host filter survives clearing it. The hook template changed: rerun the hook review.
+
+Nothing to do unless you want the spare-width default or your own Fit command.
+
+**For users:** in `USAGE-NOTES.md` 6.1.0-beta.1: Fit Column Widths, Where the spare width
+goes, Column widths that no longer fit.
+
+### Other changes since 6.0.0
 
 Drained into `UPGRADING.md` for 6.0.0-beta.4 on 2026-11-22, the FND-103 item into the
 6.0.0-rc.1 section on 2026-11-23, the fixes of 24 to 26 November at the rc.1 Prepare on
@@ -216,6 +249,9 @@ section at the 6.0.0 Prepare on 2026-12-01. Since then:
 * **A preference could be replaced by its default at startup (Fixed).** A process that
   asked for a preference while another was still reading the preferences file could miss
   the value and store its default over it. Present in 6.0.0. 2026-12-08.
+
+**For users** (the items above): in `USAGE-NOTES.md` 6.1.0-beta.1, Fixes (the two
+preferences fixes); the rest, none.
 
 ## For the release, not for UPGRADING
 
