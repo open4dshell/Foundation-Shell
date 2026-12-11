@@ -1832,6 +1832,8 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Shell_ShutdownLog; $1)
 	C_BOOLEAN(Fnd_Shell_ShutdownLog; $2)
 	
+	C_BOOLEAN(Fnd_Shell_ShutdownLogEnable; $0; $1)
+	
 	C_TEXT(Fnd_Shell_Storage; $0)
 	
 	C_TEXT(Fnd_Shell_WriteComments; $1)

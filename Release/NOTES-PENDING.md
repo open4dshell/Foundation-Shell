@@ -81,11 +81,12 @@ colour, in the dark scheme.
 
 ### A shutdown log when a quit stalls (FND-134)
 
-Each quit attempt now writes `Fnd_Shell Shutdown (<date and time>).txt` to the host's Logs
-folder: each stage of the quit, a table of the processes running, and every 3 seconds the
-windows or processes it is still waiting for. At the 30-second timeout it names every process
-left. Nothing for the host to do; tell them where to look when a quit hangs, and that the
-files accumulate (one per attempt) until they delete them.
+The shutdown log is off by default. A host turns it on with `Fnd_Shell_ShutdownLogEnable(True)`,
+for example in `Fnd_Hook_Shell_Startup`. Each quit attempt then writes
+`Fnd_Shell Shutdown (<date and time>).txt` to the host's Logs folder: each stage of the quit, a
+table of the processes running, and every 3 seconds the windows or processes it is still waiting
+for. At the 30-second timeout it names every process left. The files accumulate (one per
+attempt) until the host deletes them.
 
 ### A modern toolbar, as an alternative to the classic one (FND-97, branch `fnd-97`)
 
