@@ -27,6 +27,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-09-15
+// Wayne Stewart (Claude), 2026-12-12 - shows the form again after a colour scheme change
 // ----------------------------------------------------
 
 var $windowRef_i : Integer
@@ -83,14 +84,18 @@ End if
 // The grid subform's On Load fires before the palette's own, and its Form is
 //   the object bound to the container (Form.grid), so that object must exist
 //   before DIALOG runs. Blocking DIALOG: this process exists for the palette.
-$formData_o:=New object("grid"; New object(\
-	"candidates"; New collection; \
-	"collapsed"; New object; \
-	"gridMap"; New object; \
-	"cloneNames"; New collection; \
-	"developerMode"; False))
 SHOW PROCESS(Current process)
-DIALOG($formName_t; $formData_o)
+// A colour scheme change cancels the form with Form.reopen set, and the form is
+//   shown again in the same window: 4D does not repaint an open form for it.
+Repeat 
+	$formData_o:=New object("grid"; New object(\
+		"candidates"; New collection; \
+		"collapsed"; New object; \
+		"gridMap"; New object; \
+		"cloneNames"; New collection; \
+		"developerMode"; False))
+	DIALOG($formName_t; $formData_o)
+Until (Not(Bool($formData_o.reopen)))
 
 // The window is still open here. Saved with its own reference: the
 //   process-window lookup in Fnd_Pref_SetWindow does not find a palette.

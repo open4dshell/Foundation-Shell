@@ -24,7 +24,7 @@ var $bytes_x : Blob
 var $record_o; $entry_o : Object
 var $changes_c : Collection
 var $holds_b; $recorded_b; $prefixed_b : Boolean
-var $failedBefore_i : Integer
+var $failedBefore_i; $formCount_i : Integer
 var $lastMessage_t : Text
 
 //MARK:- resolver default
@@ -55,9 +55,18 @@ $archive_o.root.folder("Forms").copyTo($scratch_folder)
 $archive_o.root.folder("Resources").copyTo($scratch_folder)
 
 $states_c:=Fnd_Gen_HostFileStates($scratch_folder.folder("Forms"); $scratch_folder.folder("Resources"))
-Fnd_Test_Assert($states_c.query("kind = :1"; "form").length=5; "the scratch host should hold 5 forms but the classifier listed "+String($states_c.query("kind = :1"; "form").length))
+$formCount_i:=$archive_o.root.folder("Forms").folders().length
+Fnd_Test_Assert($states_c.query("kind = :1"; "form").length=$formCount_i; "the scratch host should hold "+String($formCount_i)+" forms but the classifier listed "+String($states_c.query("kind = :1"; "form").length))
 Fnd_Test_Assert($states_c.query("kind = :1"; "picture").length>0; "the scratch host should hold pictures but the classifier listed none")
 Fnd_Test_Assert($states_c.query("state # :1"; "current").length=0; "an untouched host should be all current but "+String($states_c.query("state # :1"; "current").length)+" were not")
+
+// Fnd_Dev_ToolbarMode's two stored toolbars, and a Fnd_Tlbr_Toolbar switched to the modern one
+Fnd_Test_Assert(Fnd_Gen_HostFoldersMatch($scratch_folder.folder("Forms/Fnd_Tlbr_Toolbar"); $scratch_folder.folder("Forms/Fnd_Tlbr_ToolbarClassic")); "Fnd_Tlbr_Toolbar should ship as a copy of Fnd_Tlbr_ToolbarClassic")
+Fnd_Test_Assert(Not(Fnd_Gen_HostFoldersMatch($scratch_folder.folder("Forms/Fnd_Tlbr_Toolbar"); $scratch_folder.folder("Forms/Fnd_Tlbr_ToolbarModern"))); "the classic and modern toolbars should differ")
+$scratch_folder.folder("Forms/Fnd_Tlbr_Toolbar").delete(Delete with contents)
+$scratch_folder.folder("Forms/Fnd_Tlbr_ToolbarModern").copyTo($scratch_folder.folder("Forms"); "Fnd_Tlbr_Toolbar")
+$states_c:=Fnd_Gen_HostFileStates($scratch_folder.folder("Forms"); $scratch_folder.folder("Resources"))
+Fnd_Test_Assert($states_c.query("kind = :1 AND name = :2"; "form"; "Fnd_Tlbr_Toolbar")[0].state="current"; "a Fnd_Tlbr_Toolbar holding the modern toolbar should be current")
 
 $method_file:=$scratch_folder.file("Forms/Fnd_Out/method.4dm")
 $original_t:=$method_file.getText("UTF-8")
@@ -86,7 +95,7 @@ Fnd_Test_Assert($states_c.query("kind = :1 AND name # :2 AND state # :3"; "pictu
 $scratch_folder.folder("Forms/Fnd_IO_InputForm").delete(Delete with contents)
 $states_c:=Fnd_Gen_HostFileStates($scratch_folder.folder("Forms"); $scratch_folder.folder("Resources"))
 $forms_c:=$states_c.query("kind = :1"; "form").extract("name")
-Fnd_Test_Assert(($forms_c.length=4) && ($forms_c.indexOf("Fnd_IO_InputForm")<0); "a form absent from the host should not be listed but the forms were "+$forms_c.join(", "))
+Fnd_Test_Assert(($forms_c.length=($formCount_i-1)) && ($forms_c.indexOf("Fnd_IO_InputForm")<0); "a form absent from the host should not be listed but the forms were "+$forms_c.join(", "))
 
 // "superseded" needs a file of an earlier release, which the archive cannot provide, so it is
 //   not asserted here

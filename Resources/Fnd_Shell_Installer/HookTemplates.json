@@ -235,7 +235,13 @@
 	"Fnd_Hook_Out_Search": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0"
+			],
+			"hash": "ff29fd3d20c9678d94e1becf67e3d0fef660b9dfef6ca7694e917105a92590b6",
+			"text": "// ----------------------------------------------------\r// Project Method: Fnd_Hook_Out_Search ($table_ptr; $searchText_t) --> Object\r\r// Optional. Called when the user types in an output list's search box, before the fields\r//   declared by Fnd_Hook_Out_SearchFields are searched.\r\r// Return an entity selection to display it, or Null to let Foundation search the declared fields.\r//   The search covers the whole table. Empty text (a cleared box) arrives too: return Null to show every record. Fnd_Out_SearchDate reads\r//   the text as a date, returning !00-00-00! when it is not one.\r\r// Access: Shared\r\r// Parameters:\r//   $table_ptr : Pointer : The list's table\r//   $searchText_t : Text : The text typed by the user\r\r// Returns:\r//   $result_o : Object : An entity selection, or Null to use the declared fields\r\r// Created by Foundation on {{date}}.\r//   Foundation calls this hook. Put your code between the markers; the rest may be updated.\r//   Keep it shared: Foundation calls it from the component.\r// ----------------------------------------------------\r\r#DECLARE($table_ptr : Pointer; $searchText_t : Text)->$result_o : Object\r\r//MARK: Example code\r// See https://foundation.open4dshell.com/docs/out\r\r//var $date_d : Date\r//Case of \r//\t: ($table_ptr=(->[Invoices]))\r//\t\t$date_d:=Fnd_Out_SearchDate($searchText_t)\r//\t\tIf ($date_d#!00-00-00!)\r//\t\t\t$result_o:=ds.Invoices.query(\"InvoiceDate = :1\"; $date_d)\r//\t\tElse \r//\t\t\t$result_o:=ds.Invoices.query(\"contact.LastName = :1 or contact.FirstName = :1\"; $searchText_t+\"@\")\r//\t\tEnd if \r//End case \r\r$result_o:=Null  // Null = search the declared fields.\r\r//MARK:- Your code\r//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼\r\r\r\r//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲\r//MARK:- End of your code\r"
+		},
+		{
+			"releases": [
 				"6.0.0",
 				"6.0.0-rc.1"
 			],

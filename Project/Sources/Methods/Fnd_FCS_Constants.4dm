@@ -19,6 +19,7 @@
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
 // Wayne Stewart, 2026-12-10 - Fnd_Out_SpareWidth and its values; Foundation Toolbar group
 // Wayne Stewart, 2026-12-11 - Fnd_Tlbr_Icons and its values
+// Wayne Stewart, 2026-12-12 - Fnd_Out_ViewOptionsPanel and Fnd_Out_ViewOptionsToolbar
 // ----------------------------------------------------
 
 #DECLARE($autoRestart_b : Boolean)
@@ -26,7 +27,7 @@
 var $lastConstantUpdate_t : Text
 
 // Bump this whenever a constant below is added, removed or changed.
-$lastConstantUpdate_t:="20261211b"
+$lastConstantUpdate_t:="20261212"
 
 If (False)
 	Fnd_FCS_Constants
@@ -188,6 +189,8 @@ If ($lastConstantUpdate_t#Fnd_LastConstantUpdate)
 	Constants_AddString("Fnd_Out_MaxColumns"; "maxColumns")
 	Constants_AddString("Fnd_Out_AllowCustom"; "allowCustom")
 	Constants_AddString("Fnd_Out_AllowPublish"; "allowPublish")
+	Constants_AddString("Fnd_Out_ViewOptionsPanel"; "panel")  // Fnd_Out_ViewOptionsShow parts
+	Constants_AddString("Fnd_Out_ViewOptionsToolbar"; "toolbar")
 	
 	
 	//Mark: Foundation Toolbar

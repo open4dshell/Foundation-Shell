@@ -1,0 +1,1 @@
+<!--Fnd_Menu_FitColumns Does not require any parameters -->## Fnd\_Menu\_FitColumnsFnd\_Menu\_FitColumns The Select menu's Fit Column Widths item: fits the front list's columns to their contents (Fnd\_Out\_FitColumns).Attributes: Shared, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

@@ -81,12 +81,29 @@ colour, in the dark scheme.
 
 ### A modern toolbar, as an alternative to the classic one (FND-97, branch `fnd-97`)
 
-Built, but not yet tried on screen, and the installer does not offer it yet.
+Tried on screen in the demo host on 20 LTS and 21 R5, on the Mac in light and dark mode,
+and on Windows.
 
 * **The classic toolbar is unchanged.** A host that does nothing keeps it.
-* **To adopt the modern one, swap the names of two host forms**, `Fnd_Tlbr_Toolbar` and
-  `Fnd_Tlbr_ToolbarModern`. Forms that inherit the toolbar need no edit. Say how to do
-  the swap safely: whether 4D's Explorer rewrites `inheritedForm` on a rename is untested.
+* **The installer stores both toolbars** as host forms, `Fnd_Tlbr_ToolbarClassic` and
+  `Fnd_Tlbr_ToolbarModern`, and installs `Fnd_Tlbr_Toolbar` as a copy of the classic.
+* **`Fnd_Dev_ToolbarMode("modern")` or `("classic")` switches** by replacing
+  `Fnd_Tlbr_Toolbar` with a copy of the stored form, in an interpreted database, without
+  quitting. Forms that inherit the toolbar need no edit. If `Fnd_Tlbr_Toolbar` has
+  changes its stored form lacks, the developer chooses to save them into it or discard
+  them; asking for the mode already in use restores a fresh copy. Windows already open
+  keep their toolbar until reopened.
+* **Users choose the toolbar's look in View Options.** The palette has a new Toolbar
+  Appearance section (icon set, buttons, colouring, background and the colour scheme),
+  applied to every open window at once and saved for each user, overriding the
+  developer's `Fnd_Tlbr_Appearance` settings; Reset returns to them.
+* **View Options is restyled after the macOS view palettes**: a white panel (dark in dark
+  mode), sections divided by a rule, and disclosure triangles on Toolbar Appearance and
+  List Appearance, whose open or closed state is kept for each user. A closed section
+  gives its height to the column list.
+* **`Fnd_Out_ViewOptionsShow(part{; show})`** hides the palette
+  (`Fnd_Out_ViewOptionsPanel`; its Select menu item is then left out) or its Toolbar
+  Appearance section (`Fnd_Out_ViewOptionsToolbar`). Call it at startup.
 * **Three icon sets ship inside Foundation**: Modern (Lucide, the default), Modern Light
   (Phosphor) and Classic (the Harmony icons in the modern format, with the 32-pixel
   pictures upscaled for @2x; no dark versions except Fess). They cover every classic

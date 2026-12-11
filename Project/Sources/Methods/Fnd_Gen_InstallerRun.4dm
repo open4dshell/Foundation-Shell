@@ -5,7 +5,8 @@
 // Shows the installer dialog (form Fnd_Shell_Installer) listing what is missing from the host
 //   database and, if the developer chooses Install, adds all of it at once: hook methods, host
 //   methods, the compiler method, the tables Fnd_Pref, Fnd_List and Fnd_SqNo, and the five forms
-//   Foundation's windows are built on (with the pictures they use). A form already in the host
+//   Foundation's windows are built on (with the pictures they use), with the classic and modern
+//   toolbars stored for Fnd_Dev_ToolbarMode. A form already in the host
 //   is never replaced. Tables an earlier Foundation made (Fnd_Pref, Fnd_List, Fnd_SqNo, Fnd_Log,
 //   Fnd_Reg) that lack a primary key or journaling are listed too, and Install upgrades them;
 //   the closing alert names any table that could not be upgraded and any form that could not
@@ -46,6 +47,7 @@
 
 // Created by Wayne Stewart (Claude) on 2026-11-15
 // Wayne Stewart (Claude), 2026-12-11 - toolbar icon sets
+// Wayne Stewart (Claude), 2026-12-12 - the stored classic and modern toolbars
 // ----------------------------------------------------
 
 #DECLARE($showAlways_b : Boolean; $showChanges_b : Boolean)->$installed_b : Boolean

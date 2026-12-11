@@ -1,0 +1,1 @@
+<!--Fnd_Tlbr_RedrawAll Does not require any parameters -->## Fnd\_Tlbr\_RedrawAllFnd\_Tlbr\_RedrawAllRedraws the toolbar in every open window that has one, each in its own process, after an appearance setting has changed.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

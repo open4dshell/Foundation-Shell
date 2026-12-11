@@ -1,0 +1,1 @@
+<!--Fnd_Tlbr_RedrawForm Does not require any parameters -->## Fnd\_Tlbr\_RedrawFormFnd\_Tlbr\_RedrawFormRedraws the toolbar of the form it runs in, if the form has one. Sent to each window by Fnd\_Tlbr\_RedrawAll.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

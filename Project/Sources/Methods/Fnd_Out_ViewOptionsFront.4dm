@@ -29,6 +29,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-09-15
+// Wayne Stewart (Claude), 2026-12-12 - the View Options item may be absent
 // ----------------------------------------------------
 
 var $frontChanged_b : Boolean
@@ -37,7 +38,9 @@ Fnd_Out_Init
 
 If ((Fnd_Gen_CurrentFormType=Fnd_Gen_OutputForm) && (Fnd_Out_Active))
 
-	ENABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectViewOptions))
+	If (Num(Storage.Fnd.Menu.items.selectViewOptions)>0)  // Not there when the palette is hidden
+		ENABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectViewOptions))
+	End if 
 	ENABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectFitColumns))
 
 	$frontChanged_b:=False
@@ -68,7 +71,9 @@ If ((Fnd_Gen_CurrentFormType=Fnd_Gen_OutputForm) && (Fnd_Out_Active))
 
 Else
 
-	DISABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectViewOptions))
+	If (Num(Storage.Fnd.Menu.items.selectViewOptions)>0)  // Not there when the palette is hidden
+		DISABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectViewOptions))
+	End if 
 	DISABLE MENU ITEM(String(Storage.Fnd.Menu.selectMenu); Num(Storage.Fnd.Menu.items.selectFitColumns))
 
 	// Own window front with no output form: Fnd_IO_MultiWindow(False) shows the

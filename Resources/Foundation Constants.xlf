@@ -45,7 +45,7 @@
         </trans-unit>
       </group>
       <group d4:groupName="3DDF3F6A11FA4952A07A7F7D2427E28C" restype="x-4DK#">
-        <trans-unit d4:value="20261211b:S" id="k_1">
+        <trans-unit d4:value="20261212:S" id="k_1">
           <source>Fnd_LastConstantUpdate</source>
         </trans-unit>
       </group>
@@ -402,6 +402,12 @@
         </trans-unit>
         <trans-unit d4:value="allowPublish:S" id="k_112">
           <source>Fnd_Out_AllowPublish</source>
+        </trans-unit>
+        <trans-unit d4:value="panel:S" id="k_133">
+          <source>Fnd_Out_ViewOptionsPanel</source>
+        </trans-unit>
+        <trans-unit d4:value="toolbar:S" id="k_134">
+          <source>Fnd_Out_ViewOptionsToolbar</source>
         </trans-unit>
       </group>
       <group d4:groupName="6E4A8B078FE14E76ADB1A4A4E52DFAD4" restype="x-4DK#">

@@ -57,6 +57,27 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 12 December
+				
+			: ($ModDate_d=!2026-12-12!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Out_ViewOptionsShow  // New: shows or hides the View Options palette (and its menu item) or its Toolbar Appearance section
+				Fnd_Out_ViewOptionsSections  // New: the palette's Toolbar Appearance and List Appearance sections, with disclosure triangles
+				Fnd_Out_ViewOptionsProcess  // Shows the palette again in the same window after a colour scheme change
+				Fnd_Tlbr_UserAppearance  // New: the user's own toolbar appearance and colour scheme, saved in their preferences
+				Fnd_Tlbr_RedrawAll  // New: redraws the toolbar in every window
+				Fnd_Tlbr_RedrawForm  // New: redraws the current form's toolbar
+				Fnd_Tlbr_Appearance  // The user's choice from View Options wins
+				Fnd_Menu_BuildMenuBar  // View Options item only when Fnd_Out_ViewOptionsShow allows it
+				Fnd_Menu_ViewOptions  // Does nothing when the palette is hidden
+				Fnd_Out_ViewOptionsFront  // The View Options item may be absent
+				Fnd_FCS_Constants  // Fnd_Out_ViewOptionsPanel and Fnd_Out_ViewOptionsToolbar
+				Fnd_Dev_ToolbarMode  // New: switches Fnd_Tlbr_Toolbar between the stored classic and modern toolbars
+				Fnd_Gen_HostFoldersMatch  // New: whether two folders hold the same files
+				Fnd_Gen_InstallerItems  // Fnd_Tlbr_ToolbarClassic and Fnd_Tlbr_ToolbarModern
+				Fnd_Gen_InstallerRun  // The stored classic and modern toolbars
+				Fnd_Gen_InstallHostForm  // Pictures in subfolders of the archive's Resources are copied too
+				Fnd_Gen_HostFileStates  // A modern Fnd_Tlbr_Toolbar is compared with Fnd_Tlbr_ToolbarModern
+				
 				//MARK: 11 December
 				
 			: ($ModDate_d=!2026-12-11!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")

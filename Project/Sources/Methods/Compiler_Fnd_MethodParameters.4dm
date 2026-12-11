@@ -555,6 +555,7 @@ If (False)  // So we never run this as code.
 	C_LONGINT(Fnd_Dev_ToolbarIcons; $0)
 	C_TEXT(Fnd_Dev_ToolbarIcons; $1)
 	C_COLLECTION(Fnd_Dev_ToolbarIcons; $2)
+	C_TEXT(Fnd_Dev_ToolbarMode; $1)
 	
 	C_TEXT(Fnd_FCS_ParseParameterLine; $1)
 	C_OBJECT(Fnd_FCS_ParseParameterLine; $0)
@@ -858,6 +859,8 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Gen_InstallHostForm; $1)
 	C_TEXT(Fnd_Gen_HostFileHash; $0)
 	C_OBJECT(Fnd_Gen_HostFileHash; $1)
+	C_BOOLEAN(Fnd_Gen_HostFoldersMatch; $0)
+	C_OBJECT(Fnd_Gen_HostFoldersMatch; $1; $2)
 	C_COLLECTION(Fnd_Gen_HostFileStates; $0)
 	C_OBJECT(Fnd_Gen_HostFileStates; $1; $2)
 	C_TEXT(Fnd_Gen_HookTemplate; $0; $1)
@@ -1447,6 +1450,9 @@ If (False)  // So we never run this as code.
 	C_OBJECT(Fnd_Out_StyleColumn; $1)
 	C_TEXT(Fnd_Out_StyleColumn; $2)
 	C_TEXT(Fnd_Out_ViewOptionsColumnPanel; $1)
+	C_TEXT(Fnd_Out_ViewOptionsSections; $1; $2)
+	C_BOOLEAN(Fnd_Out_ViewOptionsShow; $0; $2)
+	C_TEXT(Fnd_Out_ViewOptionsShow; $1)
 	
 	// FND-79
 	C_TEXT(Fnd_Out_RowRuleAdd; $1)
@@ -1995,6 +2001,7 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Tlbr_StatusMessage; $0; $1)
 	
 	C_TEXT(Fnd_Tlbr_Appearance; $0; $1; $2)
+	C_TEXT(Fnd_Tlbr_UserAppearance; $0; $1; $2)
 	
 	C_TEXT(Fnd_Tlbr_ModernIcon; $0)
 	C_LONGINT(Fnd_Tlbr_ModernIcon; $1)

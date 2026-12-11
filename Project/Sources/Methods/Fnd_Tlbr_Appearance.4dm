@@ -14,6 +14,7 @@
 // The background is the band behind the buttons. Auto makes it darker than the
 //   window in light mode and lighter in dark mode.
 // The small toolbar styles always have plain buttons.
+// A choice the user makes in View Options is saved for that user and returned instead.
 // The icon set is Lucide unless set otherwise; a button can name its own when it is added.
 //   A set is sharpest, and follows dark mode, once it is installed in the host (the
 //   installer offers them; Fnd_Dev_ToolbarIcons copies one later). Classic has one colouring.
@@ -30,13 +31,14 @@
 // Created by Wayne Stewart (Claude) (2026-12-09)
 // Wayne Stewart (Claude), 2026-12-10 - the Strip setting is now Background; constants
 // Wayne Stewart (Claude), 2026-12-11 - Icons setting: Lucide, Phosphor or Classic
+// Wayne Stewart (Claude), 2026-12-12 - the user's own choice, from View Options, wins
 // ----------------------------------------------------
 
 #DECLARE($setting_t : Text; $value_t : Text) : Text
 
 var $choices_o : Object
 var $index_i : Integer
-var $current_t : Text
+var $current_t; $user_t : Text
 
 Fnd_Tlbr_Init
 
@@ -67,6 +69,10 @@ Else
 	End if 
 	
 	$current_t:=String(Storage.Fnd.Tlbr[$setting_t])
+	$user_t:=Fnd_Tlbr_UserAppearance($setting_t)
+	If ($choices_o[$setting_t].indexOf($user_t)>=0)  // Ignored if it is no longer a choice
+		$current_t:=$user_t
+	End if 
 End if 
 
 return $current_t

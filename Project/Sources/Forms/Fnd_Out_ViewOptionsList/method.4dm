@@ -28,6 +28,7 @@ Case of
 		
 	: (Form event code=On Load)
 		Form.variant:="list"
+		Fnd_Out_ViewOptionsSections("load")  // Toolbar and list sections, open or closed
 		// A position saved while the advanced panel was open is 580 wide, but
 		//   the palette always opens with it closed.
 		GET WINDOW RECT($left_i; $top_i; $right_i; $bottom_i; Current form window)

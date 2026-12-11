@@ -6,10 +6,12 @@
 # Run it from the repository root whenever a host form changes in FPS and at
 # every release Prepare. The zip is committed.
 #
-# The sources are the FPS copies: the five forms under FPS/Project/Sources/Forms
-# and only the pictures those forms read, all kept in FPS/Resources/Foundation.
+# The sources are the FPS copies: the forms under $FPS/Project/Sources/Forms and
+# only the pictures those forms read, all kept in $FPS/Resources/Foundation. FPS
+# is its own repository; $FPS defaults to ../Foundation-Product-Sales beside this
+# one and may be set in the environment.
 #
-# It writes FPS/Resources/Foundation/README.txt on every run, from the pictures
+# It writes $FPS/Resources/Foundation/README.txt on every run, from the pictures
 # list below (plain text: each picture's base name, the form that reads it and
 # its @2x and _dark variants), and puts it in the zip beside the pictures.
 # Fnd_Gen_InstallHostForm replaces the host's copy of that one file each time it
@@ -24,7 +26,7 @@
 #   build-hostforms.sh                         rebuild the zip, update element 0
 #   build-hostforms.sh --history REF [REF...]  as above, and add the hashes the
 #                                              same paths had at each git ref
-#                                              (FPS/... at that ref) as earlier
+#                                              (in the FPS repository) as earlier
 #                                              versions; skips paths absent there
 #
 # Hash rule, identical here and in Fnd_Gen_HostFileStates: SHA-256, lowercase
@@ -34,6 +36,11 @@
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
+FPS="${FPS:-$(cd .. && pwd)/Foundation-Product-Sales}"
+if [ ! -d "$FPS/Project/Sources/Forms" ]; then
+	echo "build-hostforms.sh: no FPS project at $FPS (set FPS)" >&2
+	exit 1
+fi
 
 history_refs=()
 if [ "${1:-}" = "--history" ]; then
@@ -44,7 +51,7 @@ elif [ $# -gt 0 ]; then
 	exit 1
 fi
 
-forms=(Fnd_Tlbr_Toolbar Fnd_IO_InputForm Fnd_IO_InputTemplate Fnd_IO_OutputTemplate Fnd_Out)
+forms=(Fnd_Tlbr_Toolbar Fnd_Tlbr_ToolbarClassic Fnd_Tlbr_ToolbarModern Fnd_IO_InputForm Fnd_IO_InputTemplate Fnd_IO_OutputTemplate Fnd_Out)
 pictures=(
 	Foundation/Fnd_Tlbr_HideThis.png
 	Foundation/Fnd_Tlbr_Info_Mac.png
@@ -53,6 +60,34 @@ pictures=(
 	Foundation/Fnd_Tlbr_Tlbr_MacSmall.png
 	Foundation/Fnd_Tlbr_Tlbr_WinLarge.png
 	Foundation/Fnd_Tlbr_Tlbr_WinSmall.png
+	Foundation/Toolbar/Fnd_Tlbr_Highlight.png
+	Foundation/Toolbar/Fnd_Tlbr_Highlight@2x.png
+	Foundation/Toolbar/Fnd_Tlbr_Highlight@2x_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Highlight_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Info.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Info@2x.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Info@2x_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Info_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Large.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Large@2x.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Large@2x_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Large_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Small.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Small@2x.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Small@2x_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Line_Small_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Auto.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Auto@2x.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Auto@2x_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Auto_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Darker.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Darker@2x.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Darker@2x_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Darker_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Lighter.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Lighter@2x.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Lighter@2x_dark.png
+	Foundation/Toolbar/Fnd_Tlbr_Tint_Lighter_dark.png
 	Foundation/Fnd_IO_FirstRec.png
 	Foundation/Fnd_IO_FirstRec@2x.png
 	Foundation/Fnd_IO_FirstRec@2x_dark.png
@@ -76,7 +111,7 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
 # README.txt, written from the pictures list so it cannot drift from the zip
-readme="FPS/Resources/Foundation/README.txt"
+readme="$FPS/Resources/Foundation/README.txt"
 {
 	cat <<'TXTEOF'
 Foundation
@@ -91,7 +126,7 @@ after you agreed. They are read by the Foundation forms that were copied into
 this database's Forms folder. Each form names its pictures as
 /RESOURCES/Foundation/<file>.
 
-Picture                           Form that uses it     Variants present
+Picture                           Form that uses it        Variants present
 TXTEOF
 	previous=""
 	for picture in "${pictures[@]}"; do
@@ -102,7 +137,8 @@ TXTEOF
 		base="${base%@2x}"
 		if [ "$base" != "$previous" ]; then
 			case "$base" in
-				Fnd_Tlbr_*) form="Fnd_Tlbr_Toolbar" ;;
+				Toolbar/Fnd_Tlbr_*) form="Fnd_Tlbr_ToolbarModern" ;;
+				Fnd_Tlbr_*) form="Fnd_Tlbr_ToolbarClassic" ;;
 				Fnd_IO_*) form="Fnd_IO_InputForm" ;;
 				*) form="(unknown)" ;;
 			esac
@@ -114,7 +150,7 @@ TXTEOF
 					fi
 				done
 			done
-			line="$(printf '%-33s %-21s %s' "$base.png" "$form" "${variants# }")"
+			line="$(printf '%-33s %-24s %s' "$base.png" "$form" "${variants# }")"
 			printf '%s\n' "${line%"${line##*[! ]}"}"
 			previous="$base"
 		fi
@@ -144,19 +180,24 @@ TXTEOF
 
 mkdir -p "$stage/Forms" "$stage/Resources"
 for form in "${forms[@]}"; do
-	if [ ! -d "FPS/Project/Sources/Forms/$form" ]; then
-		echo "build-hostforms.sh: FPS/Project/Sources/Forms/$form is missing" >&2
+	# Fnd_Tlbr_Toolbar ships as the classic, whichever mode FPS is in (Fnd_Dev_ToolbarMode)
+	source="$form"
+	if [ "$form" = "Fnd_Tlbr_Toolbar" ]; then
+		source="Fnd_Tlbr_ToolbarClassic"
+	fi
+	if [ ! -d "$FPS/Project/Sources/Forms/$source" ]; then
+		echo "build-hostforms.sh: $FPS/Project/Sources/Forms/$source is missing" >&2
 		exit 1
 	fi
-	COPYFILE_DISABLE=1 cp -R "FPS/Project/Sources/Forms/$form" "$stage/Forms/$form"
+	COPYFILE_DISABLE=1 cp -R "$FPS/Project/Sources/Forms/$source" "$stage/Forms/$form"
 done
 for picture in "${pictures[@]}"; do
-	if [ ! -f "FPS/Resources/$picture" ]; then
-		echo "build-hostforms.sh: FPS/Resources/$picture is missing" >&2
+	if [ ! -f "$FPS/Resources/$picture" ]; then
+		echo "build-hostforms.sh: $FPS/Resources/$picture is missing" >&2
 		exit 1
 	fi
 	mkdir -p "$stage/Resources/$(dirname "$picture")"
-	COPYFILE_DISABLE=1 cp "FPS/Resources/$picture" "$stage/Resources/$picture"
+	COPYFILE_DISABLE=1 cp "$FPS/Resources/$picture" "$stage/Resources/$picture"
 done
 
 mkdir -p "$stage/Resources/Foundation"
@@ -176,10 +217,10 @@ echo "build-hostforms.sh: $(unzip -Z1 "$zip_file" | wc -l | tr -d ' ') files in 
 # Hash list. Refs are given oldest first; the newest is added first so the list
 # reads newest to oldest after element 0.
 hash_file="$PWD/Resources/Fnd_Shell_Installer/HostFormHashes.json"
-python3 -I - "$zip_file" "$hash_file" ${history_refs[@]+"${history_refs[@]}"} <<'PYEOF'
+python3 -I - "$zip_file" "$hash_file" "$FPS" ${history_refs[@]+"${history_refs[@]}"} <<'PYEOF'
 import hashlib, json, subprocess, sys, zipfile
 
-zip_path, json_path, refs = sys.argv[1], sys.argv[2], sys.argv[3:]
+zip_path, json_path, fps, refs = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 TEXT = ('.4dform', '.4dm', '.json')
 
 def digest(name, data):
@@ -204,8 +245,8 @@ for name in names:
 
 for ref in reversed(refs):
     for name in names:
-        source = 'FPS/' + (name if name.startswith('Resources/') else 'Project/Sources/' + name)
-        result = subprocess.run(['git', 'show', ref + ':' + source], capture_output=True)
+        source = name if name.startswith('Resources/') else 'Project/Sources/' + name
+        result = subprocess.run(['git', '-C', fps, 'show', ref + ':' + source], capture_output=True)
         if result.returncode == 0:
             h = digest(name, result.stdout)
             if h not in hashes[name]:

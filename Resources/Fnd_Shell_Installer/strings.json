@@ -26,7 +26,7 @@
 		"upgradeReason_key": "needs a primary key; it will also be journaled",
 		"upgradeReason_journal": "has its primary key; it is excluded from the journal and will be included",
 		"formsHeading": "Forms",
-		"formsWhy": "The forms Foundation's windows are built on. They are copied into your database's Forms folder, with the pictures they use into a folder named Foundation in its Resources folder. A form or picture already there is never replaced.",
+		"formsWhy": "The forms Foundation's windows are built on. They are copied into your database's Forms folder, with the pictures they use into a folder named Foundation in its Resources folder. A form or picture already there is never replaced. Fnd_Tlbr_ToolbarClassic and Fnd_Tlbr_ToolbarModern are stored copies of the two toolbars: Fnd_Dev_ToolbarMode(\"classic\") or Fnd_Dev_ToolbarMode(\"modern\") copies one over Fnd_Tlbr_Toolbar, which starts as the classic.",
 		"hookReviewHeading": "Hook methods Foundation has changed",
 		"hookReplaceWhy": "{{count}} hook methods you have never changed will be replaced by the version Foundation now supplies.",
 		"hookReviewWhy": "{{count}} hook methods hold code of your own. A review window opens after this one closes, showing each as it is now beside what Foundation proposes. None of those is changed until you click OK for the update you chose, or Merge by Hand for one method.",

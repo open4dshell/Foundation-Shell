@@ -20,6 +20,7 @@
 //   $items_c : Collection : Objects with kind and name
 
 // Created by Wayne Stewart (Claude) on 2026-11-15
+// Wayne Stewart (Claude), 2026-12-12 - Fnd_Tlbr_ToolbarClassic and Fnd_Tlbr_ToolbarModern
 // ----------------------------------------------------
 
 #DECLARE($missingOnly_b : Boolean)->$items_c : Collection
@@ -79,7 +80,9 @@ $all_c.push(New object("kind"; "host"; "name"; "Fnd_Host_SaveList"))  // Modifie
 
 $all_c.push(New object("kind"; "compiler"; "name"; "Compiler_Fnd_HookAndHost"))
 
-$all_c.push(New object("kind"; "form"; "name"; "Fnd_Tlbr_Toolbar"))
+$all_c.push(New object("kind"; "form"; "name"; "Fnd_Tlbr_Toolbar"))  // A copy of Fnd_Tlbr_ToolbarClassic until Fnd_Dev_ToolbarMode swaps it
+$all_c.push(New object("kind"; "form"; "name"; "Fnd_Tlbr_ToolbarClassic"))  // Stored for Fnd_Dev_ToolbarMode
+$all_c.push(New object("kind"; "form"; "name"; "Fnd_Tlbr_ToolbarModern"))  // Stored for Fnd_Dev_ToolbarMode
 $all_c.push(New object("kind"; "form"; "name"; "Fnd_IO_InputForm"))
 $all_c.push(New object("kind"; "form"; "name"; "Fnd_IO_InputTemplate"))  // Inherits Fnd_IO_InputForm
 $all_c.push(New object("kind"; "form"; "name"; "Fnd_IO_OutputTemplate"))  // Inherits Fnd_Tlbr_Toolbar

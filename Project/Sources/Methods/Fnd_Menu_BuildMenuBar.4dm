@@ -22,6 +22,7 @@
 // Modified by: Dave Nasralla (5/1/18) - SET MENU ITEM PROPERTY calls updated with new ak constants (Standard actions fail with old constants if method is modified)
 // JDH 20230207 Find Related menu Item added
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-12 - View Options item only when Fnd_Out_ViewOptionsShow allows it
 // ----------------------------------------------------
 
 #DECLARE()->$theMenuReference_t : Text
@@ -100,9 +101,11 @@ APPEND MENU ITEM($selectMenu_t; Fnd_Loc_GetString("Fnd_Menu"; "SelectSortEditor"
 SET MENU ITEM METHOD($selectMenu_t; -1; "Fnd_Menu_SortOrderEditor")
 $items_o.selectSortEditor:=Count menu items($selectMenu_t)
 APPEND MENU ITEM($selectMenu_t; "(-")  // Separator line
-APPEND MENU ITEM($selectMenu_t; Fnd_Loc_GetString("Fnd_Menu"; "SelectViewOptions"))
-SET MENU ITEM METHOD($selectMenu_t; -1; "Fnd_Menu_ViewOptions")
-$items_o.selectViewOptions:=Count menu items($selectMenu_t)
+If (Fnd_Out_ViewOptionsShow(Fnd_Out_ViewOptionsPanel))  // A developer may hide it: then the item is left out, not disabled
+	APPEND MENU ITEM($selectMenu_t; Fnd_Loc_GetString("Fnd_Menu"; "SelectViewOptions"))
+	SET MENU ITEM METHOD($selectMenu_t; -1; "Fnd_Menu_ViewOptions")
+	$items_o.selectViewOptions:=Count menu items($selectMenu_t)
+End if 
 APPEND MENU ITEM($selectMenu_t; Fnd_Loc_GetString("Fnd_Menu"; "SelectFitColumns"))
 SET MENU ITEM METHOD($selectMenu_t; -1; "Fnd_Menu_FitColumns")
 SET MENU ITEM SHORTCUT($selectMenu_t; -1; "R"; Option key mask)  // Cmd-Option-R, as iLB's column reset was

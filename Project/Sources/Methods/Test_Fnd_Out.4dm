@@ -27,6 +27,7 @@
 
 var $result_t; $oldHandler_t; $pkFieldName_t : Text
 var $field_ptr : Pointer
+var $shown_b : Boolean
 var $savedWindow_i; $savedProcess_i : Integer
 var $column_o; $lastColumn_o; $candidate_o; $state_o; $savedDefinition_o : Object
 var $columns_c; $candidates_c; $items_c : Collection
@@ -1572,6 +1573,13 @@ Fnd_Test_Assert(Not(Bool(Fnd.out.contextMenu.enabled)); "Enable(False) should sw
 Fnd_Out_ContextMenuExecute  // Shows nothing while switched off, and empties the menu
 Fnd_Test_Assert(Fnd.out.contextMenu.items.length=0; "Execute should leave the menu empty but it has "+String(Fnd.out.contextMenu.items.length)+" items")
 Fnd.out.contextMenu:=New object("items"; New collection; "enabled"; True; "selected"; Null; "row"; 0)
+
+//MARK:- Fnd_Out_ViewOptionsShow
+$shown_b:=Fnd_Out_ViewOptionsShow(Fnd_Out_ViewOptionsToolbar)
+Fnd_Test_Assert(Not(Fnd_Out_ViewOptionsShow(Fnd_Out_ViewOptionsToolbar; False)); "hiding the toolbar section should report it hidden")
+Fnd_Test_Assert(Fnd_Out_ViewOptionsShow(Fnd_Out_ViewOptionsPanel); "hiding the toolbar section should leave the palette shown")
+Fnd_Test_Assert(Fnd_Out_ViewOptionsShow(Fnd_Out_ViewOptionsToolbar; True); "showing the toolbar section should report it shown")
+Fnd_Out_ViewOptionsShow(Fnd_Out_ViewOptionsToolbar; $shown_b)
 
 //MARK:- done
 

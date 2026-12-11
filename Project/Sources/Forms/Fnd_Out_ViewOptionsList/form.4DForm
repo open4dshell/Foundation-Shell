@@ -30,35 +30,16 @@
 	"pages": [
 		{
 			"objects": {
-				"Group Box1": {
-					"type": "groupBox",
-					"text": "Columns",
-					"top": 262,
-					"left": 10,
-					"width": 280,
-					"height": 345,
-					"sizingY": "grow"
-				},
-				"Group Box": {
-					"type": "groupBox",
-					"text": "Appearance",
-					"top": 38,
-					"left": 10,
-					"width": 280,
-					"height": 217
-				},
-				"sizeMarker": {
+				"bg_panel": {
 					"type": "rectangle",
-					"top": 633,
-					"left": 284,
-					"width": 16,
-					"height": 17,
-					"stroke": "#ff0000",
-					"fill": "#ffff00",
-					"strokeWidth": 3,
-					"sizingX": "move",
-					"sizingY": "move",
-					"visibility": "hidden"
+					"top": 0,
+					"left": 0,
+					"width": 580,
+					"height": 860,
+					"sizingY": "grow",
+					"strokeWidth": 0,
+					"fill": "#FFFFFF",
+					"stroke": "transparent"
 				},
 				"label_layout": {
 					"type": "text",
@@ -96,10 +77,245 @@
 						"onClick"
 					]
 				},
+				"rule_toolbar": {
+					"type": "line",
+					"top": 40,
+					"left": 20,
+					"width": 260,
+					"height": 1,
+					"startPoint": "topLeft",
+					"strokeWidth": 0,
+					"stroke": "#D9D9D9"
+				},
+				"disc_toolbar": {
+					"type": "checkbox",
+					"style": "custom",
+					"text": "Toolbar Appearance",
+					"top": 46,
+					"left": 12,
+					"width": 276,
+					"height": 18,
+					"icon": "/RESOURCES/Foundation/Fnd_Out_Disclosure.png",
+					"iconFrames": 2,
+					"textPlacement": "right",
+					"textAlign": "left",
+					"imageHugsTitle": true,
+					"dataSource": "Form.openToolbar",
+					"focusable": false,
+					"method": "ObjectMethods/disc_toolbar.4dm",
+					"events": [
+						"onClick"
+					],
+					"fontWeight": "bold",
+					"fontSize": 11
+				},
+				"tb_labelIcons": {
+					"type": "text",
+					"text": "Icons:",
+					"top": 72,
+					"left": 10,
+					"width": 66,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"tb_dropIcons": {
+					"type": "dropdown",
+					"top": 70,
+					"left": 84,
+					"width": 196,
+					"height": 19,
+					"dataSource": "Form.tbIcons",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/tb_dropIcons.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"tb_labelButtons": {
+					"type": "text",
+					"text": "Buttons:",
+					"top": 98,
+					"left": 10,
+					"width": 66,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"tb_dropButtons": {
+					"type": "dropdown",
+					"top": 96,
+					"left": 84,
+					"width": 196,
+					"height": 19,
+					"dataSource": "Form.tbButtons",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/tb_dropButtons.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"tb_labelColour": {
+					"type": "text",
+					"text": "Colour:",
+					"top": 124,
+					"left": 10,
+					"width": 66,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"tb_dropColour": {
+					"type": "dropdown",
+					"top": 122,
+					"left": 84,
+					"width": 196,
+					"height": 19,
+					"dataSource": "Form.tbColour",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/tb_dropColour.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"tb_labelBackground": {
+					"type": "text",
+					"text": "Background:",
+					"top": 150,
+					"left": 10,
+					"width": 66,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"tb_dropBackground": {
+					"type": "dropdown",
+					"top": 148,
+					"left": 84,
+					"width": 196,
+					"height": 19,
+					"dataSource": "Form.tbBackground",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/tb_dropBackground.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"tb_labelScheme": {
+					"type": "text",
+					"text": "Scheme:",
+					"top": 176,
+					"left": 10,
+					"width": 66,
+					"height": 13,
+					"textAlign": "right",
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontTheme": "additional"
+				},
+				"tb_dropScheme": {
+					"type": "dropdown",
+					"top": 174,
+					"left": 84,
+					"width": 130,
+					"height": 19,
+					"dataSource": "Form.tbScheme",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/tb_dropScheme.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"tb_reset": {
+					"type": "button",
+					"text": "Reset",
+					"top": 174,
+					"left": 224,
+					"width": 56,
+					"height": 19,
+					"method": "ObjectMethods/tb_reset.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"disc_list": {
+					"type": "checkbox",
+					"style": "custom",
+					"text": "List Appearance",
+					"top": 210,
+					"left": 12,
+					"width": 276,
+					"height": 18,
+					"icon": "/RESOURCES/Foundation/Fnd_Out_Disclosure.png",
+					"iconFrames": 2,
+					"textPlacement": "right",
+					"textAlign": "left",
+					"imageHugsTitle": true,
+					"dataSource": "Form.openList",
+					"focusable": false,
+					"method": "ObjectMethods/disc_list.4dm",
+					"events": [
+						"onClick"
+					],
+					"fontWeight": "bold",
+					"fontSize": 11
+				},
+				"label_columns": {
+					"type": "text",
+					"text": "Columns",
+					"top": 438,
+					"left": 28,
+					"width": 200,
+					"height": 16,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"focusable": false,
+					"contextMenu": "none",
+					"fontWeight": "bold",
+					"fontTheme": "normal",
+					"fontSize": 11
+				},
+				"sizeMarker": {
+					"type": "rectangle",
+					"top": 843,
+					"left": 284,
+					"width": 16,
+					"height": 17,
+					"stroke": "#ff0000",
+					"fill": "#ffff00",
+					"strokeWidth": 3,
+					"sizingX": "move",
+					"sizingY": "move",
+					"visibility": "hidden"
+				},
 				"label_font": {
 					"type": "text",
 					"text": "Font:",
-					"top": 54,
+					"top": 236,
 					"left": 20,
 					"width": 56,
 					"height": 13,
@@ -113,7 +329,7 @@
 				},
 				"dropdown_font": {
 					"type": "dropdown",
-					"top": 52,
+					"top": 234,
 					"left": 84,
 					"width": 196,
 					"height": 19,
@@ -127,7 +343,7 @@
 				"label_textSize": {
 					"type": "text",
 					"text": "Text size:",
-					"top": 82,
+					"top": 264,
 					"left": 20,
 					"width": 56,
 					"height": 13,
@@ -141,7 +357,7 @@
 				},
 				"dropdown_textSize": {
 					"type": "dropdown",
-					"top": 80,
+					"top": 262,
 					"left": 84,
 					"width": 100,
 					"height": 19,
@@ -155,7 +371,7 @@
 				"label_rowHeight": {
 					"type": "text",
 					"text": "Row height:",
-					"top": 110,
+					"top": 292,
 					"left": 20,
 					"width": 56,
 					"height": 13,
@@ -169,7 +385,7 @@
 				},
 				"dropdown_rowHeight": {
 					"type": "dropdown",
-					"top": 108,
+					"top": 290,
 					"left": 84,
 					"width": 100,
 					"height": 19,
@@ -182,7 +398,7 @@
 				},
 				"input_rowPixels": {
 					"type": "input",
-					"top": 109,
+					"top": 291,
 					"left": 192,
 					"width": 40,
 					"height": 17,
@@ -200,7 +416,7 @@
 				"label_rowPixels": {
 					"type": "text",
 					"text": "pixels",
-					"top": 111,
+					"top": 293,
 					"left": 236,
 					"width": 44,
 					"height": 13,
@@ -215,7 +431,7 @@
 				"label_vAlign": {
 					"type": "text",
 					"text": "Align:",
-					"top": 138,
+					"top": 320,
 					"left": 20,
 					"width": 56,
 					"height": 13,
@@ -229,7 +445,7 @@
 				},
 				"dropdown_vAlign": {
 					"type": "dropdown",
-					"top": 136,
+					"top": 318,
 					"left": 84,
 					"width": 100,
 					"height": 19,
@@ -243,7 +459,7 @@
 				"label_spareWidth": {
 					"type": "text",
 					"text": "Spare width:",
-					"top": 166,
+					"top": 348,
 					"left": 20,
 					"width": 60,
 					"height": 13,
@@ -257,7 +473,7 @@
 				},
 				"dropdown_spareWidth": {
 					"type": "dropdown",
-					"top": 164,
+					"top": 346,
 					"left": 84,
 					"width": 120,
 					"height": 19,
@@ -271,7 +487,7 @@
 				"label_fill": {
 					"type": "text",
 					"text": "Background:",
-					"top": 194,
+					"top": 376,
 					"left": 48,
 					"width": 68,
 					"height": 13,
@@ -285,7 +501,7 @@
 				},
 				"rect_fill": {
 					"type": "rectangle",
-					"top": 192,
+					"top": 374,
 					"left": 124,
 					"width": 32,
 					"height": 17,
@@ -295,7 +511,7 @@
 				},
 				"btn_fill": {
 					"type": "button",
-					"top": 192,
+					"top": 374,
 					"left": 124,
 					"width": 32,
 					"height": 17,
@@ -309,7 +525,7 @@
 				"label_altFill": {
 					"type": "text",
 					"text": "Alternate:",
-					"top": 194,
+					"top": 376,
 					"left": 164,
 					"width": 56,
 					"height": 13,
@@ -323,7 +539,7 @@
 				},
 				"rect_altFill": {
 					"type": "rectangle",
-					"top": 192,
+					"top": 374,
 					"left": 228,
 					"width": 32,
 					"height": 17,
@@ -333,7 +549,7 @@
 				},
 				"btn_altFill": {
 					"type": "button",
-					"top": 192,
+					"top": 374,
 					"left": 228,
 					"width": 32,
 					"height": 17,
@@ -347,7 +563,7 @@
 				"btn_visualDefault": {
 					"type": "button",
 					"text": "Save",
-					"top": 218,
+					"top": 400,
 					"left": 209,
 					"width": 56,
 					"height": 19,
@@ -359,10 +575,10 @@
 				"lb_columns": {
 					"type": "listbox",
 					"listboxType": "array",
-					"top": 278,
+					"top": 458,
 					"left": 20,
 					"width": 260,
-					"height": 294,
+					"height": 324,
 					"sizingY": "grow",
 					"selectionMode": "single",
 					"hideSystemHighlight": false,
@@ -373,7 +589,7 @@
 					"movableRows": false,
 					"scrollbarHorizontal": "hidden",
 					"scrollbarVertical": "automatic",
-					"borderStyle": "none",
+					"borderStyle": "system",
 					"horizontalLineStroke": "transparent",
 					"verticalLineStroke": "transparent",
 					"method": "ObjectMethods/lb_columns.4dm",
@@ -397,7 +613,10 @@
 							"fontTheme": "normal",
 							"styledText": true,
 							"fontSize": 0,
-							"minWidth": 197
+							"minWidth": 197,
+							"footer": {
+								"name": "Footer1"
+							}
 						},
 						{
 							"name": "col_name",
@@ -466,6 +685,9 @@
 							"visibility": "hidden",
 							"header": {
 								"name": "hdr_style"
+							},
+							"footer": {
+								"name": "Footer2"
 							}
 						}
 					]
@@ -473,7 +695,7 @@
 				"btn_fitColumns": {
 					"type": "button",
 					"text": "Fit Column Widths",
-					"top": 580,
+					"top": 790,
 					"left": 20,
 					"width": 260,
 					"height": 19,
@@ -487,7 +709,7 @@
 				"btn_reset": {
 					"type": "button",
 					"text": "Reset to Standard",
-					"top": 616,
+					"top": 826,
 					"left": 20,
 					"width": 120,
 					"height": 19,
@@ -501,7 +723,7 @@
 				"btn_options": {
 					"type": "button",
 					"text": "Advanced",
-					"top": 616,
+					"top": 826,
 					"left": 155,
 					"width": 125,
 					"height": 19,
@@ -515,7 +737,7 @@
 				"btn_visualReset": {
 					"type": "button",
 					"text": "Reset",
-					"top": 218,
+					"top": 400,
 					"left": 30,
 					"width": 56,
 					"height": 19,
@@ -1102,7 +1324,7 @@
 			}
 		}
 	],
-	"geometryStamp": 179,
+	"geometryStamp": 299,
 	"editor": {
 		"activeView": "View 1",
 		"defaultView": "View 1",

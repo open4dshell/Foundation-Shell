@@ -19,13 +19,14 @@
 //   $installed_b : Boolean : True if the form is now in the host's Forms folder
 
 // Created by Wayne Stewart (Claude) on 2026-11-16
+// Wayne Stewart (Claude), 2026-12-12 - pictures in subfolders of the archive's Resources are copied too
 // ----------------------------------------------------
 
 #DECLARE($formName_t : Text)->$installed_b : Boolean
 
-var $oldHandler_t : Text
+var $oldHandler_t; $relative_t : Text
 var $zip_file; $picture_file : 4D.File
-var $forms_folder; $form_folder; $kind_folder; $destination_folder : 4D.Folder
+var $forms_folder; $form_folder; $destination_folder : 4D.Folder
 var $archive_o : 4D.ZipArchive
 
 $forms_folder:=Folder("/PROJECT/"; *).folder("Sources/Forms")
@@ -55,24 +56,22 @@ Else
 
 			If ($installed_b)
 
-				For each ($kind_folder; $archive_o.root.folder("Resources").folders())
-					$destination_folder:=Folder("/RESOURCES/"; *).folder($kind_folder.name)
+				For each ($picture_file; $archive_o.root.folder("Resources").files(fk recursive))
+					// An archive path is Resources/<folders>/<file>; the folders are kept, at any depth
+					$relative_t:=Substring($picture_file.path; Length("Resources/")+1)
+					$destination_folder:=Folder("/RESOURCES/"+Substring($relative_t; 1; Length($relative_t)-Length($picture_file.fullName)); *)
 					$destination_folder.create()
 
-					For each ($picture_file; $kind_folder.files())
+					If ($picture_file.fullName="README.txt")
+						$picture_file.copyTo($destination_folder; fk overwrite)  // Always replaced
 
-						If ($picture_file.fullName="README.txt")
-							$picture_file.copyTo($destination_folder; fk overwrite)  // Always replaced
+					Else
 
-						Else
-
-							If (Not($destination_folder.file($picture_file.fullName).exists))
-								$picture_file.copyTo($destination_folder)
-							End if
-
+						If (Not($destination_folder.file($picture_file.fullName).exists))
+							$picture_file.copyTo($destination_folder)
 						End if
 
-					End for each
+					End if
 
 				End for each
 

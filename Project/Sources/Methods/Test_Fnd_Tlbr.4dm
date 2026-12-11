@@ -19,7 +19,8 @@
 // Created by Wayne Stewart (Claude) on 2026-08-15
 // ----------------------------------------------------
 
-var $result_t; $name_t : Text
+var $result_t; $name_t; $developer_t; $other_t : Text
+var $saved_o : Object
 var $picture_pic : Picture
 var $count_i; $left_i; $top_i; $right_i; $bottom_i; $object_i; $drawn_i : Integer
 
@@ -219,6 +220,23 @@ For each ($name_t; New collection("Lucide"; "Phosphor"))
 	Fnd_Test_Assert($count_i=Folder("/RESOURCES/Foundation/Toolbar/"+$name_t+"/Single").files().length; $name_t+" should have as many Tinted pictures as Single ones")
 	Fnd_Test_Assert(File("/RESOURCES/Foundation/Toolbar/"+$name_t+"/Single/Fnd_Bttn_24_Fess@2x_dark.png").exists; $name_t+" should have Fess")
 	Fnd_Test_Assert(File("/RESOURCES/Foundation/Toolbar/"+$name_t+"/LICENSE.txt").exists; $name_t+" should ship its licence")
+End for each 
+
+//MARK:- the user's own appearance overrides the developer's
+$saved_o:=Fnd_Pref_GetObject("Fnd_Tlbr: Appearance")  // Put back at the end
+$developer_t:=Fnd_Tlbr_Appearance(Fnd_Tlbr_Buttons)
+$other_t:=Choose($developer_t="Round"; "Plain"; "Round")
+Fnd_Tlbr_UserAppearance(Fnd_Tlbr_Buttons; $other_t)
+Fnd_Test_Assert(Fnd_Tlbr_Appearance(Fnd_Tlbr_Buttons)=$other_t; "the user's buttons should win, "+$other_t+", but got "+Fnd_Tlbr_Appearance(Fnd_Tlbr_Buttons))
+Fnd_Test_Assert(Fnd_Pref_GetObject("Fnd_Tlbr: Appearance").buttons=$other_t; "the user's choice should be saved in their preferences")
+Fnd_Tlbr_UserAppearance(Fnd_Tlbr_Buttons; "")
+Fnd_Test_Assert(Fnd_Tlbr_Appearance(Fnd_Tlbr_Buttons)=$developer_t; "removing the user's choice should give the developer's back")
+Fnd_Tlbr_UserAppearance(Fnd_Tlbr_Icons; "Nonsense")
+Fnd_Test_Assert(Fnd_Tlbr_Appearance(Fnd_Tlbr_Icons)#"Nonsense"; "a user value that is not a choice should be ignored")
+Fnd_Tlbr_UserAppearance(""; "")
+Fnd_Test_Assert(Fnd_Tlbr_UserAppearance(Fnd_Tlbr_Icons)=""; "an empty setting should remove every user choice")
+For each ($name_t; $saved_o)
+	Fnd_Tlbr_UserAppearance($name_t; String($saved_o[$name_t]))
 End for each 
 
 //MARK:- leave the process as it was found
