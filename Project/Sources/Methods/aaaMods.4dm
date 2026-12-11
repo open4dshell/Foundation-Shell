@@ -82,6 +82,9 @@ Case of
 				Fnd_Shell_QuitAllProcesses  // Logs the processes it waits for every 3 seconds, and those left at the timeout
 				Fnd_Wnd_CloseAllWindows  // During a quit, logs the windows it waits for every 3 seconds
 				Fnd_Shell_ShutdownLogEnable  // New: turns the shutdown log on or off; off by default
+				Fnd_FCS_BuildComponent  // FND-137: build number and commit in the Get Info string and InfoPlist.strings when the export carries them
+				Fnd_Info  // "build": the build number and commit
+				//Form Fnd_Art_About  // Foundation tab shows the version and build
 				
 				//MARK: 11 December
 				

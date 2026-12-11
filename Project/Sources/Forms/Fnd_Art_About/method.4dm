@@ -7,10 +7,12 @@
 // Modified by Ed Heckman, October 27, 2015
 // Mod by Wayne Stewart, (2019-10-26) - Fnd-6 conversion
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-12 - Foundation tab shows the version and build (FND-137)
 // ----------------------------------------------------
 
 var $tabs_ptr : Pointer
 var $path_t : Text
+var $version_t; $build_t : Text
 var $credits_file : 4D.File
 
 Case of 
@@ -48,6 +50,12 @@ Case of
 		Form.aboutFoundation:=Replace string($credits_file.getText("UTF-8"; Document with LF); "\n"; "")
 		// Deliberate easter egg, after BBEdit: the viewer is credited. Not a placeholder; keep it.
 		Form.aboutFoundation:=Replace string(Form.aboutFoundation; "username"; Current system user)
+		
+		$version_t:=Fnd_Info("version")
+		If ($version_t#"")  // The first "Foundation" line becomes "Foundation 6.0.0, build 72 (ab12cd34)"
+			$build_t:=Fnd_Info("build")
+			Form.aboutFoundation:=Replace string(Form.aboutFoundation; "Foundation<br/>"; "Foundation "+$version_t+Choose($build_t#""; ", build "+$build_t; "")+"<br/>"; 1)
+		End if 
 		
 		$path_t:=Get 4D folder(Current resources folder)+"MIT Licence.txt"
 		

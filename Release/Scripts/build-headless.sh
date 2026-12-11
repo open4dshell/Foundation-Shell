@@ -17,6 +17,10 @@
 #   5. with --test, runs the unit tests interpreted on a second export.
 # Then run package.sh to make, notarise and staple the installers.
 #
+# Build number (FND-137): the commit count (git rev-list --count) and short hash
+# of the commit are stamped into each export's Resources/InfoPlist.json only, never
+# the working tree; step 3 also checks the number reached the built component.
+#
 # --test        also run the unit tests (adds under a minute per target)
 # --no-install  leave Builds/Components alone; the build stays in the work folder
 # --keep        keep the work folders (they are removed on success otherwise)
@@ -57,7 +61,9 @@ done
 
 commit="$(git -C "$repo" rev-parse --verify --quiet "$ref^{commit}")" || { echo "not a commit: $ref" >&2; exit 2; }
 work="$(mktemp -d "${TMPDIR:-/tmp}/fnd-build.XXXXXX")"
-echo "building $ref ($(git -C "$repo" rev-parse --short "$commit")) in $work"
+build_n="$(git -C "$repo" rev-list --count "$commit")"
+build_h="$(git -C "$repo" rev-parse --short=8 "$commit")"
+echo "building $ref, build $build_n ($build_h), in $work"
 
 local_components() { # <export folder>: 4D Progress from beside the app, no dependency resolution
 	local progress="${app:h}/Components/4D Progress.4dbase"
@@ -80,6 +86,16 @@ for tok in "${targets[@]}"; do
 
 	mkdir -p "$run/Data"
 	git -C "$repo" archive "$commit" | tar -x -C "$run"
+	python3 -I - "$run/Resources/InfoPlist.json" "$build_n" "$build_h" <<'PY'
+import json, sys
+path, n, h = sys.argv[1:4]
+d = json.load(open(path, encoding='utf-8-sig'))
+d['CFBundleVersion'] = str(n)
+d['FndBuildCommit'] = h
+with open(path, 'w', encoding='utf-8', newline='\n') as f:
+    json.dump(d, f, indent='\t', ensure_ascii=False)
+    f.write('\n')
+PY
 	local_components "$run"
 	cat > "$run/Project/Sources/Methods/bbb_DELETE_Build.4dm" <<'EOF'
 //%attributes = {"lang":"en"}
@@ -121,6 +137,14 @@ EOF
 	fi
 	if [ $ok = 1 ]; then
 		codesign --verify --strict "$lib" 2>/dev/null && echo " library signed" || { echo " FAILED: library signature"; ok=0; }
+	fi
+	if [ $ok = 1 ]; then
+		strings_f="$(find "$comp" -name InfoPlist.strings 2>/dev/null | head -1)"
+		if [ -n "$strings_f" ] && grep -q "CFBundleVersion = \"$build_n\"" "$strings_f"; then
+			echo " build $build_n ($build_h)"
+		else
+			echo " FAILED: build number not in the built component"; ok=0
+		fi
 	fi
 	if [ $ok = 0 ]; then failed+=("$tok"); keep=1; continue; fi
 

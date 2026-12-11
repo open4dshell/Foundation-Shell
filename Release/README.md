@@ -35,6 +35,14 @@ bare semantic version with no prefix:
 the built component on disk. `Fnd_FCS_BuildComponent` reads that
 key. A version passed to `Fnd_FCS_BuildComponent` overrides it; nothing should.
 
+The **build number** is not stored. `build-headless.sh` stamps `CFBundleVersion` (the
+commit count of the tagged commit) and `FndBuildCommit` (its short hash) into the
+exported tree only, never the working tree, so a build made from the working tree has
+none. `Fnd_FCS_BuildComponent` puts them in the Get Info string and
+`InfoPlist.strings`. Rebuilding the same commit gives the same number. The script checks
+that the number reached the built component, which also catches `BUILD APPLICATION`
+reusing stale compiled code.
+
 The build derives the **target** from the 4D it runs on (`Application version`:
 characters 1-2 the major version, character 3 the R number, `0` meaning LTS) and
 rewrites `CFBundleGetInfoString` as `Foundation <version> (<label>), <date>`:
@@ -234,7 +242,7 @@ The beta is built by hand. The tag-driven runner (below) follows it.
    committed.
 7. **Record** the release in `releases.md`: one entry, four targets, the SHA-256 of
    each DMG and ZIP (from `Foundation-<version>-checksums.txt`), the 4D build used
-   for each, and anything unusual. Commit it after the tag; the entry describes the
+   for each, the build number and commit, and anything unusual. Commit it after the tag; the entry describes the
    tagged commit, so it does not belong in it.
 8. **Restore the tree.** `git restore .` if a build by hand left churn; none of it
    is committed.

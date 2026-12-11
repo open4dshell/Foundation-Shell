@@ -22,6 +22,7 @@
 // Created by Wayne Stewart (2021-08-10)
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
 // Wayne Stewart (Claude), 2026-12-02 - Copies Macros v2 into the built component and signs it again
+// Wayne Stewart, 2026-12-12 - Get Info string and InfoPlist.strings carry the build number and commit when InfoPlist.json has them (FND-137)
 // ----------------------------------------------------
 
 #DECLARE($inVersionNumber_t : Text)->$status_o : Object
@@ -77,7 +78,11 @@ End if
 If (OK=1)
 	// Update the json
 	$info_o.CFBundleShortVersionString:=$versionNumber_t
-	$info_o.CFBundleGetInfoString:="Foundation "+$versionNumber_t+" ("+$label_t+"), "+$date_t
+	If (String($info_o.CFBundleVersion)#"")  // Stamped into the export by build-headless.sh; absent in a working-tree build
+		$info_o.CFBundleGetInfoString:="Foundation "+$versionNumber_t+" build "+String($info_o.CFBundleVersion)+" ("+String($info_o.FndBuildCommit)+")"+" ("+$label_t+"), "+$date_t
+	Else 
+		$info_o.CFBundleGetInfoString:="Foundation "+$versionNumber_t+" ("+$label_t+"), "+$date_t
+	End if 
 	$info_o.NSHumanReadableCopyright:="Copyright © 1993–2008 Dave Batton, 2008–2026 Walt Nelson, 2026"\
 		+Choose($year_t="2026"; ""; "–"+$year_t)+" Wayne Stewart"
 	
@@ -89,6 +94,10 @@ If (OK=1)
 	$strings_t:="/* Localized versions of Info.plist keys */"+$LF+$LF
 	$strings_t:=$strings_t+"CFBundleName = \""+$info_o.CFBundleName+"\";"+$LF
 	$strings_t:=$strings_t+"CFBundleShortVersionString = \""+$info_o.CFBundleShortVersionString+"\";"+$LF
+	If (String($info_o.CFBundleVersion)#"")
+		$strings_t:=$strings_t+"CFBundleVersion = \""+String($info_o.CFBundleVersion)+"\";"+$LF
+		$strings_t:=$strings_t+"FndBuildCommit = \""+String($info_o.FndBuildCommit)+"\";"+$LF
+	End if 
 	$strings_t:=$strings_t+"CFBundleGetInfoString = \""+$info_o.CFBundleGetInfoString+"\";"+$LF
 	$strings_t:=$strings_t+"NSHumanReadableCopyright = \""+$info_o.NSHumanReadableCopyright+"\";"
 	

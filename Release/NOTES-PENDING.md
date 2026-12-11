@@ -79,6 +79,12 @@ colour, in the dark scheme.
 
 ## Built, not yet in UPGRADING
 
+### A build number with the version (FND-137)
+
+Each released build carries a build number and commit (for example "build 72 (ab12cd34)"). It
+shows on the About box's Foundation tab, in the component's Get Info string, and is returned
+by `Fnd_Info("build")`. Nothing for the host to do.
+
 ### A shutdown log when a quit stalls (FND-134)
 
 The shutdown log is off by default. A host turns it on with `Fnd_Shell_ShutdownLogEnable(True)`,
