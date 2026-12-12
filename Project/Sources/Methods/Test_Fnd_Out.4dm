@@ -104,7 +104,7 @@ Fnd_Test_Assert($result_t="inactive"; "Info(\"state\") should say \"inactive\" b
 //MARK:- Info, module labels
 
 $result_t:=Fnd_Out_Info("version")
-Fnd_Test_Assert($result_t="6.0"; "the version should be \"6.0\" but is \""+$result_t+"\"")
+Fnd_Test_Assert($result_t="6.1"; "the version should be \"6.1\" but is \""+$result_t+"\"")
 
 $result_t:=Fnd_Out_Info("name")
 Fnd_Test_Assert($result_t="Foundation Output"; "the name should be \"Foundation Output\" but is \""+$result_t+"\"")

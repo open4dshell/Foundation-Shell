@@ -23,7 +23,7 @@
 
 Case of 
 	: ($request_t="version")
-		$reply_t:="6.0"
+		$reply_t:="6.1"
 		
 	: ($request_t="name")
 		$reply_t:="Foundation Toolbar"

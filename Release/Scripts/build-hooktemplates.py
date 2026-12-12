@@ -161,6 +161,8 @@ def main():
             match = next((e for e in entries if e["hash"] == hash_t), None)
             if match:
                 match["releases"].extend(r for r in releases if r not in match["releases"])
+                if note and "note" not in match:  # the working tree's entry has none of its own
+                    match["note"] = note
             else:
                 entry = {"releases": list(releases), "hash": hash_t, "text": text}
                 if note:

@@ -29,7 +29,7 @@ Fnd_Tlbr_Init
 //MARK:- Fnd_Tlbr_Info
 
 $result_t:=Fnd_Tlbr_Info("version")
-Fnd_Test_Assert($result_t="6.0"; "version should be 6.0 but is "+$result_t)
+Fnd_Test_Assert($result_t="6.1"; "version should be 6.1 but is "+$result_t)
 
 $result_t:=Fnd_Tlbr_Info("name")
 Fnd_Test_Assert($result_t#""; "name should answer something but is empty")

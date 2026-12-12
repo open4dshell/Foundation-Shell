@@ -2,7 +2,7 @@
 	"Fnd_Hook_IO_DisplayRecord": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -23,7 +23,7 @@
 	"Fnd_Hook_IO_DisplayTable": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -50,7 +50,7 @@
 	"Fnd_Hook_IO_InputFormButton": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -71,7 +71,7 @@
 	"Fnd_Hook_IO_InputFormMethod": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -92,7 +92,7 @@
 	"Fnd_Hook_IO_OnValidate": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -103,7 +103,7 @@
 	"Fnd_Hook_IO_OutputFormMethod": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -124,7 +124,7 @@
 	"Fnd_Hook_IO_SelectionChanged": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -145,7 +145,7 @@
 	"Fnd_Hook_List_SetEditableLists": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -166,7 +166,7 @@
 	"Fnd_Hook_Menu_UpdateMenuBar": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -187,7 +187,7 @@
 	"Fnd_Hook_Out_ContextMenu": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0"
 			],
 			"hash": "1a80353769aa3a825ac26c377d048eb4118a3029906c44a30c49dac8be7db7f0",
@@ -214,7 +214,7 @@
 	"Fnd_Hook_Out_RowStyle": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -235,10 +235,11 @@
 	"Fnd_Hook_Out_Search": [
 		{
 			"releases": [
-				"6.1.0"
+				"6.1.0-beta.1"
 			],
 			"hash": "ff29fd3d20c9678d94e1becf67e3d0fef660b9dfef6ca7694e917105a92590b6",
-			"text": "// ----------------------------------------------------\r// Project Method: Fnd_Hook_Out_Search ($table_ptr; $searchText_t) --> Object\r\r// Optional. Called when the user types in an output list's search box, before the fields\r//   declared by Fnd_Hook_Out_SearchFields are searched.\r\r// Return an entity selection to display it, or Null to let Foundation search the declared fields.\r//   The search covers the whole table. Empty text (a cleared box) arrives too: return Null to show every record. Fnd_Out_SearchDate reads\r//   the text as a date, returning !00-00-00! when it is not one.\r\r// Access: Shared\r\r// Parameters:\r//   $table_ptr : Pointer : The list's table\r//   $searchText_t : Text : The text typed by the user\r\r// Returns:\r//   $result_o : Object : An entity selection, or Null to use the declared fields\r\r// Created by Foundation on {{date}}.\r//   Foundation calls this hook. Put your code between the markers; the rest may be updated.\r//   Keep it shared: Foundation calls it from the component.\r// ----------------------------------------------------\r\r#DECLARE($table_ptr : Pointer; $searchText_t : Text)->$result_o : Object\r\r//MARK: Example code\r// See https://foundation.open4dshell.com/docs/out\r\r//var $date_d : Date\r//Case of \r//\t: ($table_ptr=(->[Invoices]))\r//\t\t$date_d:=Fnd_Out_SearchDate($searchText_t)\r//\t\tIf ($date_d#!00-00-00!)\r//\t\t\t$result_o:=ds.Invoices.query(\"InvoiceDate = :1\"; $date_d)\r//\t\tElse \r//\t\t\t$result_o:=ds.Invoices.query(\"contact.LastName = :1 or contact.FirstName = :1\"; $searchText_t+\"@\")\r//\t\tEnd if \r//End case \r\r$result_o:=Null  // Null = search the declared fields.\r\r//MARK:- Your code\r//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼\r\r\r\r//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲\r//MARK:- End of your code\r"
+			"text": "// ----------------------------------------------------\r// Project Method: Fnd_Hook_Out_Search ($table_ptr; $searchText_t) --> Object\r\r// Optional. Called when the user types in an output list's search box, before the fields\r//   declared by Fnd_Hook_Out_SearchFields are searched.\r\r// Return an entity selection to display it, or Null to let Foundation search the declared fields.\r//   The search covers the whole table. Empty text (a cleared box) arrives too: return Null to show every record. Fnd_Out_SearchDate reads\r//   the text as a date, returning !00-00-00! when it is not one.\r\r// Access: Shared\r\r// Parameters:\r//   $table_ptr : Pointer : The list's table\r//   $searchText_t : Text : The text typed by the user\r\r// Returns:\r//   $result_o : Object : An entity selection, or Null to use the declared fields\r\r// Created by Foundation on {{date}}.\r//   Foundation calls this hook. Put your code between the markers; the rest may be updated.\r//   Keep it shared: Foundation calls it from the component.\r// ----------------------------------------------------\r\r#DECLARE($table_ptr : Pointer; $searchText_t : Text)->$result_o : Object\r\r//MARK: Example code\r// See https://foundation.open4dshell.com/docs/out\r\r//var $date_d : Date\r//Case of \r//\t: ($table_ptr=(->[Invoices]))\r//\t\t$date_d:=Fnd_Out_SearchDate($searchText_t)\r//\t\tIf ($date_d#!00-00-00!)\r//\t\t\t$result_o:=ds.Invoices.query(\"InvoiceDate = :1\"; $date_d)\r//\t\tElse \r//\t\t\t$result_o:=ds.Invoices.query(\"contact.LastName = :1 or contact.FirstName = :1\"; $searchText_t+\"@\")\r//\t\tEnd if \r//End case \r\r$result_o:=Null  // Null = search the declared fields.\r\r//MARK:- Your code\r//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼\r\r\r\r//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲\r//MARK:- End of your code\r",
+			"note": "Now also called when the user clears the search box, with empty text: return Null to show every record, or your own selection to keep a filter."
 		},
 		{
 			"releases": [
@@ -261,7 +262,7 @@
 	"Fnd_Hook_Out_SearchFields": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -281,7 +282,7 @@
 	"Fnd_Hook_Rec_Delete": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -302,7 +303,7 @@
 	"Fnd_Hook_Rec_New": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -323,7 +324,7 @@
 	"Fnd_Hook_Shell_Administration": [
 		{
 			"releases": [
-				"6.1.0"
+				"6.1.0-beta.1"
 			],
 			"hash": "7086984c99758a5115d74b095a7f85e77fd73cc2203cd622176b8679460ece2b",
 			"text": "// ----------------------------------------------------\r// Project Method: Fnd_Hook_Shell_Administration\r\r// This hook is called to build the shell's Administration dialog.\r\r// Foundation shows the commands from this method in its dialog, once the method has run.\r//   Every user can open the dialog; a command inside the administrator test is offered only to\r//   the Designer, the Administrator and the Administration group. Comment out a standard command\r//   to hide it; add your own by calling Fnd_List_AddItem.\r\r// The method you name must be shared (\"Shared by components and host database\"):\r//   Foundation runs it from the component, which cannot see a method that is not.\r\r// Access: Shared\r\r// Parameters: None\r\r// Returns: Nothing\r\r// Created by Foundation on {{date}}.\r//   Foundation calls this hook. Put your code between the markers; the rest may be updated.\r//   Keep it shared: Foundation calls it from the component.\r// ----------------------------------------------------\r\r//MARK: Example code\r// See https://foundation.open4dshell.com/docs/list\r\r//Fnd_List_AddItem(\"My Command\"; \"MyMethod\")\r//Fnd_List_SortList(\"asc\")  // Sort the commands: \"asc\", \"desc\" or \"none\" (the order they were added)\r\r//MARK:- Foundation's commands\r// Who sees what: every user can open the Administration dialog. A command added\r//   inside the If below is offered only to the Designer, the Administrator and\r//   members of the Administration group; a command added outside it is offered to\r//   every user. Move anything that should not be in every user's hands (passwords,\r//   renumbering records, importing data and the like) inside the If, and wrap\r//   sensitive commands in your own code below in the same test.\r// Comment out any command you don't want offered at all. To offer only your own\r//   commands, leave this section as it is and call Fnd_List_Clear at the start of your\r//   code below: it drops every command added here.\r\rIf ((Current user=\"Designer\") || (Current user=\"Administrator\") || (User in group(Current user; \"Administration\")))  // Administrators only\r\t// 4D's Password Editor:\r\tFnd_List_AddItem(Fnd_Loc_GetString(\"Fnd_Shell\"; \"PasswordEditor\"); Command name(281))\rEnd if \r\r// Every user:\r\r// Foundation's List Editor:\rFnd_List_AddItem(Fnd_Loc_GetString(\"Fnd_Shell\"; \"ListEditor\"); \"Fnd_List_Editor\")\r\r// Foundation's Sequence Number Editor:\rFnd_List_AddItem(Fnd_Loc_GetString(\"Fnd_Shell\"; \"SequenceNumberEditor\"); \"Fnd_SqNo_Editor\")\r\r// 4D's Import and Export editors:\rFnd_List_AddItem(Fnd_Loc_GetString(\"Fnd_Shell\"; \"ImportEditor\"); Command name(665)+\"(\\\"\\\")\")\rFnd_List_AddItem(Fnd_Loc_GetString(\"Fnd_Shell\"; \"ExportEditor\"); Command name(666)+\"(\\\"\\\")\")\r\r//MARK:- End of Foundation's commands\r\r//MARK:- Your code\r//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼\r\r\r\r//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲\r//MARK:- End of your code\r",
@@ -351,7 +352,7 @@
 	"Fnd_Hook_Shell_Find": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0"
 			],
 			"hash": "eae9edd4aeb7998a596c03c724c2ff2a95741b07d2d4b9aaa752e8b030f8c6b7",
@@ -378,7 +379,7 @@
 	"Fnd_Hook_Shell_InitPlugins": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -399,7 +400,7 @@
 	"Fnd_Hook_Shell_ModifyRecords": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0"
 			],
 			"hash": "f4ca74d1947f6f9f5e0ff7ae68d0491fc17af0a13ee9bdcc956a60988e3538ac",
@@ -426,7 +427,7 @@
 	"Fnd_Hook_Shell_NavPalette": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0"
 			],
 			"hash": "2de4038da99c92c87e6830a5ddb257cebdffe6420c389eb7a8fb1cfa3628d064",
@@ -453,7 +454,7 @@
 	"Fnd_Hook_Shell_OpenTable": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -474,7 +475,7 @@
 	"Fnd_Hook_Shell_Print": [
 		{
 			"releases": [
-				"6.1.0"
+				"6.1.0-beta.1"
 			],
 			"hash": "af84c3d8bcf3b4084310a39f2e71833129893fa0403e589899784e16a7f2d20b",
 			"text": "// ----------------------------------------------------\r// Project Method: Fnd_Hook_Shell_Print\r\r// This hook is called to build the shell's Print dialog.\r\r// Foundation shows the commands from this method in its dialog, once the method has run.\r//   Every user can open the dialog; a command inside the administrator test is offered only to\r//   the Designer, the Administrator and the Administration group. Comment out a standard command\r//   to hide it; add your own by calling Fnd_List_AddItem.\r\r// The method you name must be shared (\"Shared by components and host database\"):\r//   Foundation runs it from the component, which cannot see a method that is not.\r\r// Access: Shared\r\r// Parameters: None\r\r// Returns: Nothing\r\r// Created by Foundation on {{date}}.\r//   Foundation calls this hook. Put your code between the markers; the rest may be updated.\r//   Keep it shared: Foundation calls it from the component.\r// ----------------------------------------------------\r\r//MARK: Example code\r// See https://foundation.open4dshell.com/docs/list\r\r//Fnd_List_AddItem(\"My Report\"; \"MyMethod\")\r//Fnd_List_SortList(\"asc\")  // Sort the commands: \"asc\", \"desc\" or \"none\" (the order they were added)\r\r//MARK:- Foundation's commands\r// Who sees what: every user can open the Print dialog. A command added inside the\r//   If below is offered only to the Designer, the Administrator and members of the\r//   Administration group; a command added outside it is offered to every user. Move\r//   anything that should not be in every user's hands (a report that shows salaries,\r//   say, or the editors themselves) inside the If, and wrap sensitive commands in\r//   your own code below in the same test.\r// Comment out any command you don't want offered at all. To offer only your own\r//   commands, leave this section as it is and call Fnd_List_Clear at the start of your\r//   code below: it drops every command added here.\r\rIf ((Current user=\"Designer\") || (Current user=\"Administrator\") || (User in group(Current user; \"Administration\")))  // Administrators only\r\t// Nothing here yet: Foundation offers both editors to every user.\rEnd if \r\r// Every user:\r\r// 4D's Quick Report Editor:\rFnd_List_AddItem(Fnd_Loc_GetString(\"Fnd_Shell\"; \"ReportEditor\"); \"Fnd_Prnt_QuickReportEditor\")\r\r// 4D's Label Editor:\rFnd_List_AddItem(Fnd_Loc_GetString(\"Fnd_Shell\"; \"LabelEditor\"); \"Fnd_Prnt_LabelEditor\")\r\r//MARK:- End of Foundation's commands\r\r//MARK:- Your code\r//▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼\r\r\r\r//▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲\r//MARK:- End of your code\r",
@@ -502,7 +503,7 @@
 	"Fnd_Hook_Shell_QueryEditor": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0"
 			],
 			"hash": "cf0c28730973ba5f96e5f6f3067a88aa55e4260fa019fad612714d15e62d2fab",
@@ -529,7 +530,7 @@
 	"Fnd_Hook_Shell_Quit": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -550,7 +551,7 @@
 	"Fnd_Hook_Shell_Setup": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -571,7 +572,7 @@
 	"Fnd_Hook_Shell_Sort": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0"
 			],
 			"hash": "2e2a15a5c7336b09824cdd656f5f5fde2931a939a9a5c2f3cf6502bdd0f709e2",
@@ -598,7 +599,7 @@
 	"Fnd_Hook_Shell_SpecialFunctions": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -619,7 +620,7 @@
 	"Fnd_Hook_Shell_Startup": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -640,7 +641,7 @@
 	"Fnd_Hook_Shell_VirtualStructure": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -661,7 +662,7 @@
 	"Fnd_Hook_SqNo_SetIDField": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],
@@ -682,7 +683,7 @@
 	"Fnd_Hook_Tbl_UserCanDisplay": [
 		{
 			"releases": [
-				"6.1.0",
+				"6.1.0-beta.1",
 				"6.0.0",
 				"6.0.0-rc.1"
 			],

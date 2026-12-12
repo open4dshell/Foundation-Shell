@@ -1,5 +1,19 @@
 [
 	{
+		"version": "6.1.0-beta.1",
+		"items": [
+			"The first beta of Foundation 6.1. Run the installer in each database, and review the hook methods it lists.",
+			"A modern toolbar, as an alternative to the classic one, which is unchanged and stays unless you switch. The installer stores both as host forms; Fnd_Dev_ToolbarMode(\"modern\") or (\"classic\") switches between them in an interpreted database without quitting. Three icon sets ship inside Foundation (Modern, Modern Light and Classic); the installer shows each, and installs the ones you tick so they are sharpest and follow dark mode. Fnd_Tlbr_Appearance sets the toolbar's look at startup.",
+			"View Options is restyled, and has a Toolbar Appearance section where each user chooses the icon set, buttons, colouring, background and colour scheme, overriding your settings for that user alone. Fnd_Out_ViewOptionsShow hides the palette or that section.",
+			"Lists: Select > Fit Column Widths (Cmd-Option-R) sizes the columns to their contents, and a new spare-width setting (Fnd_Out_SpareWidth) chooses where unused width goes. Users' saved column widths and order are dropped when your Standard columns change.",
+			"Fnd_Hook_Out_Search is now also called when the search box is cleared, with empty text: return Null to show every record. The installer offers the new version of the hook.",
+			"Much more of Foundation can run in preemptive processes: 275 shared methods, up from 7, including all of Fnd_Text, Fnd_Log, Fnd_Data and Fnd_File. Nothing to do; host methods that call only these can now be marked capable.",
+			"New: Fnd_Shell_ShutdownLogEnable(True) writes a log of each quit to the Logs folder, naming any process that stops it. Off by default. Fnd_Info(\"build\") returns the build number shown in the About box.",
+			"Code Editor macros now come with Foundation: method, function and form headers and more, named with an _f suffix.",
+			"Fixed: a damaged preferences file from before 6.0 stopped the database opening; a preference could be replaced by its default at startup; a log archive could be overwritten when the log passed its size limit twice in a second."
+		]
+	},
+	{
 		"version": "6.0.0",
 		"items": [
 			"Foundation 6.0.0, the first full release of Foundation 6. Run the installer in each database once it is installed, and go through every hook method it lists for review.",
