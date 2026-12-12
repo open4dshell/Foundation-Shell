@@ -258,7 +258,12 @@ The beta is built by hand. The tag-driven runner (below) follows it.
     * Upload the DMGs, ZIPs and checksums file to the release's download folder,
       and add the release to `foundation/download/releases.json` in the
       `open4dshell.com` site repository (its `AGENTS.md` describes the page build
-      and the News item).
+      and the News item), then `node scripts/build-download.mjs`. Put
+      `USAGE-NOTES.md` in the folder too, as `Foundation-<version>-USAGE-NOTES.md`.
+    * **A final release only:** the site's News item, the version on its home
+      and Getting started pages, and the Guide and method reference rebuilt
+      from this repository. A beta or rc gets the download-page entry alone, so
+      the published documentation keeps describing the last final release.
     * Create the GitHub release from the tag. A beta or release candidate is a
       **pre-release**, so it is never shown as Latest:
 
@@ -268,7 +273,8 @@ The beta is built by hand. The tag-driven runner (below) follows it.
 
       The notes point to the download page, list the four targets with the 4D
       each was built on, give the SHA-256s, and summarise the `UPGRADING.md`
-      section. A final release omits `--prerelease`.
+      section. Attach `USAGE-NOTES.md` as `Foundation-<version>-USAGE-NOTES.md`.
+      A final release omits `--prerelease`.
     * Announce only a final release (6.1.0, not its betas or release
       candidates). A beta or rc is published on the download page and as a
       GitHub pre-release, and is not announced. Public notices are for readers
