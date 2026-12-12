@@ -28,25 +28,27 @@ Unusual:
 
 ## `v6.1.0-beta.1`
 
-- **Commit:** <hash>, build <n> (filled in at the Record step)
-- **Tagged:** <date>
+- **Commit:** `14fc369`, build 76 (`14fc3696`)
+- **Tagged:** 2026-12-12
 
 | Target | Artefact | SHA-256 | Built on |
 |---|---|---|---|
-| 20L | `Foundation-6.1.0-beta.1-20L.dmg` | `<sha256>` | 4D 20.9 (build …) |
-| 20L | `Foundation-6.1.0-beta.1-20L.zip` | `<sha256>` | same build |
-| 20R | `Foundation-6.1.0-beta.1-20R.dmg` | `<sha256>` | 4D 20 R10 (build …) |
-| 20R | `Foundation-6.1.0-beta.1-20R.zip` | `<sha256>` | same build |
-| 21L | `Foundation-6.1.0-beta.1-21L.dmg` | `<sha256>` | 4D 21.x (build …) |
-| 21L | `Foundation-6.1.0-beta.1-21L.zip` | `<sha256>` | same build |
-| 21R | `Foundation-6.1.0-beta.1-21R.dmg` | `<sha256>` | 4D 21 R… (build …) |
-| 21R | `Foundation-6.1.0-beta.1-21R.zip` | `<sha256>` | same build |
+| 20L | `Foundation-6.1.0-beta.1-20L.dmg` | `8214e32ad7ea4a393b06cef4286be2694a0d9f063276199aa5d8343dafda015f` | 4D 20.9 (build 20.102100) |
+| 20L | `Foundation-6.1.0-beta.1-20L.zip` | `71d76d0c61bb62d2f9764547ea6bf08c51cdfc69b1a86920fbda728f51ca6cbe` | same build |
+| 20R | `Foundation-6.1.0-beta.1-20R.dmg` | `b2b9d8117d86a7a1ce0c926039483431b4a404f79f0f06fc5c8a9ca7e967da63` | 4D 20 R10 (build 20R10.100310) |
+| 20R | `Foundation-6.1.0-beta.1-20R.zip` | `79296dee5c7c22a2e18c2b5cef53a9b87d79a6bd6948ba3c062f91b249338e13` | same build |
+| 21L | `Foundation-6.1.0-beta.1-21L.dmg` | `0a17b2a65d514823245c89e7fc8d232582fb426e5a098fdac8c6afc4509ca2e1` | 4D 21.2 (build 21.100639) |
+| 21L | `Foundation-6.1.0-beta.1-21L.zip` | `f85ecb5b0c0a9100adc3ef34447cb6c5cf357a5856bd804c72eaf63f2fd8158e` | same build |
+| 21R | `Foundation-6.1.0-beta.1-21R.dmg` | `8d5fc276cd7704f7b0801f25706d509ac7670d3f43976c036d1776da418c4322` | 4D 21 R4 (build 21R4.100185) |
+| 21R | `Foundation-6.1.0-beta.1-21R.zip` | `0982acf25c87cff858af32ac5e962b67cf63a1eff20665fdb01b40ef03d65b55` | same build |
 
 All four are code signed and notarised. Each target also ships as
 `Foundation-6.1.0-beta.1-<token>.zip`, the same component for Windows hosts; its
 SHA-256 is in `Foundation-6.1.0-beta.1-checksums.txt`.
 
 Unusual:
+
+- **Unit tests at the tag, headless:** 2484 passed on 20.9, 20 R10 and 21.2, 2471 on 21 R4 (the same 13-test gap as 6.0.0); 0 failed. Compile 0 errors; 12 warnings on 20.9, 19 elsewhere. The 20 R10 and 21.2 builds logged an intercepted 4D dialog (on 21.2, the offer to import components 4D used to include); neither stopped the build.
 
 - **The first release from the public repository's own history**, and the first with a
   build number (FND-137): the commit count of the tagged commit, counted from the 6.0.0
