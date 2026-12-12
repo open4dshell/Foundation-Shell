@@ -26,6 +26,36 @@ Unusual:
 - …
 ```
 
+## `v6.1.0-beta.1`
+
+- **Commit:** <hash>, build <n> (filled in at the Record step)
+- **Tagged:** <date>
+
+| Target | Artefact | SHA-256 | Built on |
+|---|---|---|---|
+| 20L | `Foundation-6.1.0-beta.1-20L.dmg` | `<sha256>` | 4D 20.9 (build …) |
+| 20L | `Foundation-6.1.0-beta.1-20L.zip` | `<sha256>` | same build |
+| 20R | `Foundation-6.1.0-beta.1-20R.dmg` | `<sha256>` | 4D 20 R10 (build …) |
+| 20R | `Foundation-6.1.0-beta.1-20R.zip` | `<sha256>` | same build |
+| 21L | `Foundation-6.1.0-beta.1-21L.dmg` | `<sha256>` | 4D 21.x (build …) |
+| 21L | `Foundation-6.1.0-beta.1-21L.zip` | `<sha256>` | same build |
+| 21R | `Foundation-6.1.0-beta.1-21R.dmg` | `<sha256>` | 4D 21 R… (build …) |
+| 21R | `Foundation-6.1.0-beta.1-21R.zip` | `<sha256>` | same build |
+
+All four are code signed and notarised. Each target also ships as
+`Foundation-6.1.0-beta.1-<token>.zip`, the same component for Windows hosts; its
+SHA-256 is in `Foundation-6.1.0-beta.1-checksums.txt`.
+
+Unusual:
+
+- **The first release from the public repository's own history**, and the first with a
+  build number (FND-137): the commit count of the tagged commit, counted from the 6.0.0
+  snapshot, stamped into each export by `build-headless.sh`.
+- **The first with `USAGE-NOTES.md`**, notes for the people using a host application.
+  It is not yet in the DMGs; it is attached to the GitHub release instead.
+- **A beta, published but not announced.** From 6.1 only a final release is announced.
+- Module versions: `Fnd_Tlbr` and `Fnd_Out` raised to 6.1; the rest stay at 6.0.
+
 ## `v6.0.0`
 
 - **Commit:** `d6f3d0c`, this repository's one 6.0.0 commit; the development history before it is private

@@ -234,6 +234,145 @@ is `Guide/`, and the reference is at <https://foundation.open4dshell.com/docs/>.
 
 ---
 
+## 6.1.0-beta.1 (beta, December 2026)
+
+The first beta of Foundation 6.1. Run `Fnd_Shell_Installer` once in each host,
+interpreted, and review the hook methods it lists: three hook templates changed. What
+the people using your application will notice is in `USAGE-NOTES.md`, ready to copy
+into your own help.
+
+### Breaking
+
+No shared method was removed or had its parameters narrowed. Three gain a trailing
+optional parameter (see Additive).
+
+### Behavioural
+
+**`Fnd_Hook_Out_Search` is called when the search box is cleared**, with empty text.
+Before, a cleared box showed every record without calling the hook. Return Null for
+empty text to keep that behaviour, or a selection of your own to keep a filter. A hook
+that searches on whatever text it is given may now return nothing, or everything, when
+the box is cleared: check yours. The hook review offers the new template, which shows
+the test.
+
+**Users' saved column layouts give way to yours.** A saved column width wider than the
+list now goes back to the declared width, and a user's saved column order and widths
+for a list are dropped when its Standard columns have changed in your code.
+
+**Two hook templates explain more**: `Fnd_Hook_Shell_Administration` and
+`Fnd_Hook_Shell_Print` say how to offer only your own commands (call `Fnd_List_Clear`
+at the start of your code), and arrows mark the gap for your code. Nothing changes in
+what they do.
+
+**A log archive made in the same second as another** is named
+`… (2026-12-07T181713-2).txt.zip` instead of replacing it. Present in 6.0.0, with
+`Fnd_Log_MaximumSize` set.
+
+**Fixed:** a damaged preferences file from before 6.0 (`.plist` or `.xml`) stopped the
+database opening, the error handler looping at startup; and a process reading a
+preference while another was still loading the preferences file could store the
+default over the saved value. Both present in 6.0.0.
+
+### Additive
+
+**A modern toolbar**, as an alternative to the classic one, which is unchanged and
+stays unless you switch.
+
+* The installer stores both toolbars as host forms, `Fnd_Tlbr_ToolbarClassic` and
+  `Fnd_Tlbr_ToolbarModern`, and installs `Fnd_Tlbr_Toolbar` as a copy of the classic.
+* `Fnd_Dev_ToolbarMode("modern")` or `("classic")` replaces `Fnd_Tlbr_Toolbar` with a
+  copy of the stored form, in an interpreted database, without quitting. Forms that
+  inherit the toolbar need no edit. If `Fnd_Tlbr_Toolbar` has changes its stored form
+  lacks, you choose to save them into it or discard them. Windows already open keep
+  their toolbar until reopened.
+* `Fnd_Tlbr_Appearance` sets the look, once, at startup: `Fnd_Tlbr_Background` (Auto,
+  Lighter, Darker, Clear), `Fnd_Tlbr_Buttons` (Plain, Round), `Fnd_Tlbr_Colour`
+  (Single, Tinted; Classic ignores it) and `Fnd_Tlbr_Icons` (Lucide, Phosphor,
+  Classic).
+* Three icon sets ship inside Foundation: Modern (Lucide, the default), Modern Light
+  (Phosphor) and Classic (the Harmony icons in the modern format). They cover every
+  classic `Fnd_Bttn_` name. A set is sharpest, and follows dark mode, once installed
+  in the host at `Resources/Foundation/Toolbar/<set>/`: the installer shows each set
+  with examples and installs the ones you tick, and `Fnd_Dev_ToolbarIcons` installs a
+  set, or chosen icons, at any time.
+* `Fnd_Tlbr_Button_Add`, `Fnd_Tlbr_Button_Insert` and `Fnd_Tlbr_Button_Icon` take a
+  trailing optional icon set, so one button can use another set.
+* A Foundation icon is looked for in the alternative picture folder
+  (`Fnd_Bttn_AlternativePicturePath`, when it is inside the host's Resources folder),
+  then the host's copy of the set, then Foundation's, then the classic picture. A
+  modern picture is four frames, top to bottom (normal, clicked, rollover, disabled),
+  with optional `@2x`, `_dark` and `@2x_dark` files. A host icon not named `Fnd_Bttn_`
+  goes in `Resources/Foundation/Toolbar/<name>.png`; until it has one, it keeps its
+  classic picture.
+* The About box credits Lucide and Phosphor; each set's licence ships with it.
+
+**View Options** is restyled after the macOS view palettes, and gains a **Toolbar
+Appearance** section where each user chooses the icon set, buttons, colouring,
+background and colour scheme, saved for that user and overriding `Fnd_Tlbr_Appearance`;
+Reset returns to yours. `Fnd_Out_ViewOptionsShow(part{; show})`, called at startup,
+hides the palette (`Fnd_Out_ViewOptionsPanel`; its Select menu item is then left out)
+or its Toolbar Appearance section (`Fnd_Out_ViewOptionsToolbar`).
+
+**Fit Column Widths and spare width.** Select > Fit Column Widths (Cmd-Option-R), also
+a button on the View Options Columns page, sizes each visible column to its title and
+the first three screens of rows, at most two-fifths of the list; picture columns keep
+theirs. `Fnd_Out_FitColumns({pages})` does the same from your code. A new list
+setting, `Fnd_Out_SpareWidth` (`Fnd_Out_SpareNone`, the default and the 6.0 behaviour,
+`Fnd_Out_SpareLast`, `Fnd_Out_SpareText`), decides where the width left over goes; it is
+carried by layouts, defaults and the palette.
+
+**Much of Foundation can run in preemptive processes**: 275 of the 692 shared methods,
+up from 7. Every shared method of `Fnd_Data`, `Fnd_Ext`, `Fnd_File`, `Fnd_Info`,
+`Fnd_Log`, `Fnd_Obj`, `Fnd_RegG`, `Fnd_SVG`, `Fnd_Tbl`, `Fnd_Test` and `Fnd_Text`; all
+but one or two of `Fnd_Msg`, `Fnd_Pref`, `Fnd_Prnt`, `Fnd_Pswd`, `Fnd_Reltd`, `Fnd_Sort`,
+`Fnd_SqNo` and `Fnd_VS`; most of `Fnd_Date`, `Fnd_Reg` and `Fnd_Gen`; some of `Fnd_Shell`
+and `Fnd_Loc`. Windows, lists, menus, toolbars and dialogs stay cooperative. Nothing to
+do; a host method that calls only these can now be marked capable. To know:
+
+* Hooks always run cooperatively.
+* A preemptive process may be the first to call Foundation: the setup that is not
+  thread-safe runs in a short-lived cooperative process, and the caller waits.
+* An alert raised in a preemptive process opens in a cooperative one, and the caller
+  waits until it is dismissed. Do not raise one inside a `Use` block.
+* Outside a trigger, a preemptive process must pass `Fnd_SqNo_SetRecordID` its table,
+  and `Fnd_Pref_SetWindow` its coordinates.
+* In a compiled host the log writer and its timer run preemptively.
+
+**A shutdown log** for a quit that stalls. `Fnd_Shell_ShutdownLogEnable(True)`, for
+example in `Fnd_Hook_Shell_Startup`, makes each quit write
+`Fnd_Shell Shutdown (<date and time>).txt` to the host's Logs folder: each stage, a
+table of the processes running, every 3 seconds the windows or processes still being
+waited for, and at the 30-second timeout every process left. Off by default; the files
+accumulate until you delete them.
+
+**A build number.** Each released build carries the number and commit it was built
+from, such as "build 76 (ab12cd34)": on the About box's Foundation tab, in the
+component's Get Info string, and from `Fnd_Info("build")`.
+
+**Code Editor macros come with Foundation.** A host's Code Editor gains `PHead_f`,
+`FHead_f`, `OHead_f`, `FMHead_f`, `CHead_f`, `CodeModif_f`, `AutoStart_f`,
+`AutoWindow_f`, `AccessStorage_f` and `AccessSingleton_f`; the `_f` suffix keeps them
+apart from macros of your own. `AccessSingleton_f` writes a shared singleton, so it
+needs 4D 20 R5 or later. Optional: to put a header on every new method, copy
+`Resources/Fnd_Macros/Fnd AutoHeader.xml` from the component into a `Macros v2` folder
+(the README beside it says where). New shared method `Fnd_Dev_Macro`, called by the
+macros.
+
+**New shared method `Fnd_List_SetLoadedList`**, called by a formula Foundation runs in
+the host when the list editor loads a host list. Nothing to call.
+
+### Known issues
+
+* **The AutoHeader macro is untested** in a host; the macros in `Fnd Macros.xml` are.
+* **The preemptive work has not been run on 4D Server.**
+* **Included lists are for the DIALOG route only**, as in 6.0.0: open record windows
+  with `Fnd_IO_UseDialog(True)`.
+* **A row colour chosen in View Options is fixed** in dark mode (FND-112);
+  Option-click the swatch to return it to automatic.
+* **Replacing a superseded form is done by hand** (FND-108), as in 6.0.0.
+
+---
+
 ## 6.0.0 (1 December 2026)
 
 The first full release of Foundation 6. What follows is what changed since rc.1. Run

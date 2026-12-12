@@ -269,8 +269,11 @@ The beta is built by hand. The tag-driven runner (below) follows it.
       The notes point to the download page, list the four targets with the 4D
       each was built on, give the SHA-256s, and summarise the `UPGRADING.md`
       section. A final release omits `--prerelease`.
-    * Announce it to testers. Public notices are for readers who have never
-      heard of Foundation: no module names, which stay in the release notes.
+    * Announce only a final release (6.1.0, not its betas or release
+      candidates). A beta or rc is published on the download page and as a
+      GitHub pre-release, and is not announced. Public notices are for readers
+      who have never heard of Foundation: no module names, which stay in the
+      release notes.
 
 ## The FPS demo
 
