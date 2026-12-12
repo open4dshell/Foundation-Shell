@@ -90,6 +90,15 @@ the cleared-search hook change, the macros, `Fnd_List_SetLoadedList`, the preemp
 work, the log-archive fix and the two preferences fixes. Earlier drains are recorded in
 the `UPGRADING.md` sections they went into.
 
+### `Fnd_Dev_ToolbarIconsConvert` (6.1)
+
+Turns the host's own classic toolbar pictures (`<name>_a.png` and `_b.png`) into modern
+Round, Plain and Small strips with @2x and dark versions, written to
+`Resources/Foundation/Toolbar/`, where the modern toolbar finds them. Call it from a
+host method; with no parameter it reads Foundation's alternative picture folder.
+**For users:** the host's own toolbar icons look sharp, and follow dark mode and the
+chosen button style.
+
 ## For the release, not for UPGRADING
 
 Site work that FND-105 needs at release, beyond the usual rebuilds in the site

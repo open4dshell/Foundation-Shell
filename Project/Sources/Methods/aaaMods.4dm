@@ -60,6 +60,10 @@ Case of
 				//MARK: 12 December
 				
 			: ($ModDate_d=!2026-12-12!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Dev_ToolbarIconsConvert  // New: turns the host's own _a/_b toolbar pictures into modern Round, 24 and 16 strips
+				Fnd_Tlbr_IconConvert  // New: one icon's twelve modern files
+				Fnd_Tlbr_IconStrip  // New: draws one strip through SVG
+				Fnd_Tlbr_ModernIcon  // A host's own icon in Round and Small versions
 				Fnd_Out_ViewOptionsShow  // New: shows or hides the View Options palette (and its menu item) or its Toolbar Appearance section
 				Fnd_Out_ViewOptionsSections  // New: the palette's Toolbar Appearance and List Appearance sections, with disclosure triangles
 				Fnd_Out_ViewOptionsProcess  // Shows the palette again in the same window after a colour scheme change

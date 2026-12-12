@@ -168,6 +168,7 @@
 			"Fnd_Dev_SchedStart",
 			"Fnd_Dev_SchedStop",
 			"Fnd_Dev_ToolbarIcons",
+			"Fnd_Dev_ToolbarIconsConvert",
 			"Fnd_Dev_ToolbarMode",
 			"Fnd_Dev_WriteClassDocumentation",
 			"Fnd_Dev_WriteDocumentation"
@@ -1283,7 +1284,9 @@
 			"Fnd_Tlbr_Divider_Add",
 			"Fnd_Tlbr_Divider_GetPicture",
 			"Fnd_Tlbr_FormMethod",
+			"Fnd_Tlbr_IconConvert",
 			"Fnd_Tlbr_IconStem",
+			"Fnd_Tlbr_IconStrip",
 			"Fnd_Tlbr_Info",
 			"Fnd_Tlbr_Init",
 			"Fnd_Tlbr_ModernButtons",

@@ -21,8 +21,13 @@
 
 var $result_t; $name_t; $developer_t; $other_t : Text
 var $saved_o : Object
-var $picture_pic : Picture
+var $picture_pic; $blank_pic : Picture
 var $count_i; $left_i; $top_i; $right_i; $bottom_i; $object_i; $drawn_i : Integer
+var $svg_t; $ref_t; $scratch_t; $file_t : Text
+var $source_d; $target_d; $scratchRoot_d : 4D.Folder
+var $file_f : 4D.File
+var $sizes_o : Object
+var $width_i; $height_i; $written_i : Integer
 
 Fnd_Tlbr_Init
 
@@ -238,6 +243,46 @@ Fnd_Test_Assert(Fnd_Tlbr_UserAppearance(Fnd_Tlbr_Icons)=""; "an empty setting sh
 For each ($name_t; $saved_o)
 	Fnd_Tlbr_UserAppearance($name_t; String($saved_o[$name_t]))
 End for each 
+
+//MARK:- Fnd_Tlbr_IconConvert
+
+$scratch_t:="FndTlbrIconTest_"+String(Random)+"_"+String(Milliseconds)
+$scratchRoot_d:=Folder(Temporary folder; fk platform path).folder($scratch_t)
+$source_d:=$scratchRoot_d.folder("source")
+$target_d:=$scratchRoot_d.folder("target")
+$source_d.create()
+
+$svg_t:="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\"><rect x=\"4\" y=\"4\" width=\"24\" height=\"24\" fill=\"#CC3300\"/></svg>"
+$ref_t:=DOM Parse XML variable($svg_t)
+SVG EXPORT TO PICTURE($ref_t; $picture_pic; Copy XML data source)
+DOM CLOSE XML($ref_t)
+CONVERT PICTURE($picture_pic; ".png")
+WRITE PICTURE FILE($source_d.file("Probe_a.png").platformPath; $picture_pic; ".png")  // No _b, to use the fallback
+
+$count_i:=Fnd_Tlbr_IconConvert($source_d; "Probe"; $target_d)
+Fnd_Test_Assert($count_i=12; "converting an icon should write 12 files but wrote "+String($count_i))
+
+$written_i:=0
+For each ($file_f; $target_d.files(fk ignore invisible))
+	If ($file_f.extension=".png")
+		$written_i+=1
+	End if 
+End for each 
+Fnd_Test_Assert($written_i=12; "there should be 12 png files in the target but there are "+String($written_i))
+
+$sizes_o:=New object("Round_Probe@2x.png"; New collection(64; 256); "Probe.png"; New collection(24; 96); "16_Probe_dark.png"; New collection(16; 64))
+For each ($file_t; $sizes_o)
+	$picture_pic:=$blank_pic  // Fresh state
+	READ PICTURE FILE($target_d.file($file_t).platformPath; $picture_pic)
+	PICTURE PROPERTIES($picture_pic; $width_i; $height_i)
+	Fnd_Test_Assert($width_i=$sizes_o[$file_t][0]; $file_t+" should be "+String($sizes_o[$file_t][0])+" wide but is "+String($width_i))
+	Fnd_Test_Assert($height_i=$sizes_o[$file_t][1]; $file_t+" should be "+String($sizes_o[$file_t][1])+" high but is "+String($height_i))
+End for each 
+
+$count_i:=Fnd_Tlbr_IconConvert($source_d; "NoSuchIcon"; $target_d)
+Fnd_Test_Assert($count_i=0; "a missing icon should write nothing but wrote "+String($count_i))
+
+$scratchRoot_d.delete(Delete with contents)
 
 //MARK:- leave the process as it was found
 

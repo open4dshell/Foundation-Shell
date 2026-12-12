@@ -555,6 +555,9 @@ If (False)  // So we never run this as code.
 	C_LONGINT(Fnd_Dev_ToolbarIcons; $0)
 	C_TEXT(Fnd_Dev_ToolbarIcons; $1)
 	C_COLLECTION(Fnd_Dev_ToolbarIcons; $2)
+	C_LONGINT(Fnd_Dev_ToolbarIconsConvert; $0)
+	C_TEXT(Fnd_Dev_ToolbarIconsConvert; $1)
+	C_COLLECTION(Fnd_Dev_ToolbarIconsConvert; $2)
 	C_TEXT(Fnd_Dev_ToolbarMode; $1)
 	
 	C_TEXT(Fnd_FCS_ParseParameterLine; $1)
@@ -2012,6 +2015,15 @@ If (False)  // So we never run this as code.
 	C_LONGINT(Fnd_Tlbr_ModernIcon; $1)
 	
 	C_TEXT(Fnd_Tlbr_IconStem; $0; $1)
+	
+	C_LONGINT(Fnd_Tlbr_IconConvert; $0)
+	C_OBJECT(Fnd_Tlbr_IconConvert; $1; $3)
+	C_TEXT(Fnd_Tlbr_IconConvert; $2)
+	
+	C_PICTURE(Fnd_Tlbr_IconStrip; $0)
+	C_TEXT(Fnd_Tlbr_IconStrip; $1; $4; $5)
+	C_LONGINT(Fnd_Tlbr_IconStrip; $2)
+	C_BOOLEAN(Fnd_Tlbr_IconStrip; $3)
 	
 	C_LONGINT(Fnd_Tlbr_Object_Draw; $1; $3; $4; $5; $6)
 	C_TEXT(Fnd_Tlbr_Object_Draw; $2)

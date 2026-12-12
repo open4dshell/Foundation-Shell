@@ -13,7 +13,9 @@
 //   Foundation's own copy of the set, which cannot change with dark mode while the form is open
 //   the classic picture, as the classic toolbar draws it
 // The developer's own icon comes from the host's Resources/Foundation/Toolbar folder, or
-//   is drawn as the classic toolbar draws it.
+//   is drawn as the classic toolbar draws it. Round_<name>.png is used for
+//   Round buttons and 16_<name>.png for the Small styles, when there is one, else <name>.png.
+//   Fnd_Dev_ToolbarIconsConvert makes all three from the host's classic pictures.
 
 // Access: Private
 
@@ -25,6 +27,7 @@
 
 // Created by Wayne Stewart (Claude) (2026-12-09)
 // Wayne Stewart (Claude), 2026-12-11 - icon sets, per button too; the alternative picture folder first
+// Wayne Stewart (Claude), 2026-12-12 - a host's own icon in Round and Small versions
 // ----------------------------------------------------
 
 #DECLARE($objectNumber_i : Integer)->$icon_t : Text
@@ -83,8 +86,28 @@ If ($name_t#"")
 		End if 
 		
 	Else   // The developer's own
-		$file_t:="Foundation/Toolbar/"+$name_t+".png"
-		If (File("/RESOURCES/"+$file_t; *).exists)
+		// Round and Small versions first, then the plain one
+		If ((Fnd_Tlbr_Appearance(Fnd_Tlbr_Buttons)="Round") & ($size_t="24_"))
+			$file_t:="Foundation/Toolbar/Round_"+$name_t+".png"
+		Else 
+			If ($size_t="16_")
+				$file_t:="Foundation/Toolbar/16_"+$name_t+".png"
+			Else 
+				$file_t:=""
+			End if 
+		End if 
+		If ($file_t#"")
+			If (Not(File("/RESOURCES/"+$file_t; *).exists))
+				$file_t:=""
+			End if 
+		End if 
+		If ($file_t="")
+			$file_t:="Foundation/Toolbar/"+$name_t+".png"
+			If (Not(File("/RESOURCES/"+$file_t; *).exists))
+				$file_t:=""
+			End if 
+		End if 
+		If ($file_t#"")
 			$icon_t:="file:"+$file_t
 		End if 
 	End if 
