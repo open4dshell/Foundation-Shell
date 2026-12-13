@@ -172,7 +172,7 @@ Case of
 		$width_i:=Choose($inField_ptr[fo_width]#Null; $inField_ptr[fo_width]; 0)
 		
 		$style_i:=Choose($inField_ptr[fo_style]#Null; $inField_ptr[fo_style]; Plain)
-		$header_t:=Choose($inField_ptr[fo_title]#Null; $inField_ptr[fo_title]; Fnd_Out_fieldName($formula_t))
+		$header_t:=Choose($inField_ptr[fo_title]#Null; $inField_ptr[fo_title]; Fnd_Out_fieldName($formula_t; Fnd.out.currentTable))
 		If ($inField_ptr[fo_visible]#Null)
 			$visible_b:=$inField_ptr[fo_visible]
 			$visibleSupplied_b:=True
@@ -185,7 +185,7 @@ Case of
 		End if 
 		$fieldType_i:=Fnd_Out_fieldType($formula_t)
 		If (Length($header_t)=0)
-			$header_t:=Fnd_Out_fieldName($formula_t)
+			$header_t:=Fnd_Out_fieldName($formula_t; Fnd.out.currentTable)
 		End if 
 		
 End case 

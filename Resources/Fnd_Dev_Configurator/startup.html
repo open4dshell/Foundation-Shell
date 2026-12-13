@@ -1,0 +1,8 @@
+<h1>Database methods (On Startup and On Exit)</h1>
+<p>Foundation starts and quits only when your database's On Startup and On Exit methods call it. This item creates whichever of the two your database lacks, each with a single line: <code>Fnd_Shell_OnStartup</code> or <code>Fnd_Shell_OnExit</code>.</p>
+<h2>What it changes</h2>
+<p>It adds <code>onStartup.4dm</code> and <code>onExit.4dm</code> to your project's database methods, only where there is none. A database method you already have is never read or changed. If you have both, this item is not available.</p>
+<h2>Can it be undone</h2>
+<p>Yes. Delete the method, or remove the line, in the 4D method editor.</p>
+<h2>Restart</h2>
+<p>Yes, to take effect. Foundation starts when the database next opens.</p>

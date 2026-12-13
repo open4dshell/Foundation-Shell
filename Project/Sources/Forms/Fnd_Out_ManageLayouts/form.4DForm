@@ -83,7 +83,7 @@
 							"name": "col_layout",
 							"dataSource": "This.layout",
 							"dataSourceTypeHint": "text",
-							"width": 220,
+							"width": 276,
 							"minWidth": 120,
 							"maxWidth": 32000,
 							"enterable": false,

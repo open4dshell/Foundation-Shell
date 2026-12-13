@@ -57,7 +57,7 @@
 								"text": "Method"
 							},
 							"dataSource": "This.name",
-							"width": 250,
+							"width": 265,
 							"wordwrap": "none",
 							"enterable": false,
 							"resizable": true,

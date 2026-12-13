@@ -6,7 +6,7 @@
 //   Backups, in the host database's folder; see Fnd_Gen_HookApply). Writes a .gitignore file
 //   in it, if there is none, so that a host kept in git does not commit the backups. Then
 //   deletes what Foundation wrote there more than $days_i days ago: the .4dm backup files
-//   and the "Hook review <date>" folders. Nothing else in the folder is touched. Does nothing
+//   and the "Hook review <date>" and "Host forms <date>" folders. Nothing else in the folder is touched. Does nothing
 //   if the folder does not exist.
 
 // Access: Private
@@ -16,6 +16,7 @@
 //   $days_i        : Integer   : Backups older than this many days are deleted (optional, default 30)
 
 // Created by Wayne Stewart (Claude) on 2026-11-29
+// Wayne Stewart (Claude), 2026-12-12 - Tidies the "Host forms <date>" folders too
 // ----------------------------------------------------
 
 #DECLARE($backup_folder : 4D.Folder; $days_i : Integer)
@@ -57,7 +58,7 @@ If ($backup_folder.exists)
 	
 	For each ($old_folder; $backup_folder.folders())
 		
-		If (($old_folder.name="Hook review @") && ($old_folder.modificationDate<$cutoff_d))
+		If ((($old_folder.name="Hook review @") || ($old_folder.name="Host forms @")) && ($old_folder.modificationDate<$cutoff_d))
 			$old_folder.delete(Delete with contents)
 		End if 
 		

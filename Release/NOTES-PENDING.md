@@ -90,6 +90,28 @@ the cleared-search hook change, the macros, `Fnd_List_SetLoadedList`, the preemp
 work, the log-archive fix and the two preferences fixes. Earlier drains are recorded in
 the `UPGRADING.md` sections they went into.
 
+### `Fnd_Dev_Configurator` (6.1)
+
+A dialog for configuring or reinstalling Foundation's options in your database after the
+installer has run. Type `Fnd_Dev_Configurator` into any method, or `aaa_Test`, and run it; it is
+invisible, so it is not in the Execute Method list. Interpreted only. Tick items with Add to
+Install, then Install: host forms (your copies are replaced, after being saved in
+`Foundation Backups/Host forms <date>`), the On Startup and On Exit database methods (offered only
+when you lack one), the toolbar mode, the toolbar icon sets, and a reset of your own Foundation
+preferences (window positions, list layouts and columns, toolbar appearance). Hook methods opens the
+review window. Toolbar icon converter opens a window where you drop PNG pictures or folders from the
+Finder: pictures are grouped into icons by name (one icon in several sizes becomes one row), you edit
+the name, see Round and Plain previews in light and dark, and Convert writes the twelve modern toolbar
+files of each ticked icon into `Resources/Foundation/Toolbar`, replacing existing ones only where
+Replace is ticked. If your database sets its own toolbar picture folder with
+`Fnd_Bttn_AlternativePicturePath`, the converter opens with those `_a`/`_b` pictures loaded (rows
+already converted are unticked and marked), and its Configurator page says how many are not yet
+converted. Hand-made dark pictures named `<name>_dark_a.png` and `<name>_dark_b.png` (or `<name>_dark.png`)
+beside the normal ones are used for the `_dark` and `@2x_dark` files, and a Warnings column flags an icon
+whose source would be enlarged by more than 25% for some strip. The installer's page now ends with a line pointing here. The database methods
+come with a restart; the dialog offers one.
+**For users:** none.
+
 ### `Fnd_Dev_ToolbarIconsConvert` (6.1)
 
 Turns the host's own classic toolbar pictures (`<name>_a.png` and `_b.png`) into modern

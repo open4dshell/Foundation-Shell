@@ -67,7 +67,7 @@
 						{
 							"name": "Fnd_Loc_EditorModules_at_Column1",
 							"dataSource": "This.value",
-							"width": 131,
+							"width": 146,
 							"minWidth": 10,
 							"maxWidth": 32000,
 							"enterable": false,
@@ -123,7 +123,7 @@
 						{
 							"name": "Fnd_Loc_EditorGroups_at_Column1",
 							"dataSource": "This.value",
-							"width": 131,
+							"width": 146,
 							"minWidth": 10,
 							"maxWidth": 32000,
 							"enterable": false,
@@ -179,7 +179,7 @@
 						{
 							"name": "Fnd_Loc_EditorCodes_at_Column1",
 							"dataSource": "This.value",
-							"width": 131,
+							"width": 146,
 							"minWidth": 10,
 							"maxWidth": 32000,
 							"enterable": false,

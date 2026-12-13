@@ -1,0 +1,13 @@
+<h1>Reset Foundation preferences</h1>
+<p>Removes Foundation's saved preferences for you, so that windows, lists and the toolbar start again from their defaults. Tick the groups to reset.</p>
+<ul>
+<li><strong>Window positions</strong>: where each Foundation window last sat.</li>
+<li><strong>List layouts and columns</strong>: the columns, order and appearance you chose for each list.</li>
+<li><strong>Toolbar appearance</strong>: the colour scheme and button style you chose in View Options.</li>
+</ul>
+<h2>What it changes</h2>
+<p>Your own preferences only: those in your local preferences file, and your own entries in the Fnd_Pref table. Other users' preferences, preferences shared between users, and any preference your own database keeps are left alone.</p>
+<h2>Can it be undone</h2>
+<p>No. A preference removed is gone; Foundation rebuilds it with its default the next time it is needed. Layouts shared with other users are not touched.</p>
+<h2>Restart</h2>
+<p>Not needed. The preferences are cleared from memory and from your preferences file at once. A window that is open when you do this saves its position again when it closes, and a list already open keeps its layout until it is closed and opened again.</p>

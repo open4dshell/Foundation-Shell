@@ -47,7 +47,7 @@
 
 // Created by Wayne Stewart (Claude) on 2026-11-15
 // Wayne Stewart (Claude), 2026-12-11 - toolbar icon sets
-// Wayne Stewart (Claude), 2026-12-12 - the stored classic and modern toolbars
+// Wayne Stewart (Claude), 2026-12-12 - the stored classic and modern toolbars; the database methods are made by Fnd_Gen_CfgStartup; the page ends with a line pointing to Fnd_Dev_Configurator
 // ----------------------------------------------------
 
 #DECLARE($showAlways_b : Boolean; $showChanges_b : Boolean)->$installed_b : Boolean
@@ -61,7 +61,7 @@ var $changes_c; $missing_c; $kinds_c; $kindItems_c; $failed_c; $changed_c; $hook
 var $strings_o; $all_o; $form_o; $kind_o; $item_o; $entry_o; $record_o : Object
 var $startup_file; $exit_file : 4D.File
 var $iconSets_c; $iconsCopied_c : Collection
-var $set_o : Object
+var $set_o; $startup_o : Object
 var $created_c : Collection
 var $changes_file : 4D.File
 var $escape_f : 4D.Function
@@ -220,9 +220,12 @@ If (Fnd_Gen_RunningInHost && (Not(Is compiled mode(*))))
 		// The footer speaks to Install, so a page offering none has no footer
 		If ($nothingToInstall_b)
 			$html_t:=Replace string($html_t; "<p class=\"footer\">{{footer}}</p>"; ""; *)
+			$html_t:=Replace string($html_t; "<p class=\"note\">"; "<p class=\"footer\">"; *)  // The note then has the page's closing rule
 		Else
 			$html_t:=Replace string($html_t; "{{footer}}"; $escape_f.call(Null; $strings_o.footer); *)
 		End if
+
+		$html_t:=Replace string($html_t; "{{configurator}}"; $escape_f.call(Null; $strings_o.configuratorLine); *)  // On every page, even the one with nothing to install
 		$html_t:=Replace string($html_t; "{{intro}}"; $intro_t; *)
 
 		// The logo travels inside the page: a base URL only works on macOS
@@ -353,31 +356,9 @@ If (Fnd_Gen_RunningInHost && (Not(Is compiled mode(*))))
 			$created_c:=New collection
 
 			If (($offerStartup_b) && (Bool($form_o.startFoundation)))
-				If (Not($startup_file.exists))
-					$oldHandler_t:=Method called on error
-					ON ERR CALL("Fnd_Gen_SilentError")
-					METHOD SET CODE(METHOD Get path(Path database method; "onStartup"; *); "Fnd_Shell_OnStartup"; *)
-					ON ERR CALL($oldHandler_t)
-
-					If ($startup_file.exists)
-						$created_c.push("On Startup")
-					Else
-						$failed_c.push("On Startup")
-					End if
-				End if
-
-				If (Not($exit_file.exists))
-					$oldHandler_t:=Method called on error
-					ON ERR CALL("Fnd_Gen_SilentError")
-					METHOD SET CODE(METHOD Get path(Path database method; "onExit"; *); "Fnd_Shell_OnExit"; *)
-					ON ERR CALL($oldHandler_t)
-
-					If ($exit_file.exists)
-						$created_c.push("On Exit")
-					Else
-						$failed_c.push("On Exit")
-					End if
-				End if
+				$startup_o:=Fnd_Gen_CfgStartup
+				$created_c:=$startup_o.created
+				$failed_c.combine($startup_o.failed)
 			End if
 
 			Progress QUIT($progress_i)

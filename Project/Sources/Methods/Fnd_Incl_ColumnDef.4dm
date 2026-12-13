@@ -44,7 +44,7 @@ Case of
 	: (Value type($field_v)=Is text)
 		$formula_t:=$field_v
 		$type_i:=Fnd_Out_fieldType($formula_t; $tableNum_i)
-		$title_t:=Fnd_Out_fieldName($formula_t)
+		$title_t:=Fnd_Out_fieldName($formula_t; $tableNum_i)
 
 	: (Value type($field_v)=Is object)
 		$formula_t:=String($field_v.fo_field)
@@ -53,7 +53,7 @@ Case of
 		Else
 			$type_i:=Fnd_Out_fieldType($formula_t; $tableNum_i)
 		End if
-		$title_t:=Fnd_Out_fieldName($formula_t)
+		$title_t:=Fnd_Out_fieldName($formula_t; $tableNum_i)
 
 	Else
 		$valid_b:=False

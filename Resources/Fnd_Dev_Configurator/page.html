@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundation Configurator</title>
+<style>
+:root {
+	color-scheme: light dark;
+	--panel: #FFFFFF;
+	--edge: #b8b8b8;
+	--fg: #333;
+	--rule: #d6d6d6;
+	--heading: #63412D;
+	--copper: #A27249;
+	--code-bg: #ededed;
+	--muted: #5a5a5a;
+	--bad: #9a2d20;
+	--good: #2e6b34;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--panel: #1e1e1e;
+		--edge: #555;
+		--fg: #e4e4e4;
+		--rule: #444;
+		--heading: #D2A27A;
+		--code-bg: #383838;
+		--muted: #bbb;
+		--bad: #ee8a7c;
+		--good: #8fd197;
+	}
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--panel); }
+html { overflow-x: hidden; }
+/* A frame round the whole area, fixed so it stays put while the page scrolls */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	border: 1px solid var(--edge);
+	pointer-events: none;
+}
+body {
+	padding: 1rem 1.25rem 1.5rem;
+	color: var(--fg);
+	font-family: Verdana, Geneva, sans-serif;
+	font-size: 13px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+h1 {
+	margin: 0 0 0.6rem;
+	padding-bottom: 0.4rem;
+	border-bottom: 2px solid var(--copper);
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.4rem;
+	font-weight: normal;
+	color: var(--heading);
+}
+h2 {
+	margin: 1rem 0 0.15rem;
+	padding-bottom: 0.15rem;
+	border-bottom: 1px solid var(--rule);
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1rem;
+	font-weight: normal;
+	color: var(--heading);
+}
+p { margin: 0 0 0.6rem; }
+ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+li { padding: 0.1rem 0; }
+code { background: var(--code-bg); padding: 0 0.25rem; border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.muted { color: var(--muted); }
+.bad { color: var(--bad); }
+.good { color: var(--good); }
+ul.results { list-style: none; padding-left: 0; }
+ul.results li { padding: 0.25rem 0; border-bottom: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+{{body}}
+</body>
+</html>

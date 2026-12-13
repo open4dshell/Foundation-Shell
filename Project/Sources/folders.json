@@ -159,6 +159,7 @@
 	"Fnd_Dev": {
 		"methods": [
 			"Fnd_Dev_CompilerCheck",
+			"Fnd_Dev_Configurator",
 			"Fnd_Dev_ConvertOnValidate",
 			"Fnd_Dev_HookReview",
 			"Fnd_Dev_Macro",
@@ -174,6 +175,7 @@
 			"Fnd_Dev_WriteDocumentation"
 		],
 		"forms": [
+			"Fnd_Dev_Configurator",
 			"Fnd_Dev_OnValidate"
 		]
 	},
@@ -384,6 +386,37 @@
 			"Fnd_Gen_CanCallHostMethod",
 			"Fnd_Gen_CancelQuit",
 			"Fnd_Gen_CenterWindow",
+			"Fnd_Gen_CfgFormUpdate",
+			"Fnd_Gen_CfgFormsReinstall",
+			"Fnd_Gen_CfgHookCount",
+			"Fnd_Gen_CfgIconCanDrop",
+			"Fnd_Gen_CfgIconCheck",
+			"Fnd_Gen_CfgIconConverter",
+			"Fnd_Gen_CfgIconDoConvert",
+			"Fnd_Gen_CfgIconDrop",
+			"Fnd_Gen_CfgIconExists",
+			"Fnd_Gen_CfgIconFiles",
+			"Fnd_Gen_CfgIconHostLoad",
+			"Fnd_Gen_CfgIconHostSet",
+			"Fnd_Gen_CfgIconGroup",
+			"Fnd_Gen_CfgIconName",
+			"Fnd_Gen_CfgIconPreview",
+			"Fnd_Gen_CfgIconRemove",
+			"Fnd_Gen_CfgIconRun",
+			"Fnd_Gen_CfgIconUpdate",
+			"Fnd_Gen_CfgIconWarnings",
+			"Fnd_Gen_CfgInstall",
+			"Fnd_Gen_CfgItems",
+			"Fnd_Gen_CfgOptionsSave",
+			"Fnd_Gen_CfgPageHtml",
+			"Fnd_Gen_CfgPageShow",
+			"Fnd_Gen_CfgPrefCategory",
+			"Fnd_Gen_CfgPrefsReset",
+			"Fnd_Gen_CfgProgressNew",
+			"Fnd_Gen_CfgRowAction",
+			"Fnd_Gen_CfgRunInstall",
+			"Fnd_Gen_CfgStartup",
+			"Fnd_Gen_CfgToolbarMode",
 			"Fnd_Gen_ComponentAvailable",
 			"Fnd_Gen_ComponentCheck",
 			"Fnd_Gen_ComponentData",
@@ -479,6 +512,9 @@
 			"Fnd_Gen_UpgradeTable",
 			"Fnd_Gen_VerifyStructureItem",
 			"Fnd_Gen_WaitToContinue"
+		],
+		"forms": [
+			"Fnd_Gen_CfgIconConverter"
 		]
 	},
 	"Fnd_Incl": {
@@ -1218,6 +1254,7 @@
 			"Test_Fnd_FCS_Sanity",
 			"Test_Fnd_File",
 			"Test_Fnd_Gen",
+			"Test_Fnd_Gen_Cfg",
 			"Test_Fnd_Gen_Diff",
 			"Test_Fnd_Gen_Hook",
 			"Test_Fnd_Incl",
@@ -1284,7 +1321,9 @@
 			"Fnd_Tlbr_Divider_Add",
 			"Fnd_Tlbr_Divider_GetPicture",
 			"Fnd_Tlbr_FormMethod",
+			"Fnd_Tlbr_IconBase64",
 			"Fnd_Tlbr_IconConvert",
+			"Fnd_Tlbr_IconSource",
 			"Fnd_Tlbr_IconStem",
 			"Fnd_Tlbr_IconStrip",
 			"Fnd_Tlbr_Info",

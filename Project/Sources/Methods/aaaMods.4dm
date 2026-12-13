@@ -57,11 +57,53 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 13 December
+
+			: ($ModDate_d=!2026-12-13!) & ($Developer_t="WBS") & ($agent_t="Claude Sonnet 5.5")
+				Fnd_Out_fieldName  // Optional table: returns the Fnd_VS virtual field name
+
 				//MARK: 12 December
-				
+
 			: ($ModDate_d=!2026-12-12!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Gen_CfgIconWarnings  // New: the icon converter's Warnings column, an enlarged source flagged
+				Fnd_Tlbr_IconSource  // Optional dark flag: hand-made _dark_a/_dark_b pictures chosen for the dark strips
+				Fnd_Tlbr_IconConvert  // Uses _dark_a/_dark_b pictures for the dark strips
+				Fnd_Gen_CfgIconHostSet  // New: the host's own toolbar pictures, counted; Fnd_Gen_CfgIconHostLoad pre-loads them into the converter (rows marked Already converted), Fnd_Gen_CfgPageHtml reports them; loads dark pictures, a _dark name is never an icon
+				Fnd_Gen_CfgIconConverter  // New: the toolbar icon converter, a dialog that turns dropped pictures into the modern toolbar's files; a tool of Fnd_Dev_Configurator
+				Fnd_Gen_CfgIconName  // New: Pascal case name for an icon
+				Fnd_Gen_CfgIconFiles  // New: the files in what was dropped, folders searched
+				Fnd_Gen_CfgIconGroup  // New: groups pictures into icons by name and size; _dark_a/_dark_b/_dark pictures join their icon; fills sizeText and warnText
+				Fnd_Gen_CfgIconExists  // New: whether an icon name's twelve files are in the host
+				Fnd_Gen_CfgIconCheck  // New: cleans a name and flags a name that exists
+				Fnd_Gen_CfgIconPreview  // New: the converter's four previews
+				Fnd_Gen_CfgIconRun  // New: writes the ticked icons
+				Fnd_Gen_CfgIconCanDrop  // New: On Drag Over answer
+				Fnd_Gen_CfgIconUpdate  // New: the converter's buttons
+				Fnd_Gen_CfgIconDrop  // New: On Drop into the converter's list
+				Fnd_Gen_CfgIconRemove  // New: Remove and Clear
+				Fnd_Gen_CfgIconDoConvert  // New: the Convert button
+				Fnd_Tlbr_IconSource  // New: the smallest source picture at least as large as a strip needs
+				Fnd_Tlbr_IconBase64  // New: a picture file as base64 text
+				Fnd_Dev_Configurator  // New: a dialog to configure or reinstall Foundation options in the host: host forms, database methods, toolbar mode and icon sets, hook review, preference reset
+				Fnd_Gen_CfgItems  // New: the Configurator's list of items
+				Fnd_Gen_CfgInstall  // New: carries out the ticked items
+				Fnd_Gen_CfgFormsReinstall  // New: replaces the host's Foundation forms, backed up first
+				Fnd_Gen_CfgStartup  // New: the host's On Startup and On Exit methods, from Fnd_Gen_InstallerRun
+				Fnd_Gen_CfgToolbarMode  // New: classic or modern toolbar of the host
+				Fnd_Gen_CfgPrefCategory  // New: which group of preferences a stored preference belongs to
+				Fnd_Gen_CfgPrefsReset  // New: removes this user's window, list layout and toolbar preferences
+				Fnd_Gen_CfgPageHtml  // New: the Configurator's pages
+				Fnd_Gen_CfgPageShow  // New: shows a page in the Configurator's web area
+				Fnd_Gen_CfgFormUpdate  // New: the Configurator form's controls
+				Fnd_Gen_CfgHookCount  // New: counts the hooks for review after the hooks page shows
+				Fnd_Gen_CfgProgressNew  // New: the Configurator's progress bar, centred over its window
+				Fnd_Gen_CfgOptionsSave  // New: the Configurator's choices into the item
+				Fnd_Gen_CfgRowAction  // New: Add to Install, Remove from Install and Open
+				Fnd_Gen_CfgRunInstall  // New: the Install button
+				Fnd_Gen_InstallerRun  // Closing line pointing to Fnd_Dev_Configurator; database methods made by Fnd_Gen_CfgStartup
+				Fnd_Gen_HookBackupTidy  // Tidies the "Host forms" backup folders too
 				Fnd_Dev_ToolbarIconsConvert  // New: turns the host's own _a/_b toolbar pictures into modern Round, 24 and 16 strips
-				Fnd_Tlbr_IconConvert  // New: one icon's twelve modern files
+				Fnd_Tlbr_IconConvert  // New: one icon's twelve modern files; optional pictures by size
 				Fnd_Tlbr_IconStrip  // New: draws one strip through SVG
 				Fnd_Tlbr_ModernIcon  // A host's own icon in Round and Small versions
 				Fnd_Out_ViewOptionsShow  // New: shows or hides the View Options palette (and its menu item) or its Toolbar Appearance section

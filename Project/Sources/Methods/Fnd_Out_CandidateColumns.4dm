@@ -35,9 +35,9 @@
 //   ds[dataClassName][attributeName] then gives the per-attribute .kind,
 //   .fieldType and .relatedDataClass used below.
 
-// A relation-path candidate's fo_title is just the field name (Fnd_Out_fieldName
-//   already drops everything before the last "."), since its block header
-//   supplies the relation context.
+// A relation-path candidate's fo_title is the field's Fnd_VS name (Fnd_Out_fieldName
+//   drops everything before the last "." and looks the field up), since its block
+//   header supplies the relation context.
 
 // Access: Private
 
@@ -139,7 +139,7 @@ While ($pending_c.length>0)
 
 					$candidate_o:=New object
 					$candidate_o.fo_field:=$path_t
-					$candidate_o.fo_title:=Fnd_Out_fieldName($path_t)
+					$candidate_o.fo_title:=Fnd_Out_fieldName($path_t; $inTableNumber_i)
 					$candidate_o.fo_type:=Fnd_Out_fieldType($path_t)
 					$candidate_o.fo_visible:=False
 					$candidate_o.group:=$step_o.path

@@ -23,6 +23,7 @@
 // ----------------------------------------------------
 
 // ==== BEGIN COMPILER TYPING BLOCK — commented out under Direct typing ====
+/*
 
 
 
@@ -860,6 +861,43 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Gen_UpgradeTable; $1)
 	C_BOOLEAN(Fnd_Gen_InstallHostForm; $0)
 	C_TEXT(Fnd_Gen_InstallHostForm; $1)
+	C_COLLECTION(Fnd_Gen_CfgItems; $0)
+	C_TEXT(Fnd_Gen_CfgToolbarMode; $0)
+	C_TEXT(Fnd_Gen_CfgPrefCategory; $0; $1)
+	C_VARIANT(Fnd_Gen_CfgPrefCategory; $2)
+	C_LONGINT(Fnd_Gen_CfgPrefCategory; $3)
+	C_OBJECT(Fnd_Gen_CfgPrefsReset; $0; $1)
+	C_OBJECT(Fnd_Gen_CfgStartup; $0)
+	C_OBJECT(Fnd_Gen_CfgFormsReinstall; $0)
+	C_COLLECTION(Fnd_Gen_CfgInstall; $0; $1)
+	C_TEXT(Fnd_Gen_CfgPageHtml; $0)
+	C_OBJECT(Fnd_Gen_CfgPageHtml; $1)
+	C_COLLECTION(Fnd_Gen_CfgPageHtml; $2)
+	C_TEXT(Fnd_Gen_CfgPageShow; $0; $1; $2)
+	C_BOOLEAN(Fnd_Gen_CfgFormUpdate; $1)
+	C_LONGINT(Fnd_Gen_CfgProgressNew; $0)
+	C_TEXT(Fnd_Gen_CfgProgressNew; $1)
+	C_REAL(Fnd_Gen_CfgProgressNew; $2)
+	C_TEXT(Fnd_Gen_CfgProgressNew; $3)
+	C_TEXT(Fnd_Gen_CfgIconName; $0; $1)
+	C_COLLECTION(Fnd_Gen_CfgIconFiles; $0; $1)
+	C_OBJECT(Fnd_Gen_CfgIconGroup; $0)
+	C_COLLECTION(Fnd_Gen_CfgIconGroup; $1; $2)
+	C_BOOLEAN(Fnd_Gen_CfgIconExists; $0)
+	C_TEXT(Fnd_Gen_CfgIconExists; $1)
+	C_OBJECT(Fnd_Gen_CfgIconExists; $2)
+	C_OBJECT(Fnd_Gen_CfgIconCheck; $1; $2)
+	C_OBJECT(Fnd_Gen_CfgIconHostSet; $0; $1)
+	C_TEXT(Fnd_Gen_CfgIconWarnings; $0)
+	C_OBJECT(Fnd_Gen_CfgIconWarnings; $1)
+	C_COLLECTION(Fnd_Gen_CfgIconDrop; $1)
+	C_BOOLEAN(Fnd_Gen_CfgIconDrop; $2)
+	C_OBJECT(Fnd_Gen_CfgIconPreview; $1)
+	C_OBJECT(Fnd_Gen_CfgIconRun; $0; $2)
+	C_COLLECTION(Fnd_Gen_CfgIconRun; $1)
+	C_BOOLEAN(Fnd_Gen_CfgIconRun; $3)
+	C_LONGINT(Fnd_Gen_CfgIconCanDrop; $0)
+	C_BOOLEAN(Fnd_Gen_CfgIconRemove; $1)
 	C_TEXT(Fnd_Gen_HostFileHash; $0)
 	C_OBJECT(Fnd_Gen_HostFileHash; $1)
 	C_BOOLEAN(Fnd_Gen_HostFoldersMatch; $0)
@@ -1402,6 +1440,7 @@ If (False)  // So we never run this as code.
 	C_LONGINT(Fnd_Out_FormMethod; $1)
 	
 	C_TEXT(Fnd_Out_fieldName; $1; $0)
+	C_LONGINT(Fnd_Out_fieldName; $2)
 	
 	// FND-72 Phase B1
 	C_OBJECT(Fnd_Out_ViewOptionsWithDefaults; $0; $1)
@@ -1432,7 +1471,7 @@ If (False)  // So we never run this as code.
 	C_LONGINT(Fnd_Out_FitColumnsWidth; $0; $1; $2; $3)
 	C_OBJECT(Fnd_Out_ColumnReplayFit; $2)
 	C_LONGINT(Fnd_Out_ColumnReplayFit; $3)
-
+	
 	C_TEXT(Fnd_Out_SpareWidthTarget; $0; $1)
 	C_COLLECTION(Fnd_Out_SpareWidthTarget; $2)
 	
@@ -1831,7 +1870,7 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_Shell_QuitAllProcesses; $0)
 	
 	C_POINTER(Fnd_Shell_SelectTable; $0)
-
+	
 	C_TEXT(Fnd_Shell_ShutdownLog; $1)
 	C_BOOLEAN(Fnd_Shell_ShutdownLog; $2)
 	
@@ -2017,9 +2056,13 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Tlbr_IconStem; $0; $1)
 	
 	C_LONGINT(Fnd_Tlbr_IconConvert; $0)
-	C_OBJECT(Fnd_Tlbr_IconConvert; $1; $3)
+	C_OBJECT(Fnd_Tlbr_IconConvert; $1; $3; $4)
 	C_TEXT(Fnd_Tlbr_IconConvert; $2)
 	
+	C_OBJECT(Fnd_Tlbr_IconSource; $0; $1)
+	C_LONGINT(Fnd_Tlbr_IconSource; $2)
+	C_BOOLEAN(Fnd_Tlbr_IconSource; $3)
+	C_TEXT(Fnd_Tlbr_IconBase64; $0; $1)
 	C_PICTURE(Fnd_Tlbr_IconStrip; $0)
 	C_TEXT(Fnd_Tlbr_IconStrip; $1; $4; $5)
 	C_LONGINT(Fnd_Tlbr_IconStrip; $2)
@@ -2144,5 +2187,6 @@ End if
 
 
 
+*/
 // ==== END COMPILER TYPING BLOCK ====
 

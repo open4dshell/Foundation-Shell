@@ -1,0 +1,338 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowTitle": "Foundation Configurator",
+	"destination": "detailScreen",
+	"formSizeAnchor": "btn_install",
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad",
+		"onActivate",
+		"onCloseBox"
+	],
+	"method": "method.4dm",
+	"entryOrder": [],
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"list_items": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.items",
+					"currentItemSource": "Form.cur",
+					"top": 20,
+					"left": 20,
+					"width": 280,
+					"height": 443,
+					"selectionMode": "single",
+					"showHeaders": true,
+					"movableRows": false,
+					"rowHeightAutoMin": "20px",
+					"rowHeightAutoMax": "20px",
+					"scrollbarHorizontal": "hidden",
+					"scrollbarVertical": "automatic",
+					"borderStyle": "sunken",
+					"method": "ObjectMethods/list_items.4dm",
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick"
+					],
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"alternateFill": "automaticAlternate",
+					"sizingY": "grow",
+					"columns": [
+						{
+							"name": "col_name",
+							"dataSource": "This.name",
+							"dataSourceTypeHint": "text",
+							"width": 216,
+							"minWidth": 100,
+							"maxWidth": 32000,
+							"enterable": false,
+							"fontSize": 12,
+							"header": {
+								"name": "header_name",
+								"text": "Name",
+								"fontSize": 11
+							},
+							"footer": {
+								"name": "Footer1"
+							}
+						},
+						{
+							"name": "col_state",
+							"dataSource": "This.mark",
+							"dataSourceTypeHint": "text",
+							"width": 64,
+							"minWidth": 40,
+							"maxWidth": 80,
+							"enterable": false,
+							"fontSize": 12,
+							"textAlign": "center",
+							"header": {
+								"name": "header_state",
+								"text": "",
+								"fontSize": 11,
+								"textAlign": "center"
+							},
+							"footer": {
+								"name": "Footer2"
+							}
+						}
+					]
+				},
+				"cfgWeb": {
+					"type": "webArea",
+					"top": 20,
+					"left": 316,
+					"width": 484,
+					"height": 410,
+					"contextMenu": "automatic",
+					"webEngine": "embedded",
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"borderStyle": "double"
+				},
+				"opt_mode_classic": {
+					"type": "radio",
+					"text": "Classic toolbar",
+					"top": 440,
+					"left": 316,
+					"width": 120,
+					"height": 18,
+					"dataSource": "Form.optClassic",
+					"dataSourceTypeHint": "boolean",
+					"visibility": "hidden",
+					"method": "ObjectMethods/opt_mode_classic.4dm",
+					"events": [
+						"onClick"
+					],
+					"radioGroup": "toolbarMode",
+					"sizingY": "move",
+					"fontWeight": "normal",
+					"fontSize": 11
+				},
+				"opt_mode_modern": {
+					"type": "radio",
+					"text": "Modern toolbar",
+					"top": 440,
+					"left": 456,
+					"width": 160,
+					"height": 18,
+					"dataSource": "Form.optModern",
+					"dataSourceTypeHint": "boolean",
+					"visibility": "hidden",
+					"method": "ObjectMethods/opt_mode_modern.4dm",
+					"events": [
+						"onClick"
+					],
+					"radioGroup": "toolbarMode",
+					"sizingY": "move",
+					"fontWeight": "normal",
+					"fontSize": 11
+				},
+				"opt_icons_classic": {
+					"type": "checkbox",
+					"text": "Classic",
+					"top": 440,
+					"left": 316,
+					"width": 120,
+					"height": 18,
+					"dataSource": "Form.optIconClassic",
+					"dataSourceTypeHint": "boolean",
+					"visibility": "hidden",
+					"method": "ObjectMethods/opt_icons_classic.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"fontWeight": "normal",
+					"fontSize": 11
+				},
+				"opt_icons_modern": {
+					"type": "checkbox",
+					"text": "Modern (Lucide)",
+					"top": 440,
+					"left": 456,
+					"width": 160,
+					"height": 18,
+					"dataSource": "Form.optIconModern",
+					"dataSourceTypeHint": "boolean",
+					"visibility": "hidden",
+					"method": "ObjectMethods/opt_icons_modern.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"fontWeight": "normal",
+					"fontSize": 11
+				},
+				"opt_icons_light": {
+					"type": "checkbox",
+					"text": "Modern Light (Phosphor)",
+					"top": 440,
+					"left": 636,
+					"width": 160,
+					"height": 18,
+					"dataSource": "Form.optIconLight",
+					"dataSourceTypeHint": "boolean",
+					"visibility": "hidden",
+					"method": "ObjectMethods/opt_icons_light.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"fontWeight": "normal",
+					"fontSize": 11
+				},
+				"opt_prefs_window": {
+					"type": "checkbox",
+					"text": "Window positions",
+					"top": 440,
+					"left": 316,
+					"width": 120,
+					"height": 18,
+					"dataSource": "Form.optPrefWindow",
+					"dataSourceTypeHint": "boolean",
+					"visibility": "hidden",
+					"method": "ObjectMethods/opt_prefs_window.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"fontWeight": "normal",
+					"fontSize": 11
+				},
+				"opt_prefs_layout": {
+					"type": "checkbox",
+					"text": "List layouts and columns",
+					"top": 440,
+					"left": 456,
+					"width": 160,
+					"height": 18,
+					"dataSource": "Form.optPrefLayout",
+					"dataSourceTypeHint": "boolean",
+					"visibility": "hidden",
+					"method": "ObjectMethods/opt_prefs_layout.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"fontWeight": "normal",
+					"fontSize": 11
+				},
+				"opt_prefs_toolbar": {
+					"type": "checkbox",
+					"text": "Toolbar appearance",
+					"top": 440,
+					"left": 636,
+					"width": 160,
+					"height": 18,
+					"dataSource": "Form.optPrefToolbar",
+					"dataSourceTypeHint": "boolean",
+					"visibility": "hidden",
+					"method": "ObjectMethods/opt_prefs_toolbar.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"fontWeight": "normal",
+					"fontSize": 11
+				},
+				"btn_action": {
+					"type": "button",
+					"text": "Add to Install",
+					"top": 478,
+					"left": 20,
+					"width": 160,
+					"height": 22,
+					"sizingY": "move",
+					"focusable": false,
+					"method": "ObjectMethods/btn_action.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_cancel": {
+					"type": "button",
+					"text": "Cancel",
+					"top": 478,
+					"left": 612,
+					"width": 88,
+					"height": 22,
+					"sizingY": "move",
+					"focusable": false,
+					"action": "cancel",
+					"shortcutAccel": true,
+					"shortcutKey": ".",
+					"sizingX": "move"
+				},
+				"btn_install": {
+					"type": "button",
+					"text": "Install",
+					"top": 478,
+					"left": 712,
+					"width": 88,
+					"height": 22,
+					"sizingY": "move",
+					"focusable": false,
+					"defaultButton": true,
+					"shortcutKey": "[Enter]",
+					"method": "ObjectMethods/btn_install.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingX": "move"
+				},
+				"btn_trapReturn": {
+					"type": "button",
+					"text": "Trap Return",
+					"top": 522,
+					"left": 20,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"focusable": false,
+					"shortcutKey": "[Return]",
+					"method": "ObjectMethods/btn_trapReturn.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btn_trapEscape": {
+					"type": "button",
+					"text": "Trap Escape",
+					"top": 544,
+					"left": 20,
+					"width": 100,
+					"height": 20,
+					"sizingY": "move",
+					"focusable": false,
+					"action": "cancel",
+					"shortcutKey": "[Esc]"
+				}
+			}
+		}
+	],
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	},
+	"windowMinWidth": 820,
+	"windowMinHeight": 520,
+	"markerHeader": 15,
+	"markerBody": 480,
+	"markerBreak": 500,
+	"markerFooter": 520,
+	"geometryStamp": 119
+}

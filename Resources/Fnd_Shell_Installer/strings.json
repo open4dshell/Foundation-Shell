@@ -75,6 +75,7 @@
 		"compilerHeading": "Compiler method",
 		"compilerWhy": "Typing declarations for the methods above.",
 		"footer": "A form or picture already in your database is never changed. A Foundation host method whose parameters are out of date is replaced, with the previous code kept below it as a comment.",
+		"configuratorLine": "To configure or reinstall Foundation options later, run Fnd_Dev_Configurator.",
 		"install": "Install",
 		"cancel": "Cancel",
 		"done": "Done",
