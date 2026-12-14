@@ -41,6 +41,7 @@
 // [1] Added by: John Craig (12/14/09) - ShowLockedMessage
 // Modified by Doug Hall (02/07/2023) to return the process number of the displayed record.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-15 - form-name check moved after the hook (Fnd_IO_DisplayRecord2)
 // ----------------------------------------------------
 #DECLARE($first_v : Variant; $inRecordNumber_i : Integer; $inShowlockedmessage_b : Boolean)->$displayResult_i : Integer
 
@@ -52,7 +53,6 @@ var $options_o : Object
 // [1]
 var $processName_t : Text
 var $ignore_b : Boolean
-ARRAY TEXT($formNames_at; 0)
 $processNumber_i:=0  // default
 
 Fnd_IO_Init
@@ -98,63 +98,55 @@ If (Not(Is nil pointer($table_ptr)))  // DB040330
 		Fnd.IO.ShowLockedMessage_b:=$showLocked_b  // [1]
 	End if   // [1]
 	
-	// Checked here, before any new process, so a missing form costs nothing.
-	FORM GET NAMES($table_ptr->; $formNames_at; Fnd.IO.InputFormName_t; *)
-	
-	If (Size of array($formNames_at)=0)
-		Fnd_Gen_BugAlert("Fnd_IO_DisplayRecord"; "Table ["+Table name($table_ptr)+"] has no form named \""+Fnd.IO.InputFormName_t+"\".")
+	If ((Fnd.IO.MultiWindow_b) | (Fnd_Gen_CurrentFormType#Fnd_Gen_OutputForm))
+		// DB051229 - Restructured everything in this If statement.
+		If ($recordNumber_i=New record)  // DB050301
+			$processName_t:="Fnd_IO "+Table name($table_ptr)+" New Record "+String(Tickcount)
+		Else 
+			$processName_t:="Fnd_IO "+Table name($table_ptr)+" Record "+String($recordNumber_i)
+		End if 
 		
-	Else 
-		If ((Fnd.IO.MultiWindow_b) | (Fnd_Gen_CurrentFormType#Fnd_Gen_OutputForm))
-			// DB051229 - Restructured everything in this If statement.
-			If ($recordNumber_i=New record)  // DB050301
-				$processName_t:="Fnd_IO "+Table name($table_ptr)+" New Record "+String(Tickcount)
-			Else 
-				$processName_t:="Fnd_IO "+Table name($table_ptr)+" Record "+String($recordNumber_i)
-			End if 
+		$processNumber_i:=Process number($processName_t)  // See if the process already exists. We'll use this in a moment.
+		
+		If ($processNumber_i=0)
+			// We're going to create a named selection to pass off to the new process.
+			//    We'll try to use a semaphore to protect it, but we'll still launch the new
+			//   process even if we have problems with the semaphore. That's why the
+			//   semaphore call isn't in an If statement.
+			// DB050227 - Removed the If test here.
+			Use (Storage.Fnd.IO)
+				Storage.Fnd.IO.passSelectionReceived:=False
+			End use 
 			
-			$processNumber_i:=Process number($processName_t)  // See if the process already exists. We'll use this in a moment.
-			
-			If ($processNumber_i=0)
-				// We're going to create a named selection to pass off to the new process.
-				//    We'll try to use a semaphore to protect it, but we'll still launch the new
-				//   process even if we have problems with the semaphore. That's why the
-				//   semaphore call isn't in an If statement.
-				// DB050227 - Removed the If test here.
-				Use (Storage.Fnd.IO)
-					Storage.Fnd.IO.passSelectionReceived:=False
-				End use 
-				
-				// A record opened from the Fnd_Out list tells that list's window about each save with CALL FORM
-				//   (Fnd_IO_NotifyList); any other caller keeps the outside call (Fnd_IO_RecordEdited).
-				//   A list window the caller supplied wins over the one detected here.
-				If ($listWindow_i=0)
-					If ((Fnd_Out_Active) && (Form#Null) && (Form.listData#Null))
-						$listWindow_i:=Current form window
-					End if 
+			// A record opened from the Fnd_Out list tells that list's window about each save with CALL FORM
+			//   (Fnd_IO_NotifyList); any other caller keeps the outside call (Fnd_IO_RecordEdited).
+			//   A list window the caller supplied wins over the one detected here.
+			If ($listWindow_i=0)
+				If ((Fnd_Out_Active) && (Form#Null) && (Form.listData#Null))
+					$listWindow_i:=Current form window
 				End if 
-				
-				$ignore_b:=Semaphore("$Fnd_IO_PassSelectionSemaphore"; 300)
-				COPY NAMED SELECTION($table_ptr->; "<>Fnd_IO_PassSelection")
-				$processNumber_i:=New process("Fnd_IO_DisplayRecord2"; Fnd_Gen_DefaultStackSize; $processName_t; New object("tableNumber"; Table($table_ptr); "recordNumber"; $recordNumber_i; "callingProcess"; Current process; "showLockedMessage"; Bool(Fnd.IO.ShowLockedMessage_b); "listWindow"; $listWindow_i; "addMultiple"; Bool(Fnd.IO.AddMultipleRecords_b)); *)
-				// Now wait to make sure the new process has the selection, and then
-				//   clean up our named selection and semaphore.
-				// DB050227 - Removed the If test here.
-				$timeout_i:=Tickcount+(60*10)  // Timeout after 10 seconds.
-				While ((Not(Storage.Fnd.IO.passSelectionReceived)) & (Tickcount<=$timeout_i))
-					DELAY PROCESS(Current process; 5)
-				End while 
-				CLEAR NAMED SELECTION("<>Fnd_IO_PassSelection")
-				CLEAR SEMAPHORE("$Fnd_IO_PassSelectionSemaphore")
-				
-			Else 
-				BRING TO FRONT($processNumber_i)
 			End if 
 			
+			$ignore_b:=Semaphore("$Fnd_IO_PassSelectionSemaphore"; 300)
+			COPY NAMED SELECTION($table_ptr->; "<>Fnd_IO_PassSelection")
+			$processNumber_i:=New process("Fnd_IO_DisplayRecord2"; Fnd_Gen_DefaultStackSize; $processName_t; New object("tableNumber"; Table($table_ptr); "recordNumber"; $recordNumber_i; "callingProcess"; Current process; "showLockedMessage"; Bool(Fnd.IO.ShowLockedMessage_b); "listWindow"; $listWindow_i; "addMultiple"; Bool(Fnd.IO.AddMultipleRecords_b)); *)
+			// Now wait to make sure the new process has the selection, and then
+			//   clean up our named selection and semaphore.
+			// DB050227 - Removed the If test here.
+			$timeout_i:=Tickcount+(60*10)  // Timeout after 10 seconds.
+			While ((Not(Storage.Fnd.IO.passSelectionReceived)) & (Tickcount<=$timeout_i))
+				DELAY PROCESS(Current process; 5)
+			End while 
+			CLEAR NAMED SELECTION("<>Fnd_IO_PassSelection")
+			CLEAR SEMAPHORE("$Fnd_IO_PassSelectionSemaphore")
 			
 		Else 
-			Fnd_IO_DisplayRecord3($recordNumber_i)  // We're staying in this process.
+			BRING TO FRONT($processNumber_i)
 		End if 
+		
+		
+	Else 
+		Fnd_IO_DisplayRecord3($recordNumber_i)  // We're staying in this process.
 	End if 
 	
 	Fnd.IO.ShowLockedMessage_b:=True  // [1]

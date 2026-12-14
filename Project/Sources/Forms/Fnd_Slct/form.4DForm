@@ -932,6 +932,24 @@
 						"onClick"
 					],
 					"style": "gradientBevel"
+				},
+				"Fnd_Slct_FitColumns": {
+					"type": "button",
+					"top": 634,
+					"left": 76,
+					"width": 108,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "r",
+					"shortcutAccel": true,
+					"shortcutAlt": true,
+					"text": "Fit Columns",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_FitColumns.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
 				}
 			}
 		}

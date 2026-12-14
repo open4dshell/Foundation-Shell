@@ -1018,6 +1018,7 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_IO_InputFormClose; $0)
 	
 	C_TEXT(Fnd_IO_InputFormName; $0; $1)
+	C_BOOLEAN(Fnd_IO_InputFormResize; $1)
 	
 	C_POINTER(Fnd_IO_InputFormObjectMethod; $1)
 	C_TEXT(Fnd_IO_InputFormObjectMethod; $2)  // Modified by: Walt Nelson (3/1/10) per DGN
@@ -1925,6 +1926,7 @@ If (False)  // So we never run this as code.
 	
 	C_TEXT(Fnd_Slct_TypeAhead; $1)
 	C_TEXT(Fnd_Slct_SearchRun; $1)
+	C_OBJECT(Fnd_Slct_FitColumns; $1)
 	
 	C_TEXT(Fnd_Slct_ReadLayout; $1)
 	

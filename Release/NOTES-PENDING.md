@@ -136,7 +136,24 @@ renames its calls from `SLCT_*` to `Fnd_Slct_*`**; there are no `SLCT_*` names i
 `Fnd_Hook_Shell_Find`) for the table. `Fnd_Slct_HideControls` is kept but does nothing.
 **For users:** in the list for choosing a related record (a contact for an invoice, say),
 typing jumps to the first match in the sorted column, the search box at the top right
-narrows the list to rows with the text in any column, and clicking a header sorts.
+narrows the list to rows with the text in any column, clicking a header sorts, and
+Command-Option-R [Ctrl-Alt-R] fits the columns to their contents, as in a list window.
+
+### Input forms no longer flash their inherited buttons (6.1)
+
+An input form that inherits `Fnd_IO_InputForm` showed its Save, Cancel and navigation
+buttons, and the cog picture behind them, at the top left for a moment when it opened
+and on each move to another record. The buttons are now placed before the form is first
+drawn. A window opened larger than its form still moves them once, to its own bottom edge.
+Nothing to change in a host.
+
+### A form name set in `Fnd_Hook_IO_DisplayRecord` is honoured again (6.0.1)
+
+6.0.0 checked that the input form existed before `Fnd_Hook_IO_DisplayRecord` ran, so a
+table without an `Input` form whose hook calls `Fnd_IO_InputFormName` reported "has no
+form named "Input"" and the record did not open. The check now runs after the hook.
+Nothing to change in a host.
+**For users:** records that showed that alert open again.
 
 ## For the release, not for UPGRADING
 

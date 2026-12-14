@@ -32,6 +32,7 @@
 // [1] Modified by: John Craig (12/13/09) - added process name to locked alert
 // Modified by: Walt Nelson (6/22/11) - added Ken Spence and Guy Algot's changes for On Close action
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-15 - The inherited buttons are placed before the first draw, so they no longer flash at the top left
 // ----------------------------------------------------
 
 var $processNumber_i; $position_i; $count_i : Integer
@@ -67,9 +68,11 @@ Case of
 		
 		Fnd_IO_UpdateToolbar
 		Fnd_IO_InputDrawButtons  // Label and size the inherited buttons.
-		// Move the inherited buttons into place once the form is sized. Moved here, to the window's
+		// Place them against the form's own size now, so the first draw does not show them at the
+		//   top left, then against the window's once the form is sized. Moved here to the window's
 		//   bottom, they would set the form's automatic size to the window's, and grow objects
 		//   would never grow in a window opened bigger than the form.
+		Fnd_IO_InputFormResize(True)
 		CALL FORM(Current form window; "Fnd_IO_InputFormResize")
 		
 		If (Bool(Fnd.IO.inRecordDialog_b))  // Opened with DIALOG: see Fnd_IO_RecordDialog

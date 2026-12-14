@@ -1192,6 +1192,7 @@
 			"Fnd_Slct_SetFormText",
 			"Fnd_Slct_Source",
 			"Fnd_Slct_Find",
+			"Fnd_Slct_FitColumns",
 			"Fnd_Slct_SearchClear",
 			"Fnd_Slct_SearchInput",
 			"Fnd_Slct_SearchRun",

@@ -49,6 +49,7 @@
 // [1] Added by: John Craig (12/14/09)
 // Mod by Wayne Stewart, (2022-04-22) - Removed Fnd_Grid and LBSF code
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-15 - checks the input form exists after the hook, which may set its name
 // ----------------------------------------------------
 
 #DECLARE($first_v : Variant; $recordNumber_i : Integer; $inCallingProcess_i : Integer; $inShowLockedMessage_b : Boolean)
@@ -59,6 +60,7 @@ var $pointerTableDisplay_ptr : Pointer
 var $options_o : Object
 // [1]
 var $windowTitle_t; $windowPrefName_t : Text
+ARRAY TEXT($formNames_at; 0)
 
 $numberOfParameters_i:=Count parameters
 
@@ -146,54 +148,62 @@ If (Fnd_Shell_DoesMethodExist("Fnd_Hook_IO_DisplayRecord")=1)
 	EXECUTE METHOD("Fnd_Hook_IO_DisplayRecord"; *)  // The developer hook. Put here so the developer can override window settings.
 End if 
 
-// Set the default form.
-FORM SET INPUT(Fnd_Gen_CurrentTable->; Fnd.IO.InputFormName_t)
+// The hook may have changed the form name, so the form is checked only now.
+FORM GET NAMES(Fnd_Gen_CurrentTable->; $formNames_at; Fnd.IO.InputFormName_t; *)
 
-Fnd_Wnd_OpenFormWindow(Fnd_Gen_CurrentTable; Fnd.IO.InputFormName_t)
-Fnd_Menu_Window_Add
-
-If ($recordNumber_i=New record)
-	Repeat   // DB050124 - Added this loop.
-		If (Fnd_IO_UseDialog(Fnd_Gen_CurrentTable; Fnd.IO.InputFormName_t))
-			Fnd_IO_RecordDialog(Fnd_Gen_CurrentTable; True)
-		Else 
-			ADD RECORD(Fnd_Gen_CurrentTable->; *)
-		End if 
-		If (OK=1)  // DB050124 - Moved this into the loop.
-			If (Fnd.IO.listWindow#0)
-				Fnd_IO_NotifyList(Fnd_Gen_CurrentTable)
-			Else 
-				Fnd_IO_RecordEdited(Fnd_Gen_CurrentTable; $callingProcess_i)
-			End if 
-		End if 
-	Until ((OK=0) | (Not(Fnd.IO.AddMultipleRecords_b)))
+If (Size of array($formNames_at)=0)
+	Fnd_Gen_BugAlert("Fnd_IO_DisplayRecord"; "Table ["+Table name(Fnd_Gen_CurrentTable)+"] has no form named \""+Fnd.IO.InputFormName_t+"\".")
+	
 Else 
-	If (Records in selection(Fnd_Gen_CurrentTable->)=0)
-		Fnd_Wnd_Position(Fnd_Wnd_MacOSXSheet)  // DB05006 - Added ` DB050422 - Changed from Fnd_Wnd_SetPosition.
-		Fnd_Dlg_Alert(Fnd_Loc_GetString("Fnd_Rec"; "RecordNotFound"))  // DB05006 - Changed from Fnd_Rec_Alert to Fnd_Dlg_Alert
-		OK:=0  // To avoid the call process below.
-	Else 
-		If ((Locked(Fnd_Gen_CurrentTable->)) | (Read only state(Fnd_Gen_CurrentTable->)))  // DB050422 - Added read-only check.
-			DIALOG(Fnd_Gen_CurrentTable->; Fnd.IO.InputFormName_t)
-		Else 
+	// Set the default form.
+	FORM SET INPUT(Fnd_Gen_CurrentTable->; Fnd.IO.InputFormName_t)
+	
+	Fnd_Wnd_OpenFormWindow(Fnd_Gen_CurrentTable; Fnd.IO.InputFormName_t)
+	Fnd_Menu_Window_Add
+	
+	If ($recordNumber_i=New record)
+		Repeat   // DB050124 - Added this loop.
 			If (Fnd_IO_UseDialog(Fnd_Gen_CurrentTable; Fnd.IO.InputFormName_t))
-				Fnd_IO_RecordDialog(Fnd_Gen_CurrentTable; False)
+				Fnd_IO_RecordDialog(Fnd_Gen_CurrentTable; True)
 			Else 
-				MODIFY RECORD(Fnd_Gen_CurrentTable->; *)
+				ADD RECORD(Fnd_Gen_CurrentTable->; *)
 			End if 
-			If (OK=1)  // DB050124 - Moved this too.
+			If (OK=1)  // DB050124 - Moved this into the loop.
 				If (Fnd.IO.listWindow#0)
 					Fnd_IO_NotifyList(Fnd_Gen_CurrentTable)
 				Else 
 					Fnd_IO_RecordEdited(Fnd_Gen_CurrentTable; $callingProcess_i)
 				End if 
 			End if 
+		Until ((OK=0) | (Not(Fnd.IO.AddMultipleRecords_b)))
+	Else 
+		If (Records in selection(Fnd_Gen_CurrentTable->)=0)
+			Fnd_Wnd_Position(Fnd_Wnd_MacOSXSheet)  // DB05006 - Added ` DB050422 - Changed from Fnd_Wnd_SetPosition.
+			Fnd_Dlg_Alert(Fnd_Loc_GetString("Fnd_Rec"; "RecordNotFound"))  // DB05006 - Changed from Fnd_Rec_Alert to Fnd_Dlg_Alert
+			OK:=0  // To avoid the call process below.
+		Else 
+			If ((Locked(Fnd_Gen_CurrentTable->)) | (Read only state(Fnd_Gen_CurrentTable->)))  // DB050422 - Added read-only check.
+				DIALOG(Fnd_Gen_CurrentTable->; Fnd.IO.InputFormName_t)
+			Else 
+				If (Fnd_IO_UseDialog(Fnd_Gen_CurrentTable; Fnd.IO.InputFormName_t))
+					Fnd_IO_RecordDialog(Fnd_Gen_CurrentTable; False)
+				Else 
+					MODIFY RECORD(Fnd_Gen_CurrentTable->; *)
+				End if 
+				If (OK=1)  // DB050124 - Moved this too.
+					If (Fnd.IO.listWindow#0)
+						Fnd_IO_NotifyList(Fnd_Gen_CurrentTable)
+					Else 
+						Fnd_IO_RecordEdited(Fnd_Gen_CurrentTable; $callingProcess_i)
+					End if 
+				End if 
+			End if 
 		End if 
 	End if 
+	
+	Fnd.IO.ShowLockedMessage_b:=True  // [1]
+	
+	Fnd_Menu_Window_Remove
+	Fnd_Pref_SetWindow($windowPrefName_t)  // DB041210 - Added
+	CLOSE WINDOW
 End if 
-
-Fnd.IO.ShowLockedMessage_b:=True  // [1]
-
-Fnd_Menu_Window_Remove
-Fnd_Pref_SetWindow($windowPrefName_t)  // DB041210 - Added
-CLOSE WINDOW

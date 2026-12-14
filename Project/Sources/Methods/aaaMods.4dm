@@ -57,6 +57,16 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 15 December
+
+			: ($ModDate_d=!2026-12-15!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_IO_InputFormMethod  // The inherited buttons are placed before the first draw, so they no longer flash at the top left
+				Fnd_IO_InputFormResize  // Optional $inFormSize_b: place against the form's own size
+				//Form Fnd_IO_InputForm  // The cog picture is hidden in the form itself
+				Fnd_Slct_FitColumns  // New: Cmd-Option-R fits the columns to their contents, as in a list window
+				Fnd_IO_DisplayRecord  // Form-name check removed: it ran before the hook could set the name
+				Fnd_IO_DisplayRecord2  // Checks the input form exists after Fnd_Hook_IO_DisplayRecord
+
 				//MARK: 14 December
 
 			: ($ModDate_d=!2026-12-14!) & ($Developer_t="WBS") & ($agent_t="Claude Sonnet 5.5")
