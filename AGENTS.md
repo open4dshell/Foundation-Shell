@@ -294,8 +294,11 @@ points an agent most often gets wrong:
   developer's word, and batch pushes.**
 - New work is tracked in GitHub Issues. A change a host developer will notice
   starts with an Issue labelled `bug` or `enhancement`; internal work (tests,
-  build tooling, `.gitignore`) needs none. Before coding, read the Issue and
-  confirm the repository still matches its premise.
+  build tooling, `.gitignore`) needs none, and nor does a simple bug fix (a
+  small defect with an obvious fix, made and verified in one sitting): its
+  `NOTES-PENDING.md` item and commit message are the record. A bug a developer
+  reported always gets an Issue, however simple the fix. Before coding,
+  read the Issue and confirm the repository still matches its premise.
 - Commit messages cite `#12`; the commit that completes the work says
   `Closes #12`. Opening, commenting on or closing an Issue is public: do it only
   on the developer's word, with concise evidence (commit, `errorCount`, warning
