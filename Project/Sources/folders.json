@@ -1172,6 +1172,33 @@
 			"Fnd_Shell_Installer"
 		]
 	},
+	"Fnd_Slct": {
+		"methods": [
+			"Fnd_Slct_Dialog",
+			"Fnd_Slct_Fields",
+			"Fnd_Slct_FillLastColumn",
+			"Fnd_Slct_HideControls",
+			"Fnd_Slct_Icon",
+			"Fnd_Slct_Info",
+			"Fnd_Slct_Init",
+			"Fnd_Slct_ListBoxMethod",
+			"Fnd_Slct_LoadIcon",
+			"Fnd_Slct_OnLoad",
+			"Fnd_Slct_ReadLayout",
+			"Fnd_Slct_Record",
+			"Fnd_Slct_RecordNumber",
+			"Fnd_Slct_Refresh",
+			"Fnd_Slct_SetFields",
+			"Fnd_Slct_SetFormText",
+			"Fnd_Slct_Source",
+			"Fnd_Slct_TypeAhead",
+			"Fnd_Slct_UpdateButtons",
+			"Fnd_Slct_WindowGeometry"
+		],
+		"forms": [
+			"Fnd_Slct"
+		]
+	},
 	"Fnd_Sort": {
 		"methods": [
 			"Fnd_Sort_AddField",
@@ -1269,6 +1296,7 @@
 			"Test_Fnd_Pref",
 			"Test_Fnd_Pswd",
 			"Test_Fnd_Reg",
+			"Test_Fnd_Slct",
 			"Test_Fnd_SqNo",
 			"Test_Fnd_Text",
 			"Test_Fnd_Tlbr",

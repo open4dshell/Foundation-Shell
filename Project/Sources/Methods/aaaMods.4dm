@@ -59,6 +59,29 @@ Case of
 
 				//MARK: 14 December
 
+			: ($ModDate_d=!2026-12-14!) & ($Developer_t="WBS") & ($agent_t="Claude Sonnet 5.5")
+				Fnd_Incl_ColumnName  // Optional listbox name, for Fnd_Slct
+				Fnd_Slct_WindowGeometry  // New: gets and sets the Select window's rectangle, saved when it closes
+				Fnd_Slct_UpdateButtons  // New: Choose and the Return trap follow the highlighted row
+				Fnd_Slct_TypeAhead  // New: type-ahead in the Select window, or a filter where searching is allowed
+				Fnd_Slct_Source  // New: the dialog's starting entity selection from Empty, Current, All or a set, leaving the table's selection alone
+				Fnd_Slct_SetFormText  // New: sets the Select dialog's two lines of text
+				Fnd_Slct_SetFields  // New: chooses the Select dialog's columns; variadic, with both declaration forms
+				Fnd_Slct_Refresh  // New: rebuilds the Select listbox's rows, search and sort
+				Fnd_Slct_RecordNumber  // New: an entity's record number, made the current record as GOTO RECORD does
+				Fnd_Slct_Record  // New: the Select dialog, now an entity-selection listbox; returns a record number, New record or No current record
+				Fnd_Slct_ReadLayout  // New: reads the Select listbox's column order and widths
+				Fnd_Slct_OnLoad  // New: the Select form's On Load
+				Fnd_Slct_LoadIcon  // New: the Select dialog's icon picture
+				Fnd_Slct_ListBoxMethod  // New: the Select listbox's events: double-click, header sort, column layout
+				Fnd_Slct_Init  // New: Fnd.Slct, the module's process state
+				Fnd_Slct_Info  // New: version and name
+				Fnd_Slct_Icon  // New: sets the Select dialog's icon
+				Fnd_Slct_HideControls  // New: kept from the old Select component; there are no developer controls now
+				Fnd_Slct_FillLastColumn  // New: the last Select column widens to fill the listbox
+				Fnd_Slct_Fields  // New: the fields shown, chosen or the first two after the primary key
+				Fnd_Slct_Dialog  // New: opens the Select window as a sheet, or a movable dialog on Windows
+
 			: ($ModDate_d=!2026-12-14!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
 				Fnd_List_ChoiceList  // OK saved before the host lookup, so Cancel returns OK=0
 				Fnd_List_CommandDialog  // Ignores an out-of-range choice

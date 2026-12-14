@@ -1,0 +1,203 @@
+{
+	"destination": "detailScreen",
+	"windowMinWidth": 580,
+	"windowMinHeight": 260,
+	"width": 750,
+	"height": 500,
+	"markerHeader": 600,
+	"markerBody": 620,
+	"markerBreak": 640,
+	"markerFooter": 660,
+	"events": [
+		"onLoad",
+		"onResize",
+		"onActivate",
+		"onCloseBox"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "A4",
+		"paperWidth": "595pt",
+		"paperHeight": "842pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"Fnd_Slct_Icon_pic": {
+					"type": "input",
+					"top": 16,
+					"left": 20,
+					"width": 64,
+					"height": 64,
+					"dataSource": "Form.icon",
+					"dataSourceTypeHint": "picture",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"pictureFormat": "proportionalCenter",
+					"dragging": "none",
+					"dropping": "none"
+				},
+				"Fnd_Slct_Text1_t": {
+					"type": "input",
+					"top": 16,
+					"left": 100,
+					"width": 630,
+					"height": 17,
+					"sizingX": "grow",
+					"dataSource": "Form.text1_t",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_Slct_Text2_t": {
+					"type": "input",
+					"top": 40,
+					"left": 100,
+					"width": 630,
+					"height": 40,
+					"sizingX": "grow",
+					"dataSource": "Form.text2_t",
+					"fontFamily": "System Font",
+					"fontSize": 11,
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none"
+				},
+				"Fnd_Slct_List": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"left": 20,
+					"top": 92,
+					"width": 710,
+					"height": 354,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"dataSource": "Form.records",
+					"currentItemSource": "Form.currentItem",
+					"selectionMode": "single",
+					"headerHeight": "1em",
+					"scrollbarHorizontal": "automatic",
+					"scrollbarVertical": "automatic",
+					"alternateFill": "automaticAlternate",
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"method": "ObjectMethods/Fnd_Slct_List.4dm",
+					"events": [
+						"onDoubleClick",
+						"onSelectionChange",
+						"onHeaderClick",
+						"onColumnResize",
+						"onColumnMove"
+					],
+					"columns": []
+				},
+				"Fnd_Slct_Search_t": {
+					"type": "input",
+					"top": 464,
+					"left": 20,
+					"width": 220,
+					"height": 17,
+					"sizingY": "move",
+					"dataSource": "Form.search",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"contextMenu": "automatic",
+					"method": "ObjectMethods/Fnd_Slct_Search_t.4dm",
+					"events": [
+						"onAfterKeystroke"
+					]
+				},
+				"Fnd_Slct_NewButton_i": {
+					"type": "button",
+					"top": 462,
+					"left": 440,
+					"width": 90,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "move",
+					"shortcutKey": "n",
+					"shortcutAccel": true,
+					"text": "New",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_NewButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Slct_CancelButton_i": {
+					"type": "button",
+					"top": 462,
+					"left": 540,
+					"width": 90,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutKey": ".",
+					"shortcutAccel": true,
+					"text": "Cancel",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false
+				},
+				"Fnd_Slct_ChooseButton_i": {
+					"type": "button",
+					"top": 462,
+					"left": 640,
+					"width": 90,
+					"height": 22,
+					"sizingX": "move",
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": "[Enter]",
+					"text": "Choose",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"defaultButton": true
+				},
+				"Fnd_Slct_TrapReturn_i": {
+					"type": "button",
+					"top": 501,
+					"left": 0,
+					"width": 110,
+					"height": 20,
+					"sizingY": "move",
+					"action": "accept",
+					"shortcutKey": "[Return]",
+					"text": "Trap Return",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false
+				},
+				"Fnd_Slct_TrapEscape_i": {
+					"type": "button",
+					"top": 523,
+					"left": 0,
+					"width": 110,
+					"height": 20,
+					"sizingY": "move",
+					"action": "cancel",
+					"shortcutKey": "[Esc]",
+					"text": "Trap Escape",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false
+				}
+			}
+		}
+	]
+}

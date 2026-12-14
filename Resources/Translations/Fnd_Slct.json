@@ -1,0 +1,21 @@
+{
+	"Module": "Fnd_Slct",
+	"EN": {
+		"Choose": "Choose",
+		"Cancel": "Cancel",
+		"New": "New",
+		"SearchHint": "Search",
+		"TypeAheadHint": "Type to find",
+		"MainText": "Select <<1>> record.",
+		"ExplanatoryText": "Please choose the <<1>> record this <<2>> record belongs to."
+	},
+	"FR": {
+		"Choose": "Sélectionner",
+		"Cancel": "Annuler",
+		"New": "Ajouter",
+		"SearchHint": "Rechercher",
+		"TypeAheadHint": "Taper pour trouver",
+		"MainText": "Sélectionnez un enregistrement <<1>>.",
+		"ExplanatoryText": "Veuillez sélectionner l'enregistrement <<1>> lié à l'enregistrement <<2>>."
+	}
+}

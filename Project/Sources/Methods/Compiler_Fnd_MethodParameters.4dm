@@ -1093,7 +1093,7 @@ If (False)  // So we never run this as code.
 	C_VARIANT(Fnd_Incl_ColumnDef; $2)
 	C_OBJECT(Fnd_Incl_ColumnDef; $0; $3)
 	
-	C_TEXT(Fnd_Incl_ColumnName; $0; $1; $2)
+	C_TEXT(Fnd_Incl_ColumnName; $0; $1; $2; $3)
 	
 	C_TEXT(Fnd_Incl_Info; $0; $1)
 	
@@ -1887,6 +1887,45 @@ If (False)  // So we never run this as code.
 	C_OBJECT(Fnd_Shell_GetFndObject; $0)
 	
 	C_TEXT(Fnd_FCS_DeveloperTools; $1)
+	
+	//MARK: Fnd_Slct
+	C_TEXT(Fnd_Slct_Info; $0; $1)
+	
+	C_TEXT(Fnd_Slct_Icon; $0; $1)
+	
+	C_TEXT(Fnd_Slct_SetFormText; $1; $2)
+	
+	C_BOOLEAN(Fnd_Slct_HideControls; $0; $1)
+	
+	C_OBJECT(Fnd_Slct_WindowGeometry; $0; $1)
+	
+	C_POINTER(Fnd_Slct_SetFields; ${1})
+	
+	C_POINTER(Fnd_Slct_Fields; $1)
+	C_COLLECTION(Fnd_Slct_Fields; $0)
+	
+	C_POINTER(Fnd_Slct_Source; $1)
+	C_TEXT(Fnd_Slct_Source; $2)
+	C_BOOLEAN(Fnd_Slct_Source; $3)
+	C_OBJECT(Fnd_Slct_Source; $0)
+	
+	C_POINTER(Fnd_Slct_RecordNumber; $1)
+	C_OBJECT(Fnd_Slct_RecordNumber; $2)
+	C_LONGINT(Fnd_Slct_RecordNumber; $0)
+	
+	C_POINTER(Fnd_Slct_Record; $1)
+	C_TEXT(Fnd_Slct_Record; $2)
+	C_BOOLEAN(Fnd_Slct_Record; $3; $4)
+	C_LONGINT(Fnd_Slct_Record; $0)
+	
+	C_OBJECT(Fnd_Slct_Dialog; $1)
+	
+	C_TEXT(Fnd_Slct_LoadIcon; $1)
+	C_PICTURE(Fnd_Slct_LoadIcon; $0)
+	
+	C_TEXT(Fnd_Slct_TypeAhead; $1)
+	
+	C_TEXT(Fnd_Slct_ReadLayout; $1)
 	
 	//MARK: Fnd_Sort
 	C_POINTER(Fnd_Sort_AddField; $1)

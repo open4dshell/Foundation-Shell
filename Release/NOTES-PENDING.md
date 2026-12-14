@@ -121,6 +121,23 @@ host method; with no parameter it reads Foundation's alternative picture folder.
 **For users:** the host's own toolbar icons look sharp, and follow dark mode and the
 chosen button style.
 
+### `Fnd_Slct`: the Select record picker (6.1, #1)
+
+The old optional Select add-on is now part of Foundation as `Fnd_Slct`. Call
+`Fnd_Slct_Record(->[Table] {; "Empty" | "Current" | "All" | set name {; allowSearch {; allowNew}}})`;
+it shows a sheet listing the records and returns the chosen record's number (the record is
+then current, alone in its selection), `New record` if the user clicked New, or
+`No current record` on Cancel. Choose the columns first with
+`Fnd_Slct_SetFields(->[Table]; ->[Table]Field; ...)` (any number, any displayable type; by
+default the first two fields after the primary key), and set the text and icon with
+`Fnd_Slct_SetFormText` and `Fnd_Slct_Icon`. **A host that used the old Select component
+renames its calls from `SLCT_*` to `Fnd_Slct_*`**; there are no `SLCT_*` names in Foundation.
+The A–Z button strip is gone: typing goes to a search box, which filters the rows when
+searching is allowed and otherwise jumps to the first match. `Fnd_Slct_HideControls` is kept
+but does nothing.
+**For users:** record lists for choosing a related record (a contact for an invoice, say)
+sort by clicking a column header and can be searched by typing.
+
 ## For the release, not for UPGRADING
 
 Site work that FND-105 needs at release, beyond the usual rebuilds in the site

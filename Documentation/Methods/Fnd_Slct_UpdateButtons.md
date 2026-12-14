@@ -1,0 +1,1 @@
+<!--Fnd_Slct_UpdateButtons Does not require any parameters -->## Fnd\_Slct\_UpdateButtonsFnd\_Slct\_UpdateButtonsEnables Choose, and the Return key that stands for it, only while a row is highlighted. Runs in the Select form.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

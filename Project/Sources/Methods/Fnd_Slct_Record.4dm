@@ -1,0 +1,66 @@
+//%attributes = {"invisible":true,"shared":true,"folder":"Fnd_Slct","lang":"en"}
+// ----------------------------------------------------
+// Project Method: Fnd_Slct_Record (->table {; $selection_t : Text {; $allowSearch_b : Boolean {; $allowNew_b : Boolean}}}) --> $recordNumber_i : Integer
+
+// Shows a window listing a table's records, with the columns chosen by
+//   Fnd_Slct_SetFields, and returns the record the user picks. The user sorts by
+//   clicking a column header, and types to jump to a row (to filter the rows, when
+//   searching is allowed). A double-click chooses a row.
+
+// The selection is: "Empty" or empty text, no records; "Current", the table's current
+//   selection (the default); "All", every record; or the name of a set. The table's
+//   own selection is not changed by showing the window. When a record is chosen it
+//   becomes the table's current record, alone in its selection, and its record number
+//   is returned. Turn on $allowNew_b to show a New button.
+
+// Access: Shared
+
+// Parameters:
+//   $table_ptr : Pointer : The table to choose a record from
+//   $selection_t : Text : Empty, Current, All or a set name (optional, default Current)
+//   $allowSearch_b : Boolean : Does typing filter the rows? (optional, default False)
+//   $allowNew_b : Boolean : Show a New button? (optional, default False)
+
+// Returns:
+//   $recordNumber_i : Integer : The chosen record's number; New record if the user clicked New;
+//      No current record if the user cancelled
+
+// Created by Wayne Stewart (Claude) on 2026-12-14
+// ----------------------------------------------------
+
+#DECLARE($table_ptr : Pointer; $selection_t : Text; $allowSearch_b : Boolean; $allowNew_b : Boolean)->$recordNumber_i : Integer
+
+var $numberOfParameters_i : Integer
+var $records_es; $form_o : Object
+
+Fnd_Slct_Init
+
+$recordNumber_i:=No current record
+$numberOfParameters_i:=Count parameters
+
+If (($numberOfParameters_i=0) || (Is nil pointer($table_ptr)))
+	Fnd_Gen_BugAlert("Fnd_Slct_Record"; "No table passed.")
+
+Else
+	$records_es:=Fnd_Slct_Source($table_ptr; $selection_t; ($numberOfParameters_i>=2))
+
+	If ($records_es#Null)
+		$form_o:=New object
+		$form_o.tableNum:=Table($table_ptr)
+		$form_o.allRecords:=$records_es  // Before any search
+		$form_o.records:=$records_es  // What the listbox shows
+		$form_o.currentItem:=Null
+		$form_o.allowSearch:=$allowSearch_b
+		$form_o.allowNew:=$allowNew_b
+		$form_o.newRecord:=False
+
+		Fnd_Slct_Dialog($form_o)
+
+		Case of
+			: ($form_o.newRecord)
+				$recordNumber_i:=New record
+			: ((OK=1) && ($form_o.currentItem#Null))
+				$recordNumber_i:=Fnd_Slct_RecordNumber($table_ptr; $form_o.currentItem)
+		End case
+	End if
+End if
