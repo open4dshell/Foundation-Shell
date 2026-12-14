@@ -20,6 +20,7 @@
 // Use font details obtained from font discovery
 // allowed for type-ahead
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-14 - Cancel reaches the caller as OK=0 again
 // ----------------------------------------------------
 
 #DECLARE($prompt_t : Text; $pointerTextArray_ptr : Pointer)->$selectedElement_i : Integer
@@ -156,9 +157,9 @@ End if
 
 // Set the value of the OK variable in the host database to match the
 //   value of the OK variable in this component.
+$ok_i:=OK  // Saved first: the method lookup and EXECUTE METHOD can both change OK.
 If (Fnd_Shell_DoesMethodExist("Fnd_Host_ExecuteFormula")=1)
-	$ok_i:=OK  // EXECUTE METHOD will change the value of the OK variable.
-	$formula_t:="OK:="+String(OK)
+	$formula_t:="OK:="+String($ok_i)
 	EXECUTE METHOD("Fnd_Host_ExecuteFormula"; *; $formula_t)
-	OK:=$ok_i
 End if 
+OK:=$ok_i

@@ -57,6 +57,12 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 14 December
+
+			: ($ModDate_d=!2026-12-14!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_List_ChoiceList  // OK saved before the host lookup, so Cancel returns OK=0
+				Fnd_List_CommandDialog  // Ignores an out-of-range choice
+
 				//MARK: 13 December
 
 			: ($ModDate_d=!2026-12-13!) & ($Developer_t="WBS") & ($agent_t="Claude Sonnet 5.5")

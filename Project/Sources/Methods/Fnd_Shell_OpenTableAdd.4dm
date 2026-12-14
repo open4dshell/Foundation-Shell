@@ -18,9 +18,9 @@
 
 // ==== BEGIN COMPILER DECLARATION BLOCK
 // ---- 4D 20 R3 and later
-#DECLARE( ...  : Pointer)
+//#DECLARE(... : Pointer)
 // ---- 4D 20 R2 and earlier
-//C_POINTER(${1})
+C_POINTER(${1})
 // ==== END COMPILER DECLARATION BLOCK
 
 var $parameter_i : Integer

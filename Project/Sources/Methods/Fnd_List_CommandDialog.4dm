@@ -14,6 +14,7 @@
 // Modified by Dave Batton on Apr 23, 2005
 //   Updated to use the new Fnd_Wnd_Type method.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-14 - Ignores an out-of-range choice (Cancel raised -10712)
 // ----------------------------------------------------
 
 var $element_i : Integer
@@ -38,6 +39,6 @@ End if
 COLLECTION TO ARRAY(Fnd.List.Commands; $commands_at)
 $element_i:=Fnd_List_ChoiceList(""; ->$commands_at)
 
-If (OK=1)
+If ((OK=1) & ($element_i>0) & ($element_i<=Fnd.List.Methods.length))
 	EXECUTE METHOD("Fnd_Host_ExecuteFormula"; *; String(Fnd.List.Methods[$element_i-1]))  // The choice list reports 1-based, the collection is 0-based.
 End if 
