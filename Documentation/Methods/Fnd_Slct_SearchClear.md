@@ -1,0 +1,1 @@
+<!--Fnd_Slct_SearchClear Does not require any parameters -->## Fnd\_Slct\_SearchClearFnd\_Slct\_SearchClearThe Select window's clear button: empties the search box, shows every row again and puts the focus back in the box.Attributes: Private, Invisible, Preemptive indifferent| Parameters || --- || Does not require any parameters |

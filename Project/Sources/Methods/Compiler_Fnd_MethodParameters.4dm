@@ -1924,6 +1924,7 @@ If (False)  // So we never run this as code.
 	C_PICTURE(Fnd_Slct_LoadIcon; $0)
 	
 	C_TEXT(Fnd_Slct_TypeAhead; $1)
+	C_TEXT(Fnd_Slct_SearchRun; $1)
 	
 	C_TEXT(Fnd_Slct_ReadLayout; $1)
 	

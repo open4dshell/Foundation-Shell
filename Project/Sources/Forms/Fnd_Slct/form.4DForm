@@ -12,7 +12,8 @@
 		"onLoad",
 		"onResize",
 		"onActivate",
-		"onCloseBox"
+		"onCloseBox",
+		"onTimer"
 	],
 	"method": "method.4dm",
 	"pageFormat": {
@@ -45,7 +46,7 @@
 					"type": "input",
 					"top": 16,
 					"left": 100,
-					"width": 630,
+					"width": 422,
 					"height": 17,
 					"sizingX": "grow",
 					"dataSource": "Form.text1_t",
@@ -102,29 +103,154 @@
 					],
 					"columns": []
 				},
-				"Fnd_Slct_Search_t": {
+				"Fnd_Slct_SearchFrame_mac": {
+					"type": "rectangle",
+					"left": 532,
+					"top": 16,
+					"width": 192,
+					"height": 24,
+					"sizingX": "move",
+					"borderRadius": 6,
+					"fill": "automatic",
+					"stroke": "#C0C0C0"
+				},
+				"Fnd_Slct_SearchRing_mac": {
+					"type": "rectangle",
+					"left": 531,
+					"top": 15,
+					"width": 194,
+					"height": 26,
+					"sizingX": "move",
+					"stroke": "#6495ed",
+					"strokeWidth": 3,
+					"fill": "transparent",
+					"visibility": "hidden",
+					"borderRadius": 7
+				},
+				"Fnd_Slct_SearchIcon_mac": {
+					"type": "button",
+					"style": "custom",
+					"icon": "/RESOURCES/Images/Fnd_Out/Fnd_Out_Search.svg",
+					"iconFrames": 1,
+					"left": 536,
+					"top": 18,
+					"width": 20,
+					"height": 20,
+					"sizingX": "move",
+					"focusable": false
+				},
+				"Fnd_Slct_SearchInput_mac": {
 					"type": "input",
-					"top": 464,
-					"left": 20,
-					"width": 220,
+					"left": 558,
+					"top": 20,
+					"width": 140,
 					"height": 17,
-					"sizingY": "move",
+					"sizingX": "move",
 					"dataSource": "Form.search",
-					"fontFamily": "System Font",
-					"fontSize": 13,
-					"contextMenu": "automatic",
-					"method": "ObjectMethods/Fnd_Slct_Search_t.4dm",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "automatic",
 					"events": [
+						"onGettingFocus",
+						"onLosingFocus",
 						"onAfterKeystroke"
-					]
+					],
+					"method": "ObjectMethods/Fnd_Slct_SearchInput_mac.4dm"
+				},
+				"Fnd_Slct_SearchClear_mac": {
+					"type": "button",
+					"style": "toolbar",
+					"icon": "/RESOURCES/Images/Fnd_Out/Fnd_Out_SearchClear.svg",
+					"iconFrames": 1,
+					"left": 700,
+					"top": 18,
+					"width": 20,
+					"height": 20,
+					"sizingX": "move",
+					"focusable": false,
+					"visibility": "hidden",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/Fnd_Slct_SearchClear_mac.4dm"
+				},
+				"Fnd_Slct_SearchFrame_win": {
+					"type": "rectangle",
+					"left": 532,
+					"top": 16,
+					"width": 192,
+					"height": 25,
+					"sizingX": "move",
+					"fill": "automatic",
+					"stroke": "#C0C0C0"
+				},
+				"Fnd_Slct_SearchRing_win": {
+					"type": "rectangle",
+					"left": 531,
+					"top": 15,
+					"width": 194,
+					"height": 27,
+					"sizingX": "move",
+					"stroke": "#6495ed",
+					"strokeWidth": 3,
+					"fill": "transparent",
+					"visibility": "hidden"
+				},
+				"Fnd_Slct_SearchInput_win": {
+					"type": "input",
+					"left": 536,
+					"top": 20,
+					"width": 160,
+					"height": 18,
+					"sizingX": "move",
+					"dataSource": "Form.search",
+					"dataSourceTypeHint": "text",
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "automatic",
+					"events": [
+						"onGettingFocus",
+						"onLosingFocus",
+						"onAfterKeystroke"
+					],
+					"method": "ObjectMethods/Fnd_Slct_SearchInput_win.4dm"
+				},
+				"Fnd_Slct_SearchIcon_win": {
+					"type": "button",
+					"style": "custom",
+					"icon": "/RESOURCES/Images/Fnd_Out/Fnd_Out_Search.svg",
+					"iconFrames": 1,
+					"left": 700,
+					"top": 18,
+					"width": 20,
+					"height": 20,
+					"sizingX": "move",
+					"focusable": false
+				},
+				"Fnd_Slct_SearchClear_win": {
+					"type": "button",
+					"style": "toolbar",
+					"icon": "/RESOURCES/Images/Fnd_Out/Fnd_Out_SearchClear.svg",
+					"iconFrames": 1,
+					"left": 700,
+					"top": 18,
+					"width": 20,
+					"height": 20,
+					"sizingX": "move",
+					"focusable": false,
+					"visibility": "hidden",
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/Fnd_Slct_SearchClear_win.4dm"
 				},
 				"Fnd_Slct_NewButton_i": {
 					"type": "button",
 					"top": 462,
-					"left": 440,
+					"left": 20,
 					"width": 90,
 					"height": 22,
-					"sizingX": "move",
 					"sizingY": "move",
 					"shortcutKey": "n",
 					"shortcutAccel": true,
@@ -196,8 +322,623 @@
 					"fontFamily": "System Font",
 					"fontSize": 13,
 					"focusable": false
+				},
+				"Fnd_Slct_FindButton_i": {
+					"type": "button",
+					"top": 462,
+					"left": 120,
+					"width": 90,
+					"height": 22,
+					"sizingY": "move",
+					"shortcutKey": "f",
+					"shortcutAccel": true,
+					"text": "Find",
+					"fontFamily": "System Font",
+					"fontSize": 13,
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_FindButton_i.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Fnd_Slct_Type_A": {
+					"type": "button",
+					"top": 565,
+					"left": 20,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "a",
+					"text": "A",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_A.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_B": {
+					"type": "button",
+					"top": 565,
+					"left": 76,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "b",
+					"text": "B",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_B.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_C": {
+					"type": "button",
+					"top": 565,
+					"left": 132,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "c",
+					"text": "C",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_C.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_D": {
+					"type": "button",
+					"top": 565,
+					"left": 188,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "d",
+					"text": "D",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_D.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_E": {
+					"type": "button",
+					"top": 565,
+					"left": 244,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "e",
+					"text": "E",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_E.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_F": {
+					"type": "button",
+					"top": 565,
+					"left": 300,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "f",
+					"text": "F",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_F.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_G": {
+					"type": "button",
+					"top": 565,
+					"left": 356,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "g",
+					"text": "G",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_G.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_H": {
+					"type": "button",
+					"top": 565,
+					"left": 412,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "h",
+					"text": "H",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_H.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_I": {
+					"type": "button",
+					"top": 565,
+					"left": 468,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "i",
+					"text": "I",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_I.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_J": {
+					"type": "button",
+					"top": 565,
+					"left": 524,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "j",
+					"text": "J",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_J.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_K": {
+					"type": "button",
+					"top": 565,
+					"left": 580,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "k",
+					"text": "K",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_K.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_L": {
+					"type": "button",
+					"top": 565,
+					"left": 636,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "l",
+					"text": "L",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_L.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_M": {
+					"type": "button",
+					"top": 588,
+					"left": 20,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "m",
+					"text": "M",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_M.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_N": {
+					"type": "button",
+					"top": 588,
+					"left": 76,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "n",
+					"text": "N",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_N.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_O": {
+					"type": "button",
+					"top": 588,
+					"left": 132,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "o",
+					"text": "O",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_O.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_P": {
+					"type": "button",
+					"top": 588,
+					"left": 188,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "p",
+					"text": "P",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_P.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_Q": {
+					"type": "button",
+					"top": 588,
+					"left": 244,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "q",
+					"text": "Q",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_Q.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_R": {
+					"type": "button",
+					"top": 588,
+					"left": 300,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "r",
+					"text": "R",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_R.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_S": {
+					"type": "button",
+					"top": 588,
+					"left": 356,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "s",
+					"text": "S",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_S.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_T": {
+					"type": "button",
+					"top": 588,
+					"left": 412,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "t",
+					"text": "T",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_T.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_U": {
+					"type": "button",
+					"top": 588,
+					"left": 468,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "u",
+					"text": "U",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_U.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_V": {
+					"type": "button",
+					"top": 588,
+					"left": 524,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "v",
+					"text": "V",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_V.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_W": {
+					"type": "button",
+					"top": 588,
+					"left": 580,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "w",
+					"text": "W",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_W.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_X": {
+					"type": "button",
+					"top": 588,
+					"left": 636,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "x",
+					"text": "X",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_X.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_Y": {
+					"type": "button",
+					"top": 611,
+					"left": 20,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "y",
+					"text": "Y",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_Y.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_Z": {
+					"type": "button",
+					"top": 611,
+					"left": 76,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "z",
+					"text": "Z",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_Z.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_0": {
+					"type": "button",
+					"top": 611,
+					"left": 132,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "0",
+					"text": "0",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_0.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_1": {
+					"type": "button",
+					"top": 611,
+					"left": 188,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "1",
+					"text": "1",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_1.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_2": {
+					"type": "button",
+					"top": 611,
+					"left": 244,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "2",
+					"text": "2",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_2.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_3": {
+					"type": "button",
+					"top": 611,
+					"left": 300,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "3",
+					"text": "3",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_3.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_4": {
+					"type": "button",
+					"top": 611,
+					"left": 356,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "4",
+					"text": "4",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_4.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_5": {
+					"type": "button",
+					"top": 611,
+					"left": 412,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "5",
+					"text": "5",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_5.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_6": {
+					"type": "button",
+					"top": 611,
+					"left": 468,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "6",
+					"text": "6",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_6.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_7": {
+					"type": "button",
+					"top": 611,
+					"left": 524,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "7",
+					"text": "7",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_7.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_8": {
+					"type": "button",
+					"top": 611,
+					"left": 580,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "8",
+					"text": "8",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_8.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_9": {
+					"type": "button",
+					"top": 611,
+					"left": 636,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": "9",
+					"text": "9",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_9.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
+				},
+				"Fnd_Slct_Type_Space": {
+					"type": "button",
+					"top": 634,
+					"left": 20,
+					"width": 52,
+					"height": 21,
+					"sizingY": "move",
+					"shortcutKey": " ",
+					"text": "Space",
+					"focusable": false,
+					"method": "ObjectMethods/Fnd_Slct_Type_Space.4dm",
+					"events": [
+						"onClick"
+					],
+					"style": "gradientBevel"
 				}
 			}
 		}
-	]
+	],
+	"geometryStamp": 2,
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	}
 }

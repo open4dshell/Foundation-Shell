@@ -132,11 +132,11 @@ then current, alone in its selection), `New record` if the user clicked New, or
 default the first two fields after the primary key), and set the text and icon with
 `Fnd_Slct_SetFormText` and `Fnd_Slct_Icon`. **A host that used the old Select component
 renames its calls from `SLCT_*` to `Fnd_Slct_*`**; there are no `SLCT_*` names in Foundation.
-The A–Z button strip is gone: typing goes to a search box, which filters the rows when
-searching is allowed and otherwise jumps to the first match. `Fnd_Slct_HideControls` is kept
-but does nothing.
-**For users:** record lists for choosing a related record (a contact for an invoice, say)
-sort by clicking a column header and can be searched by typing.
+`allowSearch` shows a Find button, which opens Foundation's Find dialog (or your
+`Fnd_Hook_Shell_Find`) for the table. `Fnd_Slct_HideControls` is kept but does nothing.
+**For users:** in the list for choosing a related record (a contact for an invoice, say),
+typing jumps to the first match in the sorted column, the search box at the top right
+narrows the list to rows with the text in any column, and clicking a header sorts.
 
 ## For the release, not for UPGRADING
 

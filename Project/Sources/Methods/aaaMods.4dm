@@ -63,7 +63,11 @@ Case of
 				Fnd_Incl_ColumnName  // Optional listbox name, for Fnd_Slct
 				Fnd_Slct_WindowGeometry  // New: gets and sets the Select window's rectangle, saved when it closes
 				Fnd_Slct_UpdateButtons  // New: Choose and the Return trap follow the highlighted row
-				Fnd_Slct_TypeAhead  // New: type-ahead in the Select window, or a filter where searching is allowed
+				Fnd_Slct_SearchInput  // New: the Select search box, drawn as Fnd_Out's, at the top right
+				Fnd_Slct_SearchRun  // New: the search box narrows the rows to those with the text in any text column
+				Fnd_Slct_Find  // New: the Find button opens Foundation's Find dialog for the listed table
+				Fnd_Slct_SearchClear  // New: the search box's clear button
+				Fnd_Slct_TypeAhead  // New: type-ahead in the Select list on the sorted column, from off-form key buttons
 				Fnd_Slct_Source  // New: the dialog's starting entity selection from Empty, Current, All or a set, leaving the table's selection alone
 				Fnd_Slct_SetFormText  // New: sets the Select dialog's two lines of text
 				Fnd_Slct_SetFields  // New: chooses the Select dialog's columns; variadic, with both declaration forms

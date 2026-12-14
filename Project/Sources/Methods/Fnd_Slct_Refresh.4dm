@@ -16,15 +16,16 @@
 // Created by Wayne Stewart (Claude) on 2026-12-14
 // ----------------------------------------------------
 
-var $header_t; $sortField_t : Text
+var $header_t; $sortField_t; $query_t : Text
 var $index_i : Integer
 var $records_es; $current_e; $column_o : Object
 var $descending_b : Boolean
 
 $records_es:=Form.allRecords
 
-If (Bool(Form.allowSearch) && (Form.searchField#"") && (Form.searchText#""))
-	$records_es:=$records_es.query(Form.searchField+" = :1"; "@"+Form.searchText+"@")
+If ((Form.searchFields.length>0) && (Form.searchText#""))  // The text anywhere in any text column
+	$query_t:=Form.searchFields.join(" = :1 or ")+" = :1"
+	$records_es:=$records_es.query($query_t; "@"+Form.searchText+"@")
 End if
 
 If (Form.sortBy#"")

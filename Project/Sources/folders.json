@@ -1191,6 +1191,10 @@
 			"Fnd_Slct_SetFields",
 			"Fnd_Slct_SetFormText",
 			"Fnd_Slct_Source",
+			"Fnd_Slct_Find",
+			"Fnd_Slct_SearchClear",
+			"Fnd_Slct_SearchInput",
+			"Fnd_Slct_SearchRun",
 			"Fnd_Slct_TypeAhead",
 			"Fnd_Slct_UpdateButtons",
 			"Fnd_Slct_WindowGeometry"

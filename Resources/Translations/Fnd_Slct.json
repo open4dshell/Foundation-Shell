@@ -4,18 +4,18 @@
 		"Choose": "Choose",
 		"Cancel": "Cancel",
 		"New": "New",
-		"SearchHint": "Search",
-		"TypeAheadHint": "Type to find",
+		"SearchHint": "Any text column",
 		"MainText": "Select <<1>> record.",
-		"ExplanatoryText": "Please choose the <<1>> record this <<2>> record belongs to."
+		"ExplanatoryText": "Please choose the <<1>> record this <<2>> record belongs to.",
+		"Find": "Find"
 	},
 	"FR": {
 		"Choose": "Sélectionner",
 		"Cancel": "Annuler",
 		"New": "Ajouter",
-		"SearchHint": "Rechercher",
-		"TypeAheadHint": "Taper pour trouver",
+		"SearchHint": "Toute colonne de texte",
 		"MainText": "Sélectionnez un enregistrement <<1>>.",
-		"ExplanatoryText": "Veuillez sélectionner l'enregistrement <<1>> lié à l'enregistrement <<2>>."
+		"ExplanatoryText": "Veuillez sélectionner l'enregistrement <<1>> lié à l'enregistrement <<2>>.",
+		"Find": "Chercher"
 	}
 }

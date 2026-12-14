@@ -4,21 +4,23 @@
 
 // Shows a window listing a table's records, with the columns chosen by
 //   Fnd_Slct_SetFields, and returns the record the user picks. The user sorts by
-//   clicking a column header, and types to jump to a row (to filter the rows, when
-//   searching is allowed). A double-click chooses a row.
+//   clicking a column header, types in the list to jump to a row in the sorted column,
+//   and types in the search box to narrow the rows to those with the text in any text
+//   column. A double-click chooses a row.
 
 // The selection is: "Empty" or empty text, no records; "Current", the table's current
 //   selection (the default); "All", every record; or the name of a set. The table's
 //   own selection is not changed by showing the window. When a record is chosen it
 //   becomes the table's current record, alone in its selection, and its record number
-//   is returned. Turn on $allowNew_b to show a New button.
+//   is returned. Turn on $allowSearch_b to show a Find button, which opens
+//   Foundation's Find dialog for the table, and $allowNew_b to show a New button.
 
 // Access: Shared
 
 // Parameters:
 //   $table_ptr : Pointer : The table to choose a record from
 //   $selection_t : Text : Empty, Current, All or a set name (optional, default Current)
-//   $allowSearch_b : Boolean : Does typing filter the rows? (optional, default False)
+//   $allowSearch_b : Boolean : Show a Find button? (optional, default False)
 //   $allowNew_b : Boolean : Show a New button? (optional, default False)
 
 // Returns:

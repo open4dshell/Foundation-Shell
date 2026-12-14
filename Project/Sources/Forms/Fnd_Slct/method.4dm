@@ -13,6 +13,10 @@ Case of
 
 	: (Form event code=On Resize)
 		Fnd_Slct_FillLastColumn
+
+	: (Form event code=On Timer)  // A pause in typing ends the type-ahead: see Fnd_Slct_TypeAhead
+		Form.typeAhead:=""
+		SET TIMER(0)
 End case
 
 Fnd_Gen_FormMethod
