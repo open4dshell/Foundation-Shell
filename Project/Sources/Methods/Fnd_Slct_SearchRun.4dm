@@ -19,7 +19,7 @@
 #DECLARE($text_t : Text)
 
 Form.searchText:=$text_t
-Fnd_Slct_Refresh
+Fnd_Slct_Update
 
 If (($text_t#"") && (Form.records.length>0))
 	LISTBOX SELECT ROW(*; "Fnd_Slct_List"; 1; lk replace selection)

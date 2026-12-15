@@ -71,6 +71,24 @@ Case of
 				Fnd_Grid_FieldType  // Moved from Fnd_Out_fieldType; the table is required
 				Fnd_Grid_FieldName  // Moved from Fnd_Out_fieldName; table 0 gives the plain name
 				Fnd_Grid_PrimaryKey  // Moved from Fnd_Out_getPrimaryKey
+				Fnd_Gen_TablePointer  // New: a table pointer from a pointer, a table name or a table number
+				Fnd_Slct_Table  // New: starts a column definition for the next Select dialog and declares its table
+				Fnd_Slct_AddField  // New: adds a Select column from a pointer, a field of a related table, a path or an fo_* object; Fnd_Out_AddField's options
+				Fnd_Slct_Sort  // New: the Select dialog's opening sort, by column number, negative for descending; variadic
+				Fnd_Slct_FormText  // New: sets and returns the Select dialog's heading and explanation
+				Fnd_Slct_AddSearchField  // New: narrows the Select search box to the fields given
+				Fnd_Slct_SearchHint  // New: the Select search box's hint and help tip
+				Fnd_Slct_ResolveField  // New: a column or search field as a pointer, or a path through the one to-one relation
+				Fnd_Slct_SortBy  // New: the orderBy text for the opening sort, from the column numbers
+				Fnd_Slct_Reset  // New: forgets the declared columns, sort, search and text after each Select dialog
+				Fnd_Slct_FitColumnsStep  // New: one measuring step, moved from Fnd_Slct_FitColumns
+				Fnd_Slct_Update  // Renamed from Fnd_Slct_Refresh; the sort arrow follows the first of several sort columns
+				//Fnd_Slct_Refresh  // Retired, emptied, _DeleteMe:=True: now Fnd_Slct_Update
+				Fnd_Slct_SetFields  // Now shorthand for Fnd_Slct_Table and Fnd_Slct_AddField; fields may be paths or fields of related tables
+				Fnd_Slct_SetFormText  // Now a wrapper for Fnd_Slct_FormText
+				Fnd_Slct_Record  // The declared columns, sort, search and text are forgotten when the dialog closes
+				Fnd_Slct_Fields  // Returns {field; given} column definitions from the pending Fnd_Slct_Table definition
+				Fnd_Slct_OnLoad  // Search fields, hint, help tip and opening sort from the pending definition
 				//Fnd_Incl_ColumnDef  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnDef
 				//Fnd_Incl_ColumnName  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnName
 				//Fnd_Out_ColumnDefaults  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnDefaults
@@ -87,7 +105,7 @@ Case of
 				Fnd_IO_InputFormMethod  // The inherited buttons are placed before the first draw, so they no longer flash at the top left
 				Fnd_IO_InputFormResize  // Optional $inFormSize_b: place against the form's own size
 				//Form Fnd_IO_InputForm  // The cog picture is hidden in the form itself
-				Fnd_Slct_FitColumns  // New: Cmd-Option-R fits the columns to their contents, as in a list window
+				Fnd_Slct_FitColumns  // New: Cmd-Option-R fits the columns to their contents, as in a list window; shared, with Fnd_Out_FitColumns' signature, the steps in Fnd_Slct_FitColumnsStep
 				Fnd_IO_DisplayRecord  // Form-name check removed: it ran before the hook could set the name
 				Fnd_IO_DisplayRecord2  // Checks the input form exists after Fnd_Hook_IO_DisplayRecord
 
@@ -105,7 +123,7 @@ Case of
 				Fnd_Slct_Source  // New: the dialog's starting entity selection from Empty, Current, All or a set, leaving the table's selection alone
 				Fnd_Slct_SetFormText  // New: sets the Select dialog's two lines of text
 				Fnd_Slct_SetFields  // New: chooses the Select dialog's columns; variadic, with both declaration forms
-				Fnd_Slct_Refresh  // New: rebuilds the Select listbox's rows, search and sort
+				//Fnd_Slct_Refresh  // New: rebuilds the Select listbox's rows, search and sort
 				Fnd_Slct_RecordNumber  // New: an entity's record number, made the current record as GOTO RECORD does
 				Fnd_Slct_Record  // New: the Select dialog, now an entity-selection listbox; returns a record number, New record or No current record
 				Fnd_Slct_ReadLayout  // New: reads the Select listbox's column order and widths

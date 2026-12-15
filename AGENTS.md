@@ -227,9 +227,10 @@ points an agent most often gets wrong:
   **without** a block is left on whichever form it was typed in and breaks on the
   other version. A block missing its `// ---- ` section markers is reported in
   `$report_o.unmarked` and skipped.
-- At the time of writing seven methods carry blocks: `Fnd_Gen_ButtonText`,
+- At the time of writing nine methods carry blocks: `Fnd_Gen_ButtonText`,
   `Fnd_Loc_FixButtonWidths`, `Fnd_Loc_FixLabelWidths`, `Fnd_Loc_GetString`,
-  `Fnd_Log_AddEntry`, `Fnd_Msg_PackParameters`, `Fnd_Shell_OpenTableAdd`.
+  `Fnd_Log_AddEntry`, `Fnd_Msg_PackParameters`, `Fnd_Shell_OpenTableAdd`,
+  `Fnd_Slct_SetFields`, `Fnd_Slct_Sort`.
 - Version capabilities come from `Fnd_FCS_VersionCapabilities`, never from the
   project's `compilation_path`, which reports Direct typing on versions that
   have none.

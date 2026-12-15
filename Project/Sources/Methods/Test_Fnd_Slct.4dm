@@ -16,15 +16,16 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-12-14
+// Wayne Stewart (Claude), 2026-12-15 - Table, AddField, Sort, FormText, AddSearchField, SearchHint, Reset and Fnd_Gen_TablePointer
 // ----------------------------------------------------
 
 #DECLARE()
 
-var $class_t; $name_t; $saved_t; $primaryKey_t; $icon_t : Text
-var $i; $lastTable_i; $tableNum_i; $count_i; $recordNumber_i; $type_i; $fieldNum_i : Integer
-var $table_ptr; $field_ptr; $other_ptr : Pointer
-var $geometry_o; $copy_o; $entity_e; $records_es : Object
-var $fields_c : Collection
+var $class_t; $name_t; $saved_t; $primaryKey_t; $icon_t; $dateClass_t; $dateName_t; $textName_t; $relFrom_t; $relTo_t; $relName_t; $targetKey_t : Text
+var $i; $lastTable_i; $tableNum_i; $count_i; $recordNumber_i; $type_i; $fieldNum_i; $otherNum_i; $relations_i; $otherField_i : Integer
+var $table_ptr; $field_ptr; $other_ptr; $result_ptr; $textField_ptr : Pointer
+var $geometry_o; $copy_o; $entity_e; $records_es; $attribute_o; $column_o; $resolved_o : Object
+var $fields_c; $columns_c : Collection
 var $hidden_b; $showable_b : Boolean
 
 //MARK:- Fnd_Slct_Info
@@ -52,14 +53,22 @@ Fnd_Test_Assert(Not(Fnd_Slct_HideControls(False)); "the setting should be settab
 Fnd_Test_Assert(Not(Fnd_Slct_HideControls); "the setting should be kept")
 Fnd_Slct_HideControls($hidden_b)
 
-//MARK:- Fnd_Slct_SetFormText
+//MARK:- Fnd_Slct_FormText and Fnd_Slct_SetFormText
 
-Fnd_Slct_SetFormText("Heading"; "Explanation")
+Fnd_Slct_Reset
+Fnd_Test_Assert(Fnd_Slct_FormText="" ; "the heading should be empty to begin with")
+Fnd_Test_Assert(Fnd_Slct_FormText("Heading"; "Explanation")="Heading"; "setting should return the heading")
 Fnd_Test_Assert((Fnd.Slct.text1="Heading") && (Fnd.Slct.text2="Explanation"); "both lines should be kept but are "+Fnd.Slct.text1+" and "+Fnd.Slct.text2)
+Fnd_Test_Assert(Fnd_Slct_FormText="Heading"; "no parameter should read the heading")
+Fnd_Test_Assert(Fnd.Slct.text2="Explanation"; "reading should not clear the explanation")
+Fnd_Test_Assert(Fnd_Slct_FormText("Only heading")="Only heading"; "a single line should be set")
+Fnd_Test_Assert(Fnd.Slct.text2=""; "a single line should clear the other")
+Fnd_Slct_SetFormText("Heading"; "Explanation")
+Fnd_Test_Assert((Fnd.Slct.text1="Heading") && (Fnd.Slct.text2="Explanation"); "SetFormText should set both lines")
 Fnd_Slct_SetFormText("Only heading")
-Fnd_Test_Assert((Fnd.Slct.text1="Only heading") && (Fnd.Slct.text2=""); "a single line should clear the other")
+Fnd_Test_Assert((Fnd.Slct.text1="Only heading") && (Fnd.Slct.text2=""); "SetFormText with a single line should clear the other")
 Fnd_Slct_SetFormText
-Fnd_Test_Assert((Fnd.Slct.text1="") && (Fnd.Slct.text2=""); "no parameters should clear both lines")
+Fnd_Test_Assert((Fnd.Slct.text1="") && (Fnd.Slct.text2=""); "SetFormText with no parameters should clear both lines")
 
 //MARK:- Fnd_Slct_WindowGeometry
 
@@ -101,11 +110,36 @@ If ($tableNum_i>0)
 	$class_t:=Table name($tableNum_i)
 	$primaryKey_t:=String(ds[$class_t].getInfo().primaryKey)
 
+	//MARK:- Fnd_Gen_TablePointer
+
+	$result_ptr:=Fnd_Gen_TablePointer($table_ptr)
+	Fnd_Test_Assert((Not(Is nil pointer($result_ptr))) && (Table($result_ptr)=$tableNum_i); "a table pointer should give its own table")
+	$result_ptr:=Fnd_Gen_TablePointer($class_t)
+	Fnd_Test_Assert((Not(Is nil pointer($result_ptr))) && (Table($result_ptr)=$tableNum_i); "the table's name should give the table: "+$class_t)
+	$result_ptr:=Fnd_Gen_TablePointer(Uppercase($class_t))
+	Fnd_Test_Assert((Not(Is nil pointer($result_ptr))) && (Table($result_ptr)=$tableNum_i); "an upper case name should give the table")
+	$result_ptr:=Fnd_Gen_TablePointer(Lowercase($class_t))
+	Fnd_Test_Assert((Not(Is nil pointer($result_ptr))) && (Table($result_ptr)=$tableNum_i); "a lower case name should give the table")
+	$result_ptr:=Fnd_Gen_TablePointer($tableNum_i)
+	Fnd_Test_Assert((Not(Is nil pointer($result_ptr))) && (Table($result_ptr)=$tableNum_i); "the table's number should give the table")
+	$result_ptr:=Fnd_Gen_TablePointer(Field($tableNum_i; Num(ds[$class_t][$primaryKey_t].fieldNumber)))
+	Fnd_Test_Assert((Not(Is nil pointer($result_ptr))) && (Table($result_ptr)=$tableNum_i); "a field pointer should give its table")
+	$result_ptr:=Fnd_Gen_TablePointer("NoSuchTable_Fnd_Slct")
+	Fnd_Test_Assert(Is nil pointer($result_ptr); "an unknown name should give a nil pointer")
+	$result_ptr:=Fnd_Gen_TablePointer("@")
+	Fnd_Test_Assert(Is nil pointer($result_ptr); "a wildcard is not a table name")
+	$result_ptr:=Fnd_Gen_TablePointer(99999)
+	Fnd_Test_Assert(Is nil pointer($result_ptr); "an unknown number should give a nil pointer")
+	$result_ptr:=Fnd_Gen_TablePointer(0)
+	Fnd_Test_Assert(Is nil pointer($result_ptr); "table 0 should give a nil pointer")
+
 	//MARK:- Fnd_Slct_Fields (the default)
 
+	Fnd_Slct_Reset
 	$fields_c:=Fnd_Slct_Fields($table_ptr)
 	Fnd_Test_Assert($fields_c.length=2; "the default should be two fields but is "+String($fields_c.length))
-	For each ($field_ptr; $fields_c)
+	For each ($column_o; $fields_c)
+		$field_ptr:=$column_o.field
 		Fnd_Test_Assert(Table($field_ptr)=$tableNum_i; "a default field should be in the table: "+Field name($field_ptr))
 		Fnd_Test_Assert(Field name($field_ptr)#$primaryKey_t; "a default field should not be the primary key: "+Field name($field_ptr))
 		$type_i:=Type($field_ptr->)
@@ -113,20 +147,247 @@ If ($tableNum_i>0)
 		Fnd_Test_Assert($showable_b; "a default field should be of a showable type: "+Field name($field_ptr))
 	End for each
 
+	//MARK:- Fnd_Slct_Table
+
+	Fnd_Slct_Reset
+	Fnd_Test_Assert(Is nil pointer(Fnd_Slct_Table); "nothing should be declared to begin with")
+	$result_ptr:=Fnd_Slct_Table($table_ptr)
+	Fnd_Test_Assert((Not(Is nil pointer($result_ptr))) && (Table($result_ptr)=$tableNum_i); "the table should be declared from a pointer")
+	Fnd_Slct_Reset
+	$result_ptr:=Fnd_Slct_Table(Uppercase($class_t))
+	Fnd_Test_Assert((Not(Is nil pointer($result_ptr))) && (Table($result_ptr)=$tableNum_i); "the table should be declared from a name")
+	$result_ptr:=Fnd_Slct_Table
+	Fnd_Test_Assert((Not(Is nil pointer($result_ptr))) && (Table($result_ptr)=$tableNum_i); "no parameter should return the declared table")
+	Fnd_Slct_AddField($primaryKey_t)
+	Fnd_Slct_Sort(1)
+	Fnd_Slct_AddSearchField($primaryKey_t)
+	Fnd_Slct_SearchHint("Hint"; "Tip")
+	Fnd_Slct_FormText("Heading")
+	Fnd_Slct_Table($tableNum_i)
+	Fnd_Test_Assert(Fnd.Slct.tableNum=$tableNum_i; "the table should be declared from a number")
+	Fnd_Test_Assert((Fnd.Slct.columns.length=0) && (Fnd.Slct.sort.length=0) && (Fnd.Slct.searchFields.length=0) && (Fnd.Slct.searchHint=""); "a new Table should forget the columns, sort, search fields and hint")
+	Fnd_Test_Assert(Fnd.Slct.text1="Heading"; "a new Table should keep the form text")
+	$result_ptr:=Fnd_Slct_Table("NoSuchTable_Fnd_Slct")
+	Fnd_Test_Assert(Is nil pointer($result_ptr) && (Fnd.Slct.tableNum=0); "an unknown table should leave nothing declared")
+
+	//MARK:- Fnd_Slct_AddField
+
+	Fnd_Slct_Reset
+	Fnd_Slct_AddField($primaryKey_t)  // No table yet
+	Fnd_Test_Assert(Fnd.Slct.columns.length=0; "no column should be added before Fnd_Slct_Table")
+
+	Fnd_Slct_Table($table_ptr)
+	$fieldNum_i:=Num(ds[$class_t][$primaryKey_t].fieldNumber)
+	Fnd_Slct_AddField(Field($tableNum_i; $fieldNum_i); 77; "Key"; Align center)
+	Fnd_Test_Assert(Fnd.Slct.columns.length=1; "a field of the table should add a column but there are "+String(Fnd.Slct.columns.length))
+	$fields_c:=Fnd_Slct_Fields($table_ptr)
+	Fnd_Test_Assert($fields_c.length=1; "the declared column should be the one shown, not the default")
+	If ($fields_c.length=1)
+		Fnd_Test_Assert(Value type($fields_c[0].field)=Is pointer; "a field of the table should stay a pointer")
+		Fnd_Test_Assert(($fields_c[0].given.width=77) && ($fields_c[0].given.header="Key") && ($fields_c[0].given.alignment=Align center); "the width, header and alignment should be kept")
+		$column_o:=Fnd_Grid_ColumnDef($tableNum_i; $fields_c[0].field; $fields_c[0].given)
+		Fnd_Test_Assert(($column_o#Null) && ($column_o.fo_width=77) && ($column_o.fo_title="Key") && ($column_o.fo_hAlign=Align center); "the options should reach the column definition")
+	End if
+	$fields_c.clear()
+	Fnd_Test_Assert(Fnd_Slct_Fields($table_ptr).length=1; "changing the returned collection should not change the declaration")
+
+	Fnd_Slct_AddField($primaryKey_t; 0; ""; Align left; "")  // A path; defaults for the rest
+	Fnd_Test_Assert(Fnd.Slct.columns.length=2; "an attribute path should add a column")
+	If (Fnd.Slct.columns.length=2)
+		Fnd_Test_Assert((Value type(Fnd.Slct.columns[1].field)=Is text) && (Fnd.Slct.columns[1].given.width=Null) && (Fnd.Slct.columns[1].given.header=Null) && (Fnd.Slct.columns[1].given.format=Null); "a zero width, empty header and empty format should not be kept")
+	End if
+	Fnd_Slct_AddField(New object("fo_field"; $primaryKey_t; "fo_title"; "From object"))
+	Fnd_Test_Assert(Fnd.Slct.columns.length=3; "an fo_* object should add a column")
+	Fnd_Slct_AddField("NoSuchAttribute_Fnd_Slct")
+	Fnd_Test_Assert(Fnd.Slct.columns.length=3; "a path that is not a field should add no column")
+	Fnd_Slct_AddField(42)
+	Fnd_Test_Assert(Fnd.Slct.columns.length=3; "a number should add no column")
+	Fnd_Slct_AddField("")
+	Fnd_Test_Assert(Fnd.Slct.columns.length=3; "an empty path should add no column")
+
+	// A field of another table
+	Fnd_Slct_Reset
+	Fnd_Slct_Table($table_ptr)
+	For ($i; 1; $lastTable_i)
+		If (Is nil pointer($other_ptr) && Is table number valid($i) && ($i#$tableNum_i))
+			If (ds[Table name($i)]#Null)
+				$other_ptr:=Table($i)
+				$otherNum_i:=$i
+			End if
+		End if
+	End for
+	If ($otherNum_i>0)
+		$otherField_i:=0
+		For ($i; 1; Fnd_Shell_CommandWrapper("Get last field number"; $otherNum_i))
+			If (($otherField_i=0) && Is field number valid($otherNum_i; $i))
+				$otherField_i:=$i
+			End if
+		End for
+
+		$relations_i:=0
+		For each ($name_t; ds[$class_t])
+			$attribute_o:=ds[$class_t][$name_t]
+			If (($attribute_o.kind="relatedEntity") && ($attribute_o.relatedDataClass=Table name($otherNum_i)))
+				$relations_i:=$relations_i+1
+			End if
+		End for each
+
+		If ($relations_i=1)
+			Fnd_Slct_AddField(Field($otherNum_i; $otherField_i))
+			Fnd_Test_Assert(Fnd.Slct.columns.length=1; "a field of the related table should add a column")
+		Else
+			// Foundation's own catalog has no relations, so this is the only case it can test
+			Fnd_Slct_AddField(Field($otherNum_i; $otherField_i))
+			Fnd_Test_Assert(Fnd.Slct.columns.length=0; "a field of a table with "+String($relations_i)+" relations to it should add no column")
+		End if
+	End if
+
+	// A relation to follow, if the catalog has one (Foundation's own has none: this runs in a host)
+	For each ($relFrom_t; ds)
+		For each ($name_t; ds[$relFrom_t])
+			If (($relName_t="") && (ds[$relFrom_t][$name_t].kind="relatedEntity"))
+				$relName_t:=$name_t
+				$relTo_t:=ds[$relFrom_t][$name_t].relatedDataClass
+				$dateClass_t:=$relFrom_t
+			End if
+		End for each
+	End for each
+	If ($relName_t#"")
+		$relFrom_t:=$dateClass_t
+		$relations_i:=0
+		For each ($name_t; ds[$relFrom_t])
+			If ((ds[$relFrom_t][$name_t].kind="relatedEntity") && (ds[$relFrom_t][$name_t].relatedDataClass=$relTo_t))
+				$relations_i:=$relations_i+1
+			End if
+		End for each
+		If ($relations_i=1)
+			$targetKey_t:=String(ds[$relTo_t].getInfo().primaryKey)
+			Fnd_Slct_Reset
+			Fnd_Slct_Table($relFrom_t)
+			$resolved_o:=Fnd_Slct_ResolveField(Field(ds[$relTo_t].getInfo().tableNumber; Num(ds[$relTo_t][$targetKey_t].fieldNumber)); "Test_Fnd_Slct")
+			Fnd_Test_Assert(($resolved_o#Null) && (String($resolved_o.field)=($relName_t+"."+$targetKey_t)); "a field of the related table should resolve to "+$relName_t+"."+$targetKey_t)
+		End if
+	End if
+
+	// A date column keeps a Char(constant) format
+	$dateClass_t:=""
+	For each ($class_t; ds)
+		For each ($name_t; ds[$class_t])
+			If (($dateClass_t="") && (ds[$class_t][$name_t].kind="storage") && (ds[$class_t][$name_t].fieldType=Is date))
+				$dateClass_t:=$class_t
+				$dateName_t:=$name_t
+			End if
+		End for each
+	End for each
+	$class_t:=Table name($tableNum_i)
+	If ($dateClass_t#"")
+		Fnd_Slct_Reset
+		Fnd_Slct_Table($dateClass_t)
+		Fnd_Slct_AddField($dateName_t; 0; ""; Align default; Char(Internal date long))
+		$fields_c:=Fnd_Slct_Fields(Fnd_Gen_TablePointer($dateClass_t))
+		If ($fields_c.length=1)
+			$column_o:=Fnd_Grid_ColumnDef(ds[$dateClass_t].getInfo().tableNumber; $fields_c[0].field; $fields_c[0].given)
+			Fnd_Test_Assert(($column_o#Null) && ($column_o.fo_format=Internal date long); "a Char(constant) date format should reach the column")
+		Else
+			Fnd_Test_Assert(False; "the date column should have been added")
+		End if
+	End if
+
 	//MARK:- Fnd_Slct_SetFields
 
+	Fnd_Slct_Reset
 	$fieldNum_i:=Num(ds[$class_t][$primaryKey_t].fieldNumber)
 	Fnd_Slct_SetFields($table_ptr; Field($tableNum_i; $fieldNum_i))
 	$fields_c:=Fnd_Slct_Fields($table_ptr)
 	Fnd_Test_Assert($fields_c.length=1; "one chosen field should give one column but gave "+String($fields_c.length))
 	If ($fields_c.length=1)
-		$field_ptr:=$fields_c[0]
+		$field_ptr:=$fields_c[0].field
 		Fnd_Test_Assert(Field($field_ptr)=$fieldNum_i; "the chosen field should be the one shown")
 	End if
-	$fields_c.clear()
-	Fnd_Test_Assert(Fnd_Slct_Fields($table_ptr).length=1; "changing the returned collection should not change the setting")
+	Fnd_Slct_SetFields($table_ptr; Field($tableNum_i; $fieldNum_i); $primaryKey_t)
+	Fnd_Test_Assert(Fnd_Slct_Fields($table_ptr).length=2; "a pointer and a path should give two columns")
 	Fnd_Slct_SetFields($table_ptr)
 	Fnd_Test_Assert(Fnd_Slct_Fields($table_ptr).length=2; "the table alone should restore the default")
+	Fnd_Test_Assert(Fnd.Slct.columns.length=0; "the table alone should leave no declared columns")
+
+	//MARK:- Fnd_Slct_Sort and Fnd_Slct_SortBy
+
+	Fnd_Slct_Reset
+	$columns_c:=New collection(New object("fo_field"; "Alpha"); New object("fo_field"; "Beta"); New object("fo_field"; "Gamma"))
+	Fnd_Test_Assert(Fnd_Slct_SortBy($columns_c)=""; "no sort should give empty text")
+	Fnd_Slct_Sort(2)
+	Fnd_Test_Assert(Fnd_Slct_SortBy($columns_c)="Beta asc"; "column 2 should be Beta asc but is "+Fnd_Slct_SortBy($columns_c))
+	Fnd_Slct_Sort(-3; 1)
+	Fnd_Test_Assert(Fnd.Slct.sort.length=2; "two columns should be kept")
+	Fnd_Test_Assert(Fnd_Slct_SortBy($columns_c)="Gamma desc, Alpha asc"; "a negative number should be descending: "+Fnd_Slct_SortBy($columns_c))
+	Fnd_Slct_Sort(0; 2)
+	Fnd_Test_Assert(Fnd_Slct_SortBy($columns_c)="Beta asc"; "column 0 should be ignored: "+Fnd_Slct_SortBy($columns_c))
+	Fnd_Slct_Sort(1; 9)
+	Fnd_Test_Assert(Fnd_Slct_SortBy($columns_c)="Alpha asc"; "a column that is not there should be left out: "+Fnd_Slct_SortBy($columns_c))
+	Fnd_Slct_Sort
+	Fnd_Test_Assert(Fnd.Slct.sort.length=0; "no parameter should clear the sort")
+
+	//MARK:- Fnd_Slct_AddSearchField and Fnd_Slct_SearchHint
+
+	Fnd_Slct_Reset
+	$fieldNum_i:=0
+	For ($i; 1; Fnd_Shell_CommandWrapper("Get last field number"; $tableNum_i))
+		If (($fieldNum_i=0) && Is field number valid($tableNum_i; $i))
+			$type_i:=Type(Field($tableNum_i; $i)->)
+			If (($type_i=Is alpha field) | ($type_i=Is text))
+				$fieldNum_i:=$i
+			End if
+		End if
+	End for
+	Fnd_Slct_AddSearchField($primaryKey_t; "contains")  // Before any table
+	Fnd_Test_Assert(Fnd.Slct.searchFields.length=0; "no search field should be added before Fnd_Slct_Table")
+	Fnd_Slct_Table($table_ptr)
+	Fnd_Slct_AddSearchField($primaryKey_t)
+	If ($fieldNum_i>0)
+		$textName_t:=Field name($tableNum_i; $fieldNum_i)
+		$textField_ptr:=Field($tableNum_i; $fieldNum_i)
+		Fnd_Slct_AddSearchField($textField_ptr; "contains"; "Title")
+		Fnd_Slct_AddSearchField($textName_t)
+		Fnd_Slct_AddSearchField(New object("fo_field"; $textName_t; "fo_operator"; "keyword"))
+		Fnd_Test_Assert((Fnd.Slct.searchFields.length>=3) && (Fnd.Slct.searchFields.indexOf($textName_t)>=0); "a text field, path and search object should each be added")
+	Else
+		Fnd_Test_Assert(True; "no text field in the table to test the search fields with")
+	End if
+	Fnd_Slct_AddSearchField("NoSuchAttribute_Fnd_Slct")
+	Fnd_Slct_AddSearchField(42)
+	Fnd_Test_Assert(Fnd.Slct.searchFields.indexOf("NoSuchAttribute_Fnd_Slct")<0; "an unknown path should not be added")
+	Fnd_Test_Assert(Fnd.Slct.searchFields.indexOf(42)<0; "a number should not be added")
+
+	Fnd_Slct_SearchHint("Find a thing"; "Searches things")
+	Fnd_Test_Assert((Fnd.Slct.searchHint="Find a thing") && (Fnd.Slct.searchTooltip="Searches things"); "the hint and tip should be kept")
+	Fnd_Slct_SearchHint("Only a hint")
+	Fnd_Test_Assert((Fnd.Slct.searchHint="Only a hint") && (Fnd.Slct.searchTooltip=""); "a hint alone should clear the tip")
+
+	//MARK:- Fnd_Slct_FitColumns
+
+	Fnd_Slct_FitColumns  // Not in the Select form: nothing happens
+	Fnd_Slct_FitColumns(5)
+	Fnd_Test_Assert(OBJECT Get type(*; "Fnd_Slct_List")=Object type unknown; "outside the Select form there is no list to fit")
+
+	//MARK:- Fnd_Slct_Reset
+
+	Fnd_Slct_Icon("Fnd_Dlg_OSX_WarnIcon")
+	Fnd_Slct_WindowGeometry(New object("windowLeft"; 1; "windowTop"; 2; "windowRight"; 3; "windowBottom"; 4))
+	Fnd_Slct_Table($table_ptr)
+	Fnd_Slct_AddField($primaryKey_t)
+	Fnd_Slct_Sort(1)
+	Fnd_Slct_AddSearchField($primaryKey_t)
+	Fnd_Slct_SearchHint("Hint"; "Tip")
+	Fnd_Slct_FormText("Heading"; "Explanation")
+	Fnd_Slct_Reset(True)
+	Fnd_Test_Assert((Fnd.Slct.tableNum=0) && (Fnd.Slct.columns.length=0) && (Fnd.Slct.sort.length=0) && (Fnd.Slct.searchFields.length=0) && (Fnd.Slct.searchHint="") && (Fnd.Slct.searchTooltip=""); "the definition should be forgotten")
+	Fnd_Test_Assert((Fnd.Slct.text1="Heading") && (Fnd.Slct.text2="Explanation"); "the text should be kept when only the definition is reset")
+	Fnd_Slct_Reset
+	Fnd_Test_Assert((Fnd.Slct.text1="") && (Fnd.Slct.text2=""); "the text should be forgotten")
+	Fnd_Test_Assert(Fnd_Slct_Icon="Fnd_Dlg_OSX_WarnIcon"; "the icon should persist")
+	Fnd_Test_Assert((Fnd_Slct_WindowGeometry#Null) && (Fnd_Slct_WindowGeometry.windowRight=3); "the window's rectangle should persist")
+	Fnd_Slct_Icon("")
+	Fnd_Slct_WindowGeometry(Null)
 
 	//MARK:- Fnd_Slct_Source
 

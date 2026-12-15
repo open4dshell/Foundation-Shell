@@ -127,11 +127,26 @@ The old optional Select add-on is now part of Foundation as `Fnd_Slct`. Call
 `Fnd_Slct_Record(->[Table] {; "Empty" | "Current" | "All" | set name {; allowSearch {; allowNew}}})`;
 it shows a sheet listing the records and returns the chosen record's number (the record is
 then current, alone in its selection), `New record` if the user clicked New, or
-`No current record` on Cancel. Choose the columns first with
-`Fnd_Slct_SetFields(->[Table]; ->[Table]Field; ...)` (any number, any displayable type; by
-default the first two fields after the primary key), and set the text and icon with
-`Fnd_Slct_SetFormText` and `Fnd_Slct_Icon`. **A host that used the old Select component
-renames its calls from `SLCT_*` to `Fnd_Slct_*`**; there are no `SLCT_*` names in Foundation.
+`No current record` on Cancel. Describe the dialog just before the call, in the same way
+as a Fnd_Out list: `Fnd_Slct_Table(->[Table])` starts a fresh definition (it also takes a table
+name or number), then `Fnd_Slct_AddField(field {; width {; header {; alignment {; format}}}})`
+adds a column, as `Fnd_Out_AddField` does. The field is a pointer to a field of the table, a
+pointer to a field of another table (reached through the one direct to-one relation to it, so
+`->[Owner]Full_Name` becomes `Owner.Full_Name`; with none or several, a bug alert says to pass
+a path), an attribute path as text, or an `fo_*` column object. `Fnd_Slct_Sort(2; -1)` sets the
+opening sort by column number, negative for descending. `Fnd_Slct_AddSearchField` limits the
+search box to the fields given (default: every text column), `Fnd_Slct_SearchHint(hint {;
+tooltip})` sets its grey text and help tip, and `Fnd_Slct_FormText(heading {; explanation})`
+sets, and with no parameter returns, the two lines of text; `Fnd_Slct_Icon` sets the icon. Without
+any of these, the dialog shows the first two fields after the primary key. Everything declared
+is forgotten when the dialog closes, whatever the outcome (the icon, the window's rectangle
+and `Fnd_Slct_HideControls` stay), as the old component did. `Fnd_Slct_SetFields(->[Table];
+field; ...)` and `Fnd_Slct_SetFormText` remain, as shorthand for `Fnd_Slct_Table` with
+`Fnd_Slct_AddField`, and for `Fnd_Slct_FormText`. `Fnd_Slct_FitColumns({pages})` is shared, as
+`Fnd_Out_FitColumns` is; outside the Select dialog it does nothing. `Fnd_Gen_TablePointer`
+turns a pointer, a table name (any case) or a table number into a table pointer. **A host that
+used the old Select component renames its calls from `SLCT_*` to `Fnd_Slct_*`**; there are no
+`SLCT_*` names in Foundation.
 `allowSearch` shows a Find button, which opens Foundation's Find dialog (or your
 `Fnd_Hook_Shell_Find`) for the table. `Fnd_Slct_HideControls` is kept but does nothing.
 **For users:** in the list for choosing a related record (a contact for an invoice, say),

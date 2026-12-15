@@ -2,8 +2,9 @@
 // ----------------------------------------------------
 // Project Method: Fnd_Slct_Record (->table {; $selection_t : Text {; $allowSearch_b : Boolean {; $allowNew_b : Boolean}}}) --> $recordNumber_i : Integer
 
-// Shows a window listing a table's records, with the columns chosen by
-//   Fnd_Slct_SetFields, and returns the record the user picks. The user sorts by
+// Shows a window listing a table's records, with the columns declared by
+//   Fnd_Slct_Table and Fnd_Slct_AddField (or Fnd_Slct_SetFields), and returns the record
+//   the user picks. The user sorts by
 //   clicking a column header, types in the list to jump to a row in the sorted column,
 //   and types in the search box to narrow the rows to those with the text in any text
 //   column. A double-click chooses a row.
@@ -14,6 +15,15 @@
 //   becomes the table's current record, alone in its selection, and its record number
 //   is returned. Turn on $allowSearch_b to show a Find button, which opens
 //   Foundation's Find dialog for the table, and $allowNew_b to show a New button.
+
+// What the host declares for one dialog is declared just before it: Fnd_Slct_Table
+//   (the table, which starts a fresh definition), Fnd_Slct_AddField (a column),
+//   Fnd_Slct_Sort (the opening sort), Fnd_Slct_AddSearchField and Fnd_Slct_SearchHint
+//   (the search box) and Fnd_Slct_FormText (the two lines of text). When the dialog
+//   closes, whatever the outcome, all of it is forgotten; the icon (Fnd_Slct_Icon), the
+//   window's rectangle (Fnd_Slct_WindowGeometry) and Fnd_Slct_HideControls stay. If the
+//   table declared is not the table passed here, a bug alert says so and the default
+//   columns are used.
 
 // Access: Shared
 
@@ -28,6 +38,7 @@
 //      No current record if the user cancelled
 
 // Created by Wayne Stewart (Claude) on 2026-12-14
+// Wayne Stewart (Claude), 2026-12-15 - Forgets the declared columns, sort, search and text when the dialog closes
 // ----------------------------------------------------
 
 #DECLARE($table_ptr : Pointer; $selection_t : Text; $allowSearch_b : Boolean; $allowNew_b : Boolean)->$recordNumber_i : Integer
@@ -44,6 +55,11 @@ If (($numberOfParameters_i=0) || (Is nil pointer($table_ptr)))
 	Fnd_Gen_BugAlert("Fnd_Slct_Record"; "No table passed.")
 
 Else
+	If ((Fnd.Slct.tableNum#0) && (Fnd.Slct.tableNum#Table($table_ptr)))
+		Fnd_Gen_BugAlert("Fnd_Slct_Record"; "The columns were declared for ["+Table name(Fnd.Slct.tableNum)+"] but the dialog is for ["+Table name(Table($table_ptr))+"]. The default columns are used.")
+		Fnd_Slct_Table($table_ptr)  // Forgets the columns, sort and search fields
+	End if
+
 	$records_es:=Fnd_Slct_Source($table_ptr; $selection_t; ($numberOfParameters_i>=2))
 
 	If ($records_es#Null)
@@ -66,3 +82,5 @@ Else
 		End case
 	End if
 End if
+
+Fnd_Slct_Reset

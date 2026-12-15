@@ -980,6 +980,9 @@ If (False)  // So we never run this as code.
 	
 	C_POINTER(Fnd_Gen_TableOf; $1; $0)
 	
+	C_VARIANT(Fnd_Gen_TablePointer; $1)
+	C_POINTER(Fnd_Gen_TablePointer; $0)
+	
 	
 	C_VARIANT(Fnd_Gen_TableIsVisible; $1)
 	C_BOOLEAN(Fnd_Gen_TableIsVisible; $0)
@@ -1915,11 +1918,37 @@ If (False)  // So we never run this as code.
 	
 	C_TEXT(Fnd_Slct_SetFormText; $1; $2)
 	
+	C_TEXT(Fnd_Slct_FormText; $0; $1; $2)
+	
+	C_VARIANT(Fnd_Slct_Table; $1)
+	C_POINTER(Fnd_Slct_Table; $0)
+	
+	C_VARIANT(Fnd_Slct_AddField; $1)
+	C_LONGINT(Fnd_Slct_AddField; $2; $4)
+	C_TEXT(Fnd_Slct_AddField; $3; $5)
+	
+	C_LONGINT(Fnd_Slct_Sort; ${1})
+	
+	C_VARIANT(Fnd_Slct_AddSearchField; $1)
+	C_TEXT(Fnd_Slct_AddSearchField; $2; $3)
+	
+	C_TEXT(Fnd_Slct_SearchHint; $1; $2)
+	
+	C_VARIANT(Fnd_Slct_ResolveField; $1)
+	C_TEXT(Fnd_Slct_ResolveField; $2)
+	C_OBJECT(Fnd_Slct_ResolveField; $0)
+	
+	C_BOOLEAN(Fnd_Slct_Reset; $1)
+	
+	C_COLLECTION(Fnd_Slct_SortBy; $1)
+	C_TEXT(Fnd_Slct_SortBy; $0)
+	
 	C_BOOLEAN(Fnd_Slct_HideControls; $0; $1)
 	
 	C_OBJECT(Fnd_Slct_WindowGeometry; $0; $1)
 	
-	C_POINTER(Fnd_Slct_SetFields; ${1})
+	C_POINTER(Fnd_Slct_SetFields; $1)
+	C_VARIANT(Fnd_Slct_SetFields; ${2})
 	
 	C_POINTER(Fnd_Slct_Fields; $1)
 	C_COLLECTION(Fnd_Slct_Fields; $0)
@@ -1945,7 +1974,8 @@ If (False)  // So we never run this as code.
 	
 	C_TEXT(Fnd_Slct_TypeAhead; $1)
 	C_TEXT(Fnd_Slct_SearchRun; $1)
-	C_OBJECT(Fnd_Slct_FitColumns; $1)
+	C_LONGINT(Fnd_Slct_FitColumns; $1)
+	C_OBJECT(Fnd_Slct_FitColumnsStep; $1)
 	
 	C_TEXT(Fnd_Slct_ReadLayout; $1)
 	

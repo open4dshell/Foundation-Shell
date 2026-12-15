@@ -44,7 +44,7 @@ Case of
 				$direction_t:=" asc"
 			End if
 			Form.sortBy:=($clicked_o.fo_field+$direction_t)
-			Fnd_Slct_Refresh
+			Fnd_Slct_Update
 		End if
 
 	: (($event_o.code=On Column Resize) | ($event_o.code=On Column Moved))

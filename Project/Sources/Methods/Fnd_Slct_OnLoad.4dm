@@ -2,8 +2,9 @@
 // ----------------------------------------------------
 // Project Method: Fnd_Slct_OnLoad
 
-// The Select form's On Load: the two lines of text, the icon, the buttons' titles, and the
-//   columns for the table's fields, which the form is built without. Runs in the form.
+// The Select form's On Load: the two lines of text, the icon, the buttons' titles, the
+//   search box's hint, the columns for the declared or default fields, which the form is
+//   built without, and the opening sort. Runs in the form.
 
 // Access: Private
 
@@ -12,13 +13,13 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-12-14
+// Wayne Stewart (Claude), 2026-12-15 - Columns, search fields, hint and opening sort from the Fnd_Slct_Table definition
 // ----------------------------------------------------
 
-var $text1_t; $text2_t; $selectName_t; $currentName_t : Text
-var $i : Integer
-var $table_ptr; $current_ptr; $field_ptr : Pointer
-var $column_o : Object
-var $fields_c : Collection
+var $text1_t; $text2_t; $selectName_t; $currentName_t; $hint_t; $searchName_t; $sortBy_t : Text
+var $table_ptr; $current_ptr : Pointer
+var $column_o; $spec_o : Object
+var $columns_c : Collection
 
 Fnd_Slct_Init
 
@@ -52,11 +53,20 @@ OBJECT SET VISIBLE(*; "Fnd_Slct_NewButton_i"; Bool(Form.allowNew))
 OBJECT SET TITLE(*; "Fnd_Slct_FindButton_i"; Fnd_Gen_GetString("Fnd_Slct"; "Find"))
 OBJECT SET VISIBLE(*; "Fnd_Slct_FindButton_i"; Bool(Form.allowSearch))
 OBJECT SET VISIBLE(*; "@_"+Choose(Is macOS; "win"; "mac"); False)  // The box drawn for the other platform
-OBJECT SET PLACEHOLDER(*; "Fnd_Slct_SearchInput_"+Choose(Is macOS; "mac"; "win"); Fnd_Gen_GetString("Fnd_Slct"; "SearchHint"))
+
+$hint_t:=Fnd.Slct.searchHint
+If (Length($hint_t)=0)
+	$hint_t:=Fnd_Gen_GetString("Fnd_Slct"; "SearchHint")
+End if
+$searchName_t:=Choose(Is macOS; "mac"; "win")
+OBJECT SET PLACEHOLDER(*; "Fnd_Slct_SearchInput_"+$searchName_t; $hint_t)
+If (Length(Fnd.Slct.searchTooltip)>0)
+	OBJECT SET HELP TIP(*; "Fnd_Slct_SearchInput_"+$searchName_t; Fnd.Slct.searchTooltip)
+	OBJECT SET HELP TIP(*; "Fnd_Slct_SearchIcon_"+$searchName_t; Fnd.Slct.searchTooltip)
+End if
 
 Form.search:=""
 Form.searchText:=""
-Form.sortBy:=""
 Form.searchFields:=New collection  // The text columns, which the search box looks in
 Form.typeAhead:=""
 
@@ -65,13 +75,13 @@ LISTBOX SET PROPERTY(*; "Fnd_Slct_List"; lk resizing mode; lk manual)
 LISTBOX SET PROPERTY(*; "Fnd_Slct_List"; lk sortable; lk no)  // The dialog sorts the rows itself: Fnd_Slct_ListBoxMethod
 
 Form.columns:=New collection
-$fields_c:=Fnd_Slct_Fields($table_ptr)
+$columns_c:=Fnd_Slct_Fields($table_ptr)
 
-For each ($field_ptr; $fields_c)
-	$column_o:=Fnd_Grid_ColumnDef(Form.tableNum; $field_ptr; New object)
+For each ($spec_o; $columns_c)
+	$column_o:=Fnd_Grid_ColumnDef(Form.tableNum; $spec_o.field; $spec_o.given)
 
 	If ($column_o=Null)
-		Fnd_Gen_BugAlert("Fnd_Slct_Record"; "The Select window cannot show the field "+Field name($field_ptr)+" of ["+Table name($table_ptr)+"]: it is not a type a list can show.")
+		Fnd_Gen_BugAlert("Fnd_Slct_Record"; "The Select window cannot show a column of ["+Table name($table_ptr)+"]: it is not a type a list can show.")
 	Else
 		Form.columns.push($column_o)
 		Fnd_Grid_InsertColumn($column_o; Form.columns.length; "Fnd_Slct_List")
@@ -82,6 +92,17 @@ For each ($field_ptr; $fields_c)
 		End if
 	End if
 End for each
+
+If (Fnd.Slct.searchFields.length>0)  // The host chose where the search box looks
+	Form.searchFields:=Fnd.Slct.searchFields.copy()
+End if
+
+// The opening sort: "path asc, path2 desc". Update draws the arrow and orders the rows
+$sortBy_t:=Fnd_Slct_SortBy(Form.columns)
+Form.sortBy:=$sortBy_t
+If (Length($sortBy_t)>0)
+	Fnd_Slct_Update
+End if
 
 Fnd_Slct_FillLastColumn
 Fnd_Slct_UpdateButtons
