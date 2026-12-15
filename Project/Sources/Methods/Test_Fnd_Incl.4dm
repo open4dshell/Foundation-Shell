@@ -26,6 +26,11 @@ var $defaults_o; $column_o; $attribute_o; $state_o; $filter_o; $query_o; $entity
 var $backdrop_pic : Picture
 var $hasForm_b : Boolean
 var $names_c; $saved_c; $columns_c : Collection
+var $result_o : Object
+var $tablePtr : Pointer
+var $relCount_i : Integer
+var $relatedChecked_b : Boolean
+var $relatedName_t; $relFrom_t; $relName_t; $relTo_t : Text
 
 //MARK:- Fnd_Incl_Info
 
@@ -140,6 +145,58 @@ Else
 	// Fnd_Grid_FieldType from a given table
 	Fnd_Test_Assert(Fnd_Grid_FieldType($name_t; $tableNum_i)=ds[$class_t][$name_t].fieldType; "fieldType from a given table reads that table")
 End if
+
+//MARK:- Fnd_Grid_RelatedPath
+
+// Foundation's catalog has no relations, so the path itself is found only in a host that
+//   has them: there, the first to-one relation leading to a table that no other relation
+//   from the same dataclass leads to is followed.
+$result_o:=Fnd_Grid_RelatedPath("NoSuchDataClass"; Field(1; 1))
+Fnd_Test_Assert(($result_o.path="") && ($result_o.reason="@no to-one relation@"); "a dataclass that is not there has no relation, saying "+String($result_o.reason))
+
+For each ($relFrom_t; ds)
+	$relName_t:=""
+	$relTo_t:=""
+	For each ($name_t; ds[$relFrom_t])
+		$attribute_o:=ds[$relFrom_t][$name_t]
+		If (($attribute_o.kind="relatedEntity") && ($relName_t="") && ($attribute_o.relatedDataClass#$relFrom_t))
+			$relName_t:=$name_t
+			$relTo_t:=$attribute_o.relatedDataClass
+		End if
+	End for each
+
+	If (($relName_t#"") && Not($relatedChecked_b))
+		$relCount_i:=0
+		For each ($name_t; ds[$relFrom_t])
+			If ((ds[$relFrom_t][$name_t].kind="relatedEntity") && (ds[$relFrom_t][$name_t].relatedDataClass=$relTo_t))
+				$relCount_i:=$relCount_i+1
+			End if
+		End for each
+
+		If ($relCount_i=1)
+			$relatedChecked_b:=True
+			$relatedName_t:=""
+			For each ($name_t; ds[$relTo_t])
+				If ((ds[$relTo_t][$name_t].kind="storage") && ($relatedName_t=""))
+					$relatedName_t:=$name_t
+				End if
+			End for each
+			$result_o:=Fnd_Grid_RelatedPath($relFrom_t; Field(ds[$relTo_t].getInfo().tableNumber; Num(ds[$relTo_t][$relatedName_t].fieldNumber)))
+			Fnd_Test_Assert($result_o.path=($relName_t+"."+$relatedName_t); "the path from "+$relFrom_t+" should be "+$relName_t+"."+$relatedName_t+" but is "+String($result_o.path)+" ("+String($result_o.reason)+")")
+		End if
+	End if
+End for each
+
+//MARK:- Fnd_Incl_Table and Fnd_Incl_AddField outside a form
+
+Fnd_Test_Assert(Is nil pointer(Fnd_Incl_Table); "no list is chosen to begin with")
+$tablePtr:=Fnd_Incl_Table(Table(1))  // No form, so no list is attached
+Fnd_Test_Assert(Is nil pointer($tablePtr); "no table with no list attached")
+$tablePtr:=Fnd_Incl_Table(Table(1); "Anything")
+Fnd_Test_Assert(Is nil pointer($tablePtr); "a list that is not attached cannot be chosen")
+Fnd_Test_Assert(String(Fnd.Incl.currentList)=""; "a call that fails chooses no list")
+Fnd_Incl_AddField("Anything"; 80)  // Nothing chosen: a bug alert, no error
+Fnd_Test_Assert(Is nil pointer(Fnd_Incl_Table); "the getter gives nothing with no list chosen")
 
 //MARK:- Fnd_Incl_RelationTarget and Fnd_Incl_ToManyNames
 

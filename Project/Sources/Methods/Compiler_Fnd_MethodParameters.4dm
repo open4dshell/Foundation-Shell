@@ -1028,6 +1028,10 @@ If (False)  // So we never run this as code.
 	
 	C_LONGINT(Fnd_Grid_PrimaryKey; $0; $1)
 	
+	C_TEXT(Fnd_Grid_RelatedPath; $1)
+	C_POINTER(Fnd_Grid_RelatedPath; $2)
+	C_OBJECT(Fnd_Grid_RelatedPath; $0)
+	
 	
 	//MARK: Fnd_IO2
 	C_BOOLEAN(Fnd_IO_AddMultipleRecords; $0; $1)
@@ -1101,6 +1105,15 @@ If (False)  // So we never run this as code.
 	C_VARIANT(Fnd_Incl_AddColumn; $2)
 	C_LONGINT(Fnd_Incl_AddColumn; $3; $5)
 	C_BOOLEAN(Fnd_Incl_AddColumn; $7)
+	
+	C_VARIANT(Fnd_Incl_AddField; $1)
+	C_LONGINT(Fnd_Incl_AddField; $2; $4)
+	C_TEXT(Fnd_Incl_AddField; $3; $5)
+	C_BOOLEAN(Fnd_Incl_AddField; $6)
+	
+	C_VARIANT(Fnd_Incl_Table; $1)
+	C_TEXT(Fnd_Incl_Table; $2)
+	C_POINTER(Fnd_Incl_Table; $0)
 	
 	C_TEXT(Fnd_Incl_AttachIn; $1)
 	C_BOOLEAN(Fnd_Incl_AttachIn; $2)
@@ -1193,7 +1206,7 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Incl_SaveFailed; $1)
 	C_OBJECT(Fnd_Incl_SaveFailed; $2; $3)
 	
-	C_TEXT(Fnd_Incl_SetButtons; $1)
+	C_TEXT(Fnd_Incl_UpdateButtons; $1)
 	
 	C_TEXT(Fnd_Incl_Update; $1)
 	
@@ -1371,6 +1384,9 @@ If (False)  // So we never run this as code.
 	C_LONGINT(Fnd_Out_AddField; $2; $4)
 	C_TEXT(Fnd_Out_AddField; $3; $5)
 	C_BOOLEAN(Fnd_Out_AddField; $6)
+	
+	C_VARIANT(Fnd_Out_Table; $1)
+	C_POINTER(Fnd_Out_Table; $0)
 	
 	C_LONGINT(Fnd_Out_AddToSelection; $1)
 	

@@ -5,6 +5,9 @@
 // Adds a column to an included list, after Fnd_Incl_Attach. A column already in the list
 //   is left as it is, so the same calls can run at On Load for every record.
 
+// Fnd_Incl_Table followed by Fnd_Incl_AddField does the same without naming the list in
+//   every call, and is the form shared with Fnd_Out and Fnd_Slct. This method stays.
+
 // The field is one of:
 //   - a field pointer from the children's table;
 //   - an attribute path as text, from the children's dataclass, which may cross a

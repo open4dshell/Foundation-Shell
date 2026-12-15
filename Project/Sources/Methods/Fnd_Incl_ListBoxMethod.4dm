@@ -42,7 +42,7 @@ If ($state_o#Null)
 			End if
 
 		: ($event_o.code=On Selection Change)
-			Fnd_Incl_SetButtons($list_t)
+			Fnd_Incl_UpdateButtons($list_t)
 
 		: (($event_o.code=On Header Click) && (Macintosh option down))  // Also the Alt key on Windows
 			Fnd_Incl_FilterShow($list_t; $event_o.columnName)

@@ -154,6 +154,47 @@ typing jumps to the first match in the sorted column, the search box at the top 
 narrows the list to rows with the text in any column, clicking a header sorts, and
 Command-Option-R [Ctrl-Alt-R] fits the columns to their contents, as in a list window.
 
+### One way to define columns: `Fnd_xxx_Table` then `Fnd_xxx_AddField` (6.1, #1)
+
+The three list modules now take their columns the same way: say which table, then add its
+fields. Nothing a host already calls changes; this is the form to use in new code.
+
+```4d
+Fnd_Out_Table(->[Invoice])             // in Fnd_Hook_IO_DisplayTable, before Fnd_Out_AddField
+Fnd_Out_AddField(->[Invoice]Number; 80; "Invoice no.")
+Fnd_Slct_Table(->[Invoice])            // just before Fnd_Slct_Record
+Fnd_Slct_AddField("Customer.Name")
+Fnd_Incl_Table(->[LineItem])           // at On Load, after Fnd_Incl_Attach
+Fnd_Incl_AddField(->[LineItem]Quantity; 70)
+```
+
+`Fnd_Out_Table({table})` takes a table pointer, name or number and records the table the list's
+columns are for. It adds and clears no column, because the hook runs once for each list window,
+which is its own process, before any column exists. A table that is not the list's raises a bug
+alert and changes nothing. With no parameter it returns the table Fnd_Out is building columns for.
+`Fnd_Incl_Table({table {; list}})` chooses the included list the following `Fnd_Incl_AddField`
+calls go to and checks that the table is the one the list shows. Leave the list's name out and it
+takes the one list attached on the form; with none or several, a bug alert asks for the name. With
+no parameter it returns the chosen list's table. `Fnd_Incl_AddField(field {; width {; header {;
+alignment {; format {; enterable}}}}})` is `Fnd_Incl_AddColumn` without the list's name; a pointer
+to a field of another table is reached through the one direct to-one relation from the children's
+table, as in `Fnd_Slct_AddField`. `Fnd_Incl_AddColumn` and `Fnd_Incl_AddColumnIn` stay as they
+were. `Fnd_Gen_TablePointer(table)` turns a pointer, a table name (any case) or a table number into
+a table pointer, and raises a bug alert for a table that is not there. Guide chapters 5 and 6 show
+all three.
+
+Inside, the column code the three modules share now lives in the new `Fnd_Grid` module (column
+definitions, defaults, formats, widths, the primary key, `Fnd_Grid_RelatedPath`). The three
+`Fnd_Out` methods it replaced (`Fnd_Out_fieldType`, `Fnd_Out_fieldName`, `Fnd_Out_getPrimaryKey`)
+remain as wrappers, so nothing changes for a host. The private `Fnd_Incl_SetButtons` is renamed
+`Fnd_Incl_UpdateButtons`.
+
+Fixed along the way: on a real (number) column, a format given to `Fnd_Incl_AddColumn`, or as
+`fo_format` in a column object passed to `Fnd_Out_AddField`, was replaced by the default for the
+type; it is now kept. (A format passed as `Fnd_Out_AddField`'s own parameter was already kept.) A
+date, time or picture format may also be given as `Char(constant)`.
+**For users:** a number column given a format by the host shows that format.
+
 ### Input forms no longer flash their inherited buttons (6.1)
 
 An input form that inherits `Fnd_IO_InputForm` showed its Save, Cancel and navigation

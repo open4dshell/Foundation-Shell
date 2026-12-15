@@ -408,7 +408,32 @@ The relation path is the one-to-many name from the structure (`name_1toN`),
 and may cross more than one relation: `"invoice.lineItem"`. A column is a field
 pointer, an attribute path from the child, which may cross a relation
 (`"product.ProductName"`), or an object with `Fnd_Out_AddField`'s `fo_*`
-properties. Columns can also be added one by one after `Fnd_Incl_Attach`:
+properties. Columns can also be added one by one after `Fnd_Incl_Attach`. The
+form shared with the list windows (chapter 5) and the Select dialog names the
+table once, then adds fields:
+
+```4d
+Fnd_Incl_Table(->[LineItems])
+Fnd_Incl_AddField(->[LineItems]Quantity; 70)
+Fnd_Incl_AddField(->[Product]ProductName; 220; "Product")
+Fnd_Incl_AddField("product.Category.Name"; 120)
+```
+
+`Fnd_Incl_Table` chooses the list the following `Fnd_Incl_AddField` calls go to, and
+checks that the table is the one the list shows, the children of its relation. Leave
+the list's name out and it takes the one list attached on the form; with none, or
+more than one, a bug alert says so and asks for the name as the second parameter:
+`Fnd_Incl_Table(->[LineItems]; "Invoices-LineItems")`. A list that is not attached
+yet, or a table that is not the list's, raises a bug alert and chooses no list.
+The choice lasts for the process, so call it again after each `Fnd_Incl_Attach`
+(at `On Load`, as the attach is). With no parameter it returns the table of the list
+now chosen. `Fnd_Incl_AddField` takes what `Fnd_Incl_AddColumn` does after the list's
+name: the width, header, alignment, format and enterable options. A pointer to a
+field of another table (`->[Product]ProductName`) is reached through the one direct
+to-one relation from the children's table to that one, as in the Select dialog; with
+none, or more than one, pass a path as text.
+
+`Fnd_Incl_AddColumn` still works and takes the list's name in every call:
 
 ```4d
 Fnd_Incl_AddColumn("Invoices-LineItems"; ->[LineItems]Quantity; 70)

@@ -87,7 +87,7 @@ Else
 								If ($index_i>=0)
 									LISTBOX SELECT ROW(*; "List"; $index_i+1; lk replace selection)
 									$state_o.highlighted:=$state_o.records.slice($index_i; $index_i+1)
-									Fnd_Incl_SetButtons($list_t)
+									Fnd_Incl_UpdateButtons($list_t)
 									EDIT ITEM(*; $column_t; $index_i+1)
 								End if
 							Else

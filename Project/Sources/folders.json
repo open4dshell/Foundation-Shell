@@ -530,13 +530,15 @@
 			"Fnd_Grid_FitColumnsWidth",
 			"Fnd_Grid_FormulaType",
 			"Fnd_Grid_InsertColumn",
-			"Fnd_Grid_PrimaryKey"
+			"Fnd_Grid_PrimaryKey",
+			"Fnd_Grid_RelatedPath"
 		]
 	},
 	"Fnd_Incl": {
 		"methods": [
 			"Fnd_Incl_AddColumn",
 			"Fnd_Incl_AddColumnIn",
+			"Fnd_Incl_AddField",
 			"Fnd_Incl_AddRow",
 			"Fnd_Incl_Attach",
 			"Fnd_Incl_AttachIn",
@@ -575,8 +577,10 @@
 			"Fnd_Incl_SaveError",
 			"Fnd_Incl_SaveFailed",
 			"Fnd_Incl_SetButtons",
+			"Fnd_Incl_Table",
 			"Fnd_Incl_ToManyNames",
-			"Fnd_Incl_Update"
+			"Fnd_Incl_Update",
+			"Fnd_Incl_UpdateButtons"
 		],
 		"forms": [
 			"Fnd_Incl_List"
@@ -925,6 +929,7 @@
 			"Fnd_Out_SpareWidthTarget",
 			"Fnd_Out_StyleColumn",
 			"Fnd_Out_SynchroniseSelection",
+			"Fnd_Out_Table",
 			"Fnd_Out_Update",
 			"Fnd_Out_UpdateToolbar",
 			"Fnd_Out_ViewOptionsApply",

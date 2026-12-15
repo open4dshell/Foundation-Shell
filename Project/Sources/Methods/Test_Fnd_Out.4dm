@@ -1581,6 +1581,60 @@ Fnd_Test_Assert(Fnd_Out_ViewOptionsShow(Fnd_Out_ViewOptionsPanel); "hiding the t
 Fnd_Test_Assert(Fnd_Out_ViewOptionsShow(Fnd_Out_ViewOptionsToolbar; True); "showing the toolbar section should report it shown")
 Fnd_Out_ViewOptionsShow(Fnd_Out_ViewOptionsToolbar; $shown_b)
 
+//MARK:- Fnd_Out_Table
+
+// Declares the table the columns are for; adds and clears nothing. Foundation's own
+//   catalog has one table, so the mismatch needs a host with a second one.
+var $tableSavedNum_i; $tableOtherNum_i; $tableLast_i; $tableColumns_i : Integer
+var $tableResult_ptr : Pointer
+var $tableSavedColumns_o : Object
+
+$tableSavedNum_i:=Fnd.out.currentTable
+$tableSavedColumns_o:=Fnd.out.lbox
+Fnd.out.lbox:=New object("columns"; New collection)
+
+Fnd.out.currentTable:=Table(->[Fnd_Pref])
+$tableResult_ptr:=Fnd_Out_Table
+Fnd_Test_Assert((Not(Is nil pointer($tableResult_ptr))) && (Table($tableResult_ptr)=Table(->[Fnd_Pref])); "the getter should return the table being built")
+
+$tableResult_ptr:=Fnd_Out_Table(->[Fnd_Pref])
+Fnd_Test_Assert((Not(Is nil pointer($tableResult_ptr))) && (Table($tableResult_ptr)=Table(->[Fnd_Pref])); "declaring the list's own table by pointer should return it")
+$tableResult_ptr:=Fnd_Out_Table("fnd_pref")
+Fnd_Test_Assert((Not(Is nil pointer($tableResult_ptr))) && (Table($tableResult_ptr)=Table(->[Fnd_Pref])); "declaring the list's own table by name, in any case, should return it")
+$tableResult_ptr:=Fnd_Out_Table(Table(->[Fnd_Pref]))
+Fnd_Test_Assert((Not(Is nil pointer($tableResult_ptr))) && (Table($tableResult_ptr)=Table(->[Fnd_Pref])); "declaring the list's own table by number should return it")
+Fnd_Test_Assert(Fnd.out.lbox.columns.length=0; "declaring a table should add no column")
+
+$tableResult_ptr:=Fnd_Out_Table("NoSuchTable_Fnd_Out")
+Fnd_Test_Assert((Not(Is nil pointer($tableResult_ptr))) && (Fnd.out.currentTable=Table(->[Fnd_Pref])); "an unknown table should change nothing")
+
+Fnd_Out_AddField(->[Fnd_Pref]Owner)
+$tableColumns_i:=Fnd.out.lbox.columns.length
+$tableResult_ptr:=Fnd_Out_Table(->[Fnd_Pref])
+Fnd_Test_Assert(Fnd.out.lbox.columns.length=$tableColumns_i; "declaring the table again should leave the columns as they are")
+
+$tableLast_i:=Fnd_Shell_CommandWrapper("Get last table number")
+For ($i_i; 1; $tableLast_i)
+	If (($tableOtherNum_i=0) && Is table number valid($i_i) && ($i_i#Table(->[Fnd_Pref])))
+		$tableOtherNum_i:=$i_i
+	End if
+End for
+If ($tableOtherNum_i>0)
+	$tableResult_ptr:=Fnd_Out_Table($tableOtherNum_i)
+	Fnd_Test_Assert(Fnd.out.currentTable=Table(->[Fnd_Pref]); "declaring another table should leave the list's table as it was")
+	Fnd_Test_Assert(Fnd.out.lbox.columns.length=$tableColumns_i; "declaring another table should leave the columns as they are")
+	Fnd_Test_Assert((Not(Is nil pointer($tableResult_ptr))) && (Table($tableResult_ptr)=Table(->[Fnd_Pref])); "declaring another table should still return the list's table")
+End if
+
+If (Is nil pointer(Fnd_Gen_CurrentTable))  // Headless: no table is open
+	Fnd.out.currentTable:=0
+	$tableResult_ptr:=Fnd_Out_Table(->[Fnd_Pref])
+	Fnd_Test_Assert(Fnd.out.currentTable=Table(->[Fnd_Pref]); "with no table yet, declaring one should record it")
+End if
+
+Fnd.out.currentTable:=$tableSavedNum_i
+Fnd.out.lbox:=$tableSavedColumns_o
+
 //MARK:- done
 
 Fnd_Test_End

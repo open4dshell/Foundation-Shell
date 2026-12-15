@@ -60,6 +60,13 @@ Case of
 				//MARK: 15 December
 
 			: ($ModDate_d=!2026-12-15!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Out_Table  // New: declares the table a list's columns are for, as Fnd_Slct_Table does; raises a bug alert if it is not the list's table; adds and clears no column
+				Fnd_Incl_Table  // New: chooses the included list the following Fnd_Incl_AddField calls go to, and checks the table is the list's
+				Fnd_Incl_AddField  // New: Fnd_Incl_AddColumn for the list chosen with Fnd_Incl_Table; a field of another table is reached through its one to-one relation
+				Fnd_Grid_RelatedPath  // New: the path through the one to-one relation to a field of another table, moved from Fnd_Slct_ResolveField
+				Fnd_Slct_ResolveField  // The relation finding moved to Fnd_Grid_RelatedPath; messages unchanged
+				Fnd_Incl_UpdateButtons  // Renamed from Fnd_Incl_SetButtons
+				//Fnd_Incl_SetButtons  // Retired, emptied, _DeleteMe:=True: now Fnd_Incl_UpdateButtons
 				Fnd_Grid_ColumnDef  // New module Fnd_Grid: moved from Fnd_Incl_ColumnDef; a date, time or picture format may be Char(constant)
 				Fnd_Grid_ColumnName  // Moved from Fnd_Incl_ColumnName
 				Fnd_Grid_ColumnDefaults  // Moved from Fnd_Out_ColumnDefaults; a real keeps the format given, and Char(constant) becomes number text

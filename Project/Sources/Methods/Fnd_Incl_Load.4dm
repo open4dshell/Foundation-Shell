@@ -105,4 +105,4 @@ For each ($column_o; $state_o.columns)
 	End if
 End for each
 
-Fnd_Incl_SetButtons($list_t)
+Fnd_Incl_UpdateButtons($list_t)

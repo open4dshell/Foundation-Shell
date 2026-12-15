@@ -52,12 +52,22 @@ hook, per table:
 Case of
 	: (Fnd_Gen_CurrentTable=(->[Invoices]))
 		Fnd_Out_Active(True)
+		Fnd_Out_Table(->[Invoices])
 		Fnd_Out_AddField("InvoiceNumber"; 0; "Inv. No")
 		Fnd_Out_AddField("InvoiceDate"; 0; "Date")
 		Fnd_Out_AddField("contact.reversedFullName()"; 0; "Contact")
 		Fnd_Out_AddField("Total"; 0; ""; 0; <>Gen_MoneyFormat_t)
 End case
 ```
+
+`Fnd_Out_Table` is optional. It says which table the columns are for, so the code
+reads the same as the Select dialog's and an included list's (below and in
+chapter 6): a table, then its fields. It adds no column and removes none. The
+table is a pointer, a table name or a table number. It must be the table the list
+is open for: any other raises a bug alert and changes nothing. With no parameter it
+returns the table now being built. The hook runs once for each list window, which
+is a process of its own, before any column exists, so there is nothing for it to
+clear.
 
 `Fnd_Out_AddField` takes a field pointer, a path through the relations in ORDA
 form (`contact.Company`, `invoice.contact.City`), a formula on the entity
@@ -289,6 +299,35 @@ For anything the declared fields cannot express, `Fnd_Hook_Out_Search` is called
 and may return an entity selection to display; returning Null falls back to the
 declared fields. It is called with empty text too, when the box is cleared, so a
 table with its own filter can keep it; Null then shows every record.
+
+## The Select dialog
+
+`Fnd_Slct_Record(->[Invoices])` shows a window listing a table's records and
+returns the record number the user picks (`New record` if they click New, `No
+current record` if they cancel). It is the list that stands in for a choice field:
+the user sorts by header, types in the list to jump, searches in the box, and
+double-clicks a row. Without more, it lists the first two fields after the primary key. Say what
+you want with the same two calls as every other list, `Table` and `AddField`:
+
+```4d
+Fnd_Slct_Table(->[Invoices])
+Fnd_Slct_AddField(->[Invoices]InvoiceNumber; 80; "Inv. No")
+Fnd_Slct_AddField(->[Contacts]Company)
+Fnd_Slct_AddField("contact.City"; 120)
+$number_i:=Fnd_Slct_Record(->[Invoices])
+```
+
+`Fnd_Slct_Table` also starts a fresh definition: the dialog forgets its columns,
+sort, search fields and text when it closes, so each call to `Fnd_Slct_Record`
+needs its own. The options after the field are the same as `Fnd_Out_AddField`'s
+(width, header, alignment, format). A pointer to a field of another table is reached
+through the one direct to-one relation from this table to that one; with none, or
+more than one, a bug alert says so and you pass a path as text instead.
+
+`Fnd_Slct_Sort(2; -1)` sets the opening sort by column number, negative for
+descending. `Fnd_Slct_AddSearchField`, `Fnd_Slct_SearchHint` and `Fnd_Slct_FormText`
+set the search box and the two lines of text at the top. `Fnd_Slct_Table` with no
+parameter returns the table now declared.
 
 ## Working with the list from your code
 
