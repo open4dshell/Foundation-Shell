@@ -75,9 +75,9 @@ If (Form.columns#Null)
 		OBJECT SET SCROLL POSITION(*; "Fnd_Slct_List"; $state_o.topRow; *)
 		$cap_i:=(($right_i-$left_i)*2)\5
 		For each ($column_o; Form.columns)
-			$name_t:=Fnd_Incl_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")
+			$name_t:=Fnd_Grid_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")
 			If (($state_o.cells[$name_t]#Null) & (Num($column_o.fo_type)#Is picture))
-				$column_o.fo_width:=Fnd_Out_FitColumnsWidth(Num($state_o.cells[$name_t]); Num($state_o.headers[$name_t]); $cap_i)
+				$column_o.fo_width:=Fnd_Grid_FitColumnsWidth(Num($state_o.cells[$name_t]); Num($state_o.headers[$name_t]); $cap_i)
 			End if
 		End for each
 		Fnd_Slct_FillLastColumn

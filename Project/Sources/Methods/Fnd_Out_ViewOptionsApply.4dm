@@ -436,7 +436,7 @@ Case of
 			$savedState_o:=Fnd_Out_ViewOptionsLoad()
 			If ($savedState_o.formulas.query("formula = :1"; $status_o.formula).length=0)
 				$newFormula_o:=New object("formula"; $status_o.formula; "title"; $inState_o.title; "source"; $inState_o.formula)
-				$newFormula_o.type:=Fnd_Out_FormulaType($status_o.formula; Form.listData.first())
+				$newFormula_o.type:=Fnd_Grid_FormulaType($status_o.formula; Form.listData.first())
 				$savedState_o.formulas.push($newFormula_o)
 				Fnd_Out_ViewOptionsSave($savedState_o)
 				// Shown at once - Fnd_Out_ViewOptionsToListBox, below, inserts it.
@@ -475,7 +475,7 @@ Case of
 				$newField_t:="Formula: "+$status_o.formula
 				$newFormula_o.formula:=$status_o.formula
 				$newFormula_o.source:=$inState_o.formula
-				$newFormula_o.type:=Fnd_Out_FormulaType($status_o.formula; Form.listData.first())
+				$newFormula_o.type:=Fnd_Grid_FormulaType($status_o.formula; Form.listData.first())
 
 				// The column is known everywhere by its formula
 				If ($savedState_o.columnOverrides[$oldField_t]#Null)
@@ -494,7 +494,7 @@ Case of
 				$columnDefinition_o:=Fnd.out.lbox.columns.query("fo_field = :1"; $oldField_t).first()
 				If ($columnDefinition_o#Null)
 					If ($columnDefinition_o.fo_inserted)
-						OBJECT SET VISIBLE(*; Fnd_Out_ColumnObjectName($oldField_t)+"_Col"; False)
+						OBJECT SET VISIBLE(*; Fnd_Grid_ColumnObjectName($oldField_t)+"_Col"; False)
 					End if
 					Fnd.out.lbox.columns:=Fnd.out.lbox.columns.query("fo_field # :1"; $oldField_t)
 				End if
@@ -519,7 +519,7 @@ Case of
 		$columnDefinition_o:=Fnd.out.lbox.columns.query("fo_field = :1"; $inState_o.field).first()
 		If ($columnDefinition_o#Null)
 			If ($columnDefinition_o.fo_inserted)
-				OBJECT SET VISIBLE(*; Fnd_Out_ColumnObjectName($inState_o.field)+"_Col"; False)
+				OBJECT SET VISIBLE(*; Fnd_Grid_ColumnObjectName($inState_o.field)+"_Col"; False)
 			End if
 			Fnd.out.lbox.columns:=Fnd.out.lbox.columns.query("fo_field # :1"; $inState_o.field)
 		End if

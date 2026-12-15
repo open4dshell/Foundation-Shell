@@ -33,25 +33,34 @@ Fnd_Test_Assert(Fnd_Incl_Info("version")="6.0"; "version should be 6.0 but is "+
 Fnd_Test_Assert(Fnd_Incl_Info("name")="Foundation Included Lists"; "name is "+Fnd_Incl_Info("name"))
 Fnd_Test_Assert(Fnd_Incl_Info("nonsense")="Fnd_LabelNotRecognized"; "an unknown request gives "+Fnd_Incl_Info("nonsense"))
 
-//MARK:- Fnd_Out_ColumnDefaults
+//MARK:- Fnd_Grid_ColumnDefaults
 
-$defaults_o:=Fnd_Out_ColumnDefaults(Is text; "")
+$defaults_o:=Fnd_Grid_ColumnDefaults(Is text; "")
 Fnd_Test_Assert($defaults_o.width=100; "text width should be 100 but is "+String($defaults_o.width))
 Fnd_Test_Assert($defaults_o.alignment=Null; "text sets no alignment")
 
-$defaults_o:=Fnd_Out_ColumnDefaults(Is longint; "")
+$defaults_o:=Fnd_Grid_ColumnDefaults(Is longint; "")
 Fnd_Test_Assert(($defaults_o.width=65) && ($defaults_o.alignment=Align right); "a longint is 65 wide, right-aligned")
 
-$defaults_o:=Fnd_Out_ColumnDefaults(Is real; "#0")
-Fnd_Test_Assert($defaults_o.format="###,###,###,##0.00"; "a real always gets its number format, not "+$defaults_o.format)
+$defaults_o:=Fnd_Grid_ColumnDefaults(Is real; "")
+Fnd_Test_Assert($defaults_o.format="###,###,###,##0.00"; "a real with no format gets its number format, not "+$defaults_o.format)
 
-$defaults_o:=Fnd_Out_ColumnDefaults(Is date; "")
+$defaults_o:=Fnd_Grid_ColumnDefaults(Is real; "#0")
+Fnd_Test_Assert($defaults_o.format="#0"; "a real keeps the format given, not "+$defaults_o.format)
+
+$defaults_o:=Fnd_Grid_ColumnDefaults(Is date; "")
 Fnd_Test_Assert($defaults_o.format=String(System date short); "a date defaults to System date short, not "+$defaults_o.format)
 
-$defaults_o:=Fnd_Out_ColumnDefaults(Is date; String(Internal date long))
+$defaults_o:=Fnd_Grid_ColumnDefaults(Is date; String(Internal date long))
 Fnd_Test_Assert($defaults_o.format=String(Internal date long); "a date keeps the format given, not "+$defaults_o.format)
 
-$defaults_o:=Fnd_Out_ColumnDefaults(Is boolean; "")
+$defaults_o:=Fnd_Grid_ColumnDefaults(Is date; Char(Internal date long))
+Fnd_Test_Assert($defaults_o.format=String(Internal date long); "a date format given as Char(constant) becomes its number text, not "+$defaults_o.format)
+
+$defaults_o:=Fnd_Grid_ColumnDefaults(Is date; "0")
+Fnd_Test_Assert($defaults_o.format="0"; "a date format of \"0\" stays 0, not "+$defaults_o.format)
+
+$defaults_o:=Fnd_Grid_ColumnDefaults(Is boolean; "")
 Fnd_Test_Assert($defaults_o.width=19; "a Boolean is 19 wide, not "+String($defaults_o.width))
 
 //MARK:- find tables to test with
@@ -75,7 +84,7 @@ For each ($class_t; ds)
 	End for each
 End for each
 
-//MARK:- Fnd_Incl_ColumnDef
+//MARK:- Fnd_Grid_ColumnDef
 
 If ($textAttribute_t="")
 	Fnd_Test_Assert(False; "no dataclass with a text attribute to test columns with")
@@ -87,7 +96,7 @@ Else
 	$fieldNum_i:=ds[$class_t][$name_t].fieldNumber
 
 	// By attribute path
-	$column_o:=Fnd_Incl_ColumnDef($tableNum_i; $name_t; New object)
+	$column_o:=Fnd_Grid_ColumnDef($tableNum_i; $name_t; New object)
 	Fnd_Test_Assert($column_o#Null; "a text attribute path gives a column")
 	If ($column_o#Null)
 		Fnd_Test_Assert($column_o.fo_field=$name_t; "fo_field should be "+$name_t+" but is "+String($column_o.fo_field))
@@ -98,26 +107,26 @@ Else
 	End if
 
 	// By field pointer
-	$column_o:=Fnd_Incl_ColumnDef($tableNum_i; Field($tableNum_i; $fieldNum_i); New object)
+	$column_o:=Fnd_Grid_ColumnDef($tableNum_i; Field($tableNum_i; $fieldNum_i); New object)
 	Fnd_Test_Assert($column_o#Null; "a field pointer gives a column")
 	If ($column_o#Null)
 		Fnd_Test_Assert($column_o.fo_field=Field name($tableNum_i; $fieldNum_i); "a pointer column's fo_field is the field name, not "+String($column_o.fo_field))
 	End if
 
 	// What the caller gave
-	$column_o:=Fnd_Incl_ColumnDef($tableNum_i; $name_t; New object("width"; 170; "header"; "Shown"; "alignment"; Align center; "enterable"; True))
+	$column_o:=Fnd_Grid_ColumnDef($tableNum_i; $name_t; New object("width"; 170; "header"; "Shown"; "alignment"; Align center; "enterable"; True))
 	Fnd_Test_Assert($column_o.fo_width=170; "a given width is kept, not "+String($column_o.fo_width))
 	Fnd_Test_Assert($column_o.fo_title="Shown"; "a given header is kept, not "+String($column_o.fo_title))
 	Fnd_Test_Assert($column_o.fo_hAlign=Align center; "a given alignment is kept")
 	Fnd_Test_Assert($column_o.fo_enterable=True; "a given enterable is kept")
 
 	// An fo_* object
-	$column_o:=Fnd_Incl_ColumnDef($tableNum_i; New object("fo_field"; $name_t; "fo_title"; "From object"; "fo_width"; 220); New object)
+	$column_o:=Fnd_Grid_ColumnDef($tableNum_i; New object("fo_field"; $name_t; "fo_title"; "From object"; "fo_width"; 220); New object)
 	Fnd_Test_Assert($column_o.fo_title="From object"; "an object's fo_title wins, not "+String($column_o.fo_title))
 	Fnd_Test_Assert($column_o.fo_width=220; "an object's fo_width wins, not "+String($column_o.fo_width))
 
 	// Not a column
-	Fnd_Test_Assert(Fnd_Incl_ColumnDef($tableNum_i; 42; New object)=Null; "a number is not a column")
+	Fnd_Test_Assert(Fnd_Grid_ColumnDef($tableNum_i; 42; New object)=Null; "a number is not a column")
 
 	For each ($otherClass_t; ds)
 		If ($otherClass_t#$class_t)
@@ -125,11 +134,11 @@ Else
 		End if
 	End for each
 	If ($result_t#"")  // A pointer to a field of another table
-		Fnd_Test_Assert(Fnd_Incl_ColumnDef($tableNum_i; Field(ds[$result_t].getInfo().tableNumber; 1); New object)=Null; "a field of another table is not a column")
+		Fnd_Test_Assert(Fnd_Grid_ColumnDef($tableNum_i; Field(ds[$result_t].getInfo().tableNumber; 1); New object)=Null; "a field of another table is not a column")
 	End if
 
-	// Fnd_Out_fieldType from a given table
-	Fnd_Test_Assert(Fnd_Out_fieldType($name_t; $tableNum_i)=ds[$class_t][$name_t].fieldType; "fieldType from a given table reads that table")
+	// Fnd_Grid_FieldType from a given table
+	Fnd_Test_Assert(Fnd_Grid_FieldType($name_t; $tableNum_i)=ds[$class_t][$name_t].fieldType; "fieldType from a given table reads that table")
 End if
 
 //MARK:- Fnd_Incl_RelationTarget and Fnd_Incl_ToManyNames

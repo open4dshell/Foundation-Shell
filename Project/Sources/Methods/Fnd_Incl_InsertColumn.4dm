@@ -9,7 +9,7 @@
 
 // Parameters:
 //   $list_t : Text : The list's name: its subform container's object name
-//   $column_o : Object : The column definition (Fnd_Incl_ColumnDef)
+//   $column_o : Object : The column definition (Fnd_Grid_ColumnDef)
 //   $position_i : Integer : The column position to insert at
 
 // Returns: Nothing
@@ -19,6 +19,6 @@
 
 #DECLARE($list_t : Text; $column_o : Object; $position_i : Integer)
 
-Fnd_Out_InsertColumn($column_o; $position_i; "List")  // The listbox in the list's subform; its columns are named after it
-LISTBOX SET COLUMN WIDTH(*; Fnd_Incl_ColumnName($list_t; $column_o.fo_field); $column_o.fo_width; $column_o.fo_minWidth; $column_o.fo_maxWidth)
-OBJECT SET ENTERABLE(*; Fnd_Incl_ColumnName($list_t; $column_o.fo_field); Bool($column_o.fo_enterable))  // Fnd_Out_InsertColumn makes every column read-only
+Fnd_Grid_InsertColumn($column_o; $position_i; "List")  // The listbox in the list's subform; its columns are named after it
+LISTBOX SET COLUMN WIDTH(*; Fnd_Grid_ColumnName($list_t; $column_o.fo_field); $column_o.fo_width; $column_o.fo_minWidth; $column_o.fo_maxWidth)
+OBJECT SET ENTERABLE(*; Fnd_Grid_ColumnName($list_t; $column_o.fo_field); Bool($column_o.fo_enterable))  // Fnd_Grid_InsertColumn makes every column read-only

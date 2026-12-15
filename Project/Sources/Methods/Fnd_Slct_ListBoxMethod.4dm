@@ -32,7 +32,7 @@ Case of
 
 	: ($event_o.code=On Header Click)
 		For each ($column_o; Form.columns)
-			If (Fnd_Incl_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")=$event_o.columnName)
+			If (Fnd_Grid_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")=$event_o.columnName)
 				$clicked_o:=$column_o
 			End if
 		End for each

@@ -68,14 +68,14 @@ Form.columns:=New collection
 $fields_c:=Fnd_Slct_Fields($table_ptr)
 
 For each ($field_ptr; $fields_c)
-	$column_o:=Fnd_Incl_ColumnDef(Form.tableNum; $field_ptr; New object)
+	$column_o:=Fnd_Grid_ColumnDef(Form.tableNum; $field_ptr; New object)
 
 	If ($column_o=Null)
 		Fnd_Gen_BugAlert("Fnd_Slct_Record"; "The Select window cannot show the field "+Field name($field_ptr)+" of ["+Table name($table_ptr)+"]: it is not a type a list can show.")
 	Else
 		Form.columns.push($column_o)
-		Fnd_Out_InsertColumn($column_o; Form.columns.length; "Fnd_Slct_List")
-		LISTBOX SET COLUMN WIDTH(*; Fnd_Incl_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List"); $column_o.fo_width; $column_o.fo_minWidth; $column_o.fo_maxWidth)
+		Fnd_Grid_InsertColumn($column_o; Form.columns.length; "Fnd_Slct_List")
+		LISTBOX SET COLUMN WIDTH(*; Fnd_Grid_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List"); $column_o.fo_width; $column_o.fo_minWidth; $column_o.fo_maxWidth)
 
 		If (($column_o.fo_type=Is alpha field) | ($column_o.fo_type=Is text))
 			Form.searchFields.push($column_o.fo_field)

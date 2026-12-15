@@ -88,7 +88,7 @@ If ($path_t#"")
 			If (Is table number valid(Fnd.out.currentTable))
 				$dataClass_o:=ds[Table name(Fnd.out.currentTable)]
 			End if 
-			$field_ptr:=Fnd_Out_SearchFieldPointer($dataClass_o; $path_t)
+			$field_ptr:=Fnd_Grid_FieldPointer($dataClass_o; $path_t)
 		End if 
 		
 		If (Is nil pointer($field_ptr))

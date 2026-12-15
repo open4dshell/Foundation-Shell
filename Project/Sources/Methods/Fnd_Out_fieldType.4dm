@@ -20,96 +20,26 @@
 
 // Created by Wayne Stewart (2022-04-20)
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart (Claude), 2026-12-15 - Calls Fnd_Grid_FieldType
 // ----------------------------------------------------
 
 #DECLARE($theFormula_t : Variant; $tableNum_i : Integer)->$fieldType_i : Integer
 
-var $tableGiven_b : Boolean
+var $table_i : Integer
+var $needsTable_b : Boolean
 
-$tableGiven_b:=(Count parameters>=2)
+$table_i:=$tableNum_i
 
-If (Not($tableGiven_b))  // A table given means the caller is not the output list, which may never have run
+If (Count parameters<2)  // A table given means the caller is not the output list, which may never have run
 	Fnd_Out_Init
+	// Only a formula that reads the datastore needs a table: not a field pointer, and not a method()-shaped path
+	$needsTable_b:=(Value type($theFormula_t)=Is text) && (($theFormula_t="Formula:@") | (Position("("; $theFormula_t)=0))
+	If ($needsTable_b)
+		If (Fnd.out.currentTable=0)
+			Fnd.out.currentTable:=Table(Fnd_Gen_CurrentTable)
+		End if
+		$table_i:=Fnd.out.currentTable
+	End if
 End if
 
-
-var $currItem_i; $numberOfItems_i; $originalItemCount_i : Integer
-var $theAttribute_t; $theDataClass_t : Text
-var $relationChain_c : Collection
-var $attribute_o : Object
-
-$fieldType_i:=-1  // Assume an error
-
-Case of 
-	: (Value type($theFormula_t)=Is pointer)  // This is easiest, although probably not very useful
-		$fieldType_i:=Type($theFormula_t->)
-		
-	: (Value type($theFormula_t)=Is text)  //
-		
-		If ($theFormula_t="Formula:@") | (Position("("; $theFormula_t)>0)
-			// A "Formula: " path or a method()-shaped path isn't a datastore field
-			//   path at all, so don't try to resolve it as one.
-			$fieldType_i:=Is text
-			
-			// ...except that a "Formula: " path returning a picture is one (other
-			//   types are not promoted, so existing hosts' columns don't change).
-			If ($theFormula_t="Formula:@")
-				If (Not($tableGiven_b))
-					If (Fnd.out.currentTable=0)
-						Fnd.out.currentTable:=Table(Fnd_Gen_CurrentTable)
-					End if
-					$tableNum_i:=Fnd.out.currentTable
-				End if
-				If (Fnd_Out_FormulaType(Fnd_Text_Trim(Substring($theFormula_t; 9)); ds[Table name($tableNum_i)].all().first())=Is picture)
-					$fieldType_i:=Is picture
-				End if
-			End if
-
-		Else
-			// This should have been set outside the method
-			If (Not($tableGiven_b))
-				If (Fnd.out.currentTable=0)
-					Fnd.out.currentTable:=Table(Fnd_Gen_CurrentTable)
-				End if
-				$tableNum_i:=Fnd.out.currentTable
-			End if
-			$theDataClass_t:=Table name($tableNum_i)
-			
-			// Break down the formula
-			$relationChain_c:=Split string($theFormula_t; "."; sk ignore empty strings)
-			
-			$numberOfItems_i:=$relationChain_c.length
-			$originalItemCount_i:=$numberOfItems_i
-			
-			Case of 
-				: ($numberOfItems_i=0)  // They must have passed an empty string
-					Fnd_Gen_BugAlert("Fnd_Out_fieldType"; "A listbox formula was not passed.")
-					
-				: ($numberOfItems_i=1)  // They passed a field from this table
-					$attribute_o:=ds[$theDataClass_t][$relationChain_c[0]]
-					
-				: ($numberOfItems_i>1)  // There is a chain of at least one relation specified
-					$numberOfItems_i:=$numberOfItems_i-2
-					$theDataClass_t:=ds[$theDataClass_t][$relationChain_c[0]].relatedDataClass
-					For ($currItem_i; 1; $numberOfItems_i)
-						$theDataClass_t:=ds[$theDataClass_t][$relationChain_c[$currItem_i]].relatedDataClass
-					End for 
-					$theAttribute_t:=$relationChain_c[$numberOfItems_i+1]
-					$attribute_o:=ds[$theDataClass_t][$theAttribute_t]
-					
-			End case 
-			
-			// A path that doesn't resolve to a real attribute (ds[...][...] gives
-			//   Null rather than raising) falls back to Is text instead of reading
-			//   Null.fieldType, which is 0 - the same value as Is alpha field.
-			If ($originalItemCount_i>=1)
-				If ($attribute_o=Null)
-					$fieldType_i:=Is text
-				Else 
-					$fieldType_i:=$attribute_o.fieldType
-				End if 
-			End if 
-			
-		End if 
-		
-End case 
+$fieldType_i:=Fnd_Grid_FieldType($theFormula_t; $table_i)

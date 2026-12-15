@@ -33,7 +33,7 @@ If (Form.columns.length>0)
 		$field_t:=Form.columns[0].fo_field
 	End if
 
-	$values_c:=Form.records.extract($field_t)
+	$values_c:=Form.records.extract($field_t; ck keep null)  // Without it a Null is dropped and every row after it shifts
 	$typed_t:=Form.typeAhead
 
 	While (($row_i=0) & (Length($typed_t)>0))

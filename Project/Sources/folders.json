@@ -517,6 +517,21 @@
 			"Fnd_Gen_CfgIconConverter"
 		]
 	},
+	"Fnd_Grid": {
+		"methods": [
+			"Fnd_Grid_ColumnDef",
+			"Fnd_Grid_ColumnDefaults",
+			"Fnd_Grid_ColumnName",
+			"Fnd_Grid_ColumnObjectName",
+			"Fnd_Grid_FieldName",
+			"Fnd_Grid_FieldPointer",
+			"Fnd_Grid_FieldType",
+			"Fnd_Grid_FitColumnsWidth",
+			"Fnd_Grid_FormulaType",
+			"Fnd_Grid_InsertColumn",
+			"Fnd_Grid_PrimaryKey"
+		]
+	},
 	"Fnd_Incl": {
 		"methods": [
 			"Fnd_Incl_AddColumn",
@@ -1452,6 +1467,7 @@
 			"Fnd_File",
 			"Fnd_Find",
 			"Fnd_Gen",
+			"Fnd_Grid",
 			"Fnd_Incl",
 			"Fnd_IO",
 			"Fnd_List",

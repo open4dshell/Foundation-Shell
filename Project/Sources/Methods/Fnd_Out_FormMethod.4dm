@@ -45,7 +45,7 @@ Case of
 		LISTBOX SET PROPERTY(*; $listBoxName_t; lk resizing mode; lk manual)
 		
 		For each ($columnDefinition_o; Fnd.out.lbox.columns)
-			Fnd_Out_InsertColumn($columnDefinition_o; $maxColumns_i)
+			Fnd_Grid_InsertColumn($columnDefinition_o; $maxColumns_i)
 		End for each 
 		
 	: ($formEvent_i=(0-On Load))  // Set the widths after the form has loaded
@@ -57,7 +57,7 @@ Case of
 		
 		// First of all the default settings
 		For each ($columnDefinition_o; Fnd.out.lbox.columns)
-			$baseLabel_t:=Fnd_Out_ColumnObjectName($columnDefinition_o.fo_field)
+			$baseLabel_t:=Fnd_Grid_ColumnObjectName($columnDefinition_o.fo_field)
 			$columnLabel_t:=$baseLabel_t+"_Col"
 			LISTBOX SET COLUMN WIDTH(*; $columnLabel_t; \
 				Num($columnDefinition_o.fo_width); \

@@ -39,7 +39,7 @@ If ($state_o#Null)
 
 	For ($i; 1; Size of array($columnNames_at))
 		For each ($column_o; $state_o.columns)
-			If (Fnd_Incl_ColumnName($list_t; $column_o.fo_field)=$columnNames_at{$i})
+			If (Fnd_Grid_ColumnName($list_t; $column_o.fo_field)=$columnNames_at{$i})
 				If ($columnNames_at{$i}=$resized_t)  // Not the others: the last may be stretched
 					$column_o.fo_width:=LISTBOX Get column width(*; $resized_t)
 				End if

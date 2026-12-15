@@ -114,7 +114,7 @@ If (Fnd.out.currentTable=0) | (Fnd.out.currentTable=Null)
 End if 
 
 If (Fnd.out.recordIDField=0) | (Fnd.out.recordIDField=Null)
-	Fnd.out.recordIDField:=Fnd_Out_getPrimaryKey(Fnd.out.currentTable)
+	Fnd.out.recordIDField:=Fnd_Grid_PrimaryKey(Fnd.out.currentTable)
 End if 
 
 $numberOfColumns_i:=Fnd.out.lbox.columns.length  // The number of columns already in the listbox
@@ -172,7 +172,7 @@ Case of
 		$width_i:=Choose($inField_ptr[fo_width]#Null; $inField_ptr[fo_width]; 0)
 		
 		$style_i:=Choose($inField_ptr[fo_style]#Null; $inField_ptr[fo_style]; Plain)
-		$header_t:=Choose($inField_ptr[fo_title]#Null; $inField_ptr[fo_title]; Fnd_Out_fieldName($formula_t; Fnd.out.currentTable))
+		$header_t:=Choose($inField_ptr[fo_title]#Null; $inField_ptr[fo_title]; Fnd_Grid_FieldName($formula_t; Fnd.out.currentTable))
 		If ($inField_ptr[fo_visible]#Null)
 			$visible_b:=$inField_ptr[fo_visible]
 			$visibleSupplied_b:=True
@@ -185,21 +185,21 @@ Case of
 		End if 
 		$fieldType_i:=Fnd_Out_fieldType($formula_t)
 		If (Length($header_t)=0)
-			$header_t:=Fnd_Out_fieldName($formula_t; Fnd.out.currentTable)
+			$header_t:=Fnd_Grid_FieldName($formula_t; Fnd.out.currentTable)
 		End if 
 		
 End case 
 
 
-$defaults_o:=Fnd_Out_ColumnDefaults($fieldType_i; $defaultFormat_t)  // Shared with Fnd_Incl
+$format_t:=Choose(Length($format_t)=0; $defaultFormat_t; $format_t)
+$defaults_o:=Fnd_Grid_ColumnDefaults($fieldType_i; $format_t)  // Shared with Fnd_Incl
 $estimatedWidth_i:=$defaults_o.width
 If ($defaults_o.alignment#Null)
 	$alignment_i:=$defaults_o.alignment
 End if
-$defaultFormat_t:=$defaults_o.format
+$format_t:=$defaults_o.format  // A date, time or picture format is now number text
 
 $width_i:=Choose(($width_i=0); $estimatedWidth_i; $width_i)
-$format_t:=Choose(Length($format_t)=0; $defaultFormat_t; $format_t)
 
 If ($numberOfColumns_i=0)  // No ID field yet in Column 0
 	

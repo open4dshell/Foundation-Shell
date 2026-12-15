@@ -40,7 +40,7 @@ var $foreground_i; $fill_i; $altFill_i : Integer
 For each ($columnDefinition_o; Fnd.out.lbox.columns)
 
 	If ($columnDefinition_o.fo_inserted)
-		$baseLabel_t:=Fnd_Out_ColumnObjectName($columnDefinition_o.fo_field)
+		$baseLabel_t:=Fnd_Grid_ColumnObjectName($columnDefinition_o.fo_field)
 		OBJECT SET FONT(*; $baseLabel_t+"_Col"; Fnd_Out_ColumnFont($columnDefinition_o))
 		OBJECT SET FONT(*; $baseLabel_t+"_Hdr"; Fnd.out.columnFontName)  // The header keeps the list's font
 		OBJECT SET FONT SIZE(*; $baseLabel_t+"_Col"; Fnd.out.columnFontSize)

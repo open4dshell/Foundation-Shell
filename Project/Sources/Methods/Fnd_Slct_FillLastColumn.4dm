@@ -21,7 +21,7 @@ var $column_o : Object
 
 If ((Form.columns.length>0) && (LISTBOX Get number of columns(*; "Fnd_Slct_List")=Form.columns.length))  // On Resize can come before the columns are built
 	For each ($column_o; Form.columns)  // In the order shown: see Fnd_Slct_ReadLayout
-		LISTBOX SET COLUMN WIDTH(*; Fnd_Incl_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List"); $column_o.fo_width)
+		LISTBOX SET COLUMN WIDTH(*; Fnd_Grid_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List"); $column_o.fo_width)
 		$total_i:=$total_i+$column_o.fo_width
 	End for each
 
@@ -31,6 +31,6 @@ If ((Form.columns.length>0) && (LISTBOX Get number of columns(*; "Fnd_Slct_List"
 
 	If ($gap_i>0)
 		$column_o:=Form.columns[Form.columns.length-1]
-		LISTBOX SET COLUMN WIDTH(*; Fnd_Incl_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List"); $column_o.fo_width+$gap_i)
+		LISTBOX SET COLUMN WIDTH(*; Fnd_Grid_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List"); $column_o.fo_width+$gap_i)
 	End if
 End if

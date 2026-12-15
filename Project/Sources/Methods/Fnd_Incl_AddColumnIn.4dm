@@ -32,7 +32,7 @@ If ($state_o=Null)
 	Fnd_Gen_BugAlert("Fnd_Incl_AddColumn"; "Call Fnd_Incl_Attach for "+$list_t+" before adding its columns.")
 
 Else
-	$column_o:=Fnd_Incl_ColumnDef($state_o.tableNum; $field_v; $given_o)
+	$column_o:=Fnd_Grid_ColumnDef($state_o.tableNum; $field_v; $given_o)
 
 	Case of
 		: ($column_o=Null)

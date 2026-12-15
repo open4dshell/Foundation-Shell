@@ -37,7 +37,7 @@ If ($status_o.success)
 
 	// Tried on the first row; with no row there is nothing to try it on
 	$entity_o:=Form.listData.first()
-	$type_i:=Fnd_Out_FormulaType($status_o.formula; $entity_o)
+	$type_i:=Fnd_Grid_FormulaType($status_o.formula; $entity_o)
 
 	If ($entity_o#Null) && ($type_i#Is boolean)
 		$status_o.success:=False

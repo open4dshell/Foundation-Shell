@@ -60,6 +60,30 @@ Case of
 				//MARK: 15 December
 
 			: ($ModDate_d=!2026-12-15!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_Grid_ColumnDef  // New module Fnd_Grid: moved from Fnd_Incl_ColumnDef; a date, time or picture format may be Char(constant)
+				Fnd_Grid_ColumnName  // Moved from Fnd_Incl_ColumnName
+				Fnd_Grid_ColumnDefaults  // Moved from Fnd_Out_ColumnDefaults; a real keeps the format given, and Char(constant) becomes number text
+				Fnd_Grid_InsertColumn  // Moved from Fnd_Out_InsertColumn
+				Fnd_Grid_ColumnObjectName  // Moved from Fnd_Out_ColumnObjectName
+				Fnd_Grid_FieldPointer  // Moved from Fnd_Out_SearchFieldPointer
+				Fnd_Grid_FormulaType  // Moved from Fnd_Out_FormulaType
+				Fnd_Grid_FitColumnsWidth  // Moved from Fnd_Out_FitColumnsWidth
+				Fnd_Grid_FieldType  // Moved from Fnd_Out_fieldType; the table is required
+				Fnd_Grid_FieldName  // Moved from Fnd_Out_fieldName; table 0 gives the plain name
+				Fnd_Grid_PrimaryKey  // Moved from Fnd_Out_getPrimaryKey
+				//Fnd_Incl_ColumnDef  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnDef
+				//Fnd_Incl_ColumnName  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnName
+				//Fnd_Out_ColumnDefaults  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnDefaults
+				//Fnd_Out_InsertColumn  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_InsertColumn
+				//Fnd_Out_ColumnObjectName  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnObjectName
+				//Fnd_Out_SearchFieldPointer  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_FieldPointer
+				//Fnd_Out_FormulaType  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_FormulaType
+				//Fnd_Out_FitColumnsWidth  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_FitColumnsWidth
+				Fnd_Out_fieldType  // Now a wrapper: supplies the output list's table, then calls Fnd_Grid_FieldType
+				Fnd_Out_fieldName  // Now a wrapper for Fnd_Grid_FieldName
+				Fnd_Out_getPrimaryKey  // Now a wrapper for Fnd_Grid_PrimaryKey
+				Fnd_Out_AddField  // The format is chosen before the column defaults, so a Char(constant) format and an object's real format are kept
+				Fnd_Slct_TypeAhead  // Extracts with ck keep null, so a missing related record no longer shifts the rows
 				Fnd_IO_InputFormMethod  // The inherited buttons are placed before the first draw, so they no longer flash at the top left
 				Fnd_IO_InputFormResize  // Optional $inFormSize_b: place against the form's own size
 				//Form Fnd_IO_InputForm  // The cog picture is hidden in the form itself

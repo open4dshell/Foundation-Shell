@@ -76,12 +76,12 @@ If ((OBJECT Get type(*; $listBoxName_t)#Object type unknown) && ($state_o#Null))
 			If ($visibleColumns_ab{$column_i} && ($state_o.cells[$name_t]#Null))
 				$isPicture_b:=False
 				For each ($definition_o; Fnd.out.lbox.columns)
-					If ((Fnd_Out_ColumnObjectName($definition_o.fo_field)+"_Col")=$name_t)
+					If ((Fnd_Grid_ColumnObjectName($definition_o.fo_field)+"_Col")=$name_t)
 						$isPicture_b:=(Num($definition_o.fo_type)=Is picture)
 					End if 
 				End for each 
 				If (Not($isPicture_b))
-					$width_i:=Fnd_Out_FitColumnsWidth(Num($state_o.cells[$name_t]); Num($state_o.headers[$name_t]); $cap_i)
+					$width_i:=Fnd_Grid_FitColumnsWidth(Num($state_o.cells[$name_t]); Num($state_o.headers[$name_t]); $cap_i)
 					LISTBOX SET COLUMN WIDTH(*; $name_t; $width_i)
 					Form.columnWidths[$name_t]:=$width_i  // Its own width, saved with the list as a dragged one is
 				End if 

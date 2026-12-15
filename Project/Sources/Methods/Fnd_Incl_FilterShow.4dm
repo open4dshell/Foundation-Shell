@@ -33,7 +33,7 @@ $state_o:=Fnd_Incl_List($list_t)
 
 If ($state_o#Null)
 	For each ($candidate_o; $state_o.columns)
-		If (Fnd_Incl_ColumnName($list_t; $candidate_o.fo_field)=$columnName_t)
+		If (Fnd_Grid_ColumnName($list_t; $candidate_o.fo_field)=$columnName_t)
 			$column_o:=$candidate_o
 		End if
 	End for each

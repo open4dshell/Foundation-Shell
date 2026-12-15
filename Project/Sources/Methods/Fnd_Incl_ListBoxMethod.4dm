@@ -52,7 +52,7 @@ If ($state_o#Null)
 			//   arrow carry to the next record. A first click on a column sorts it ascending,
 			//   the next on the same column reverses it.
 			For each ($column_o; $state_o.columns)
-				If (Fnd_Incl_ColumnName($list_t; $column_o.fo_field)=$event_o.columnName)
+				If (Fnd_Grid_ColumnName($list_t; $column_o.fo_field)=$event_o.columnName)
 					$clicked_o:=$column_o
 				End if
 			End for each
@@ -72,7 +72,7 @@ If ($state_o#Null)
 		: ($event_o.code=On Before Data Entry)
 			// The value before typing, for onCellChange and to put back if it refuses
 			For each ($column_o; $state_o.columns)
-				If (Fnd_Incl_ColumnName($list_t; $column_o.fo_field)=$event_o.columnName)
+				If (Fnd_Grid_ColumnName($list_t; $column_o.fo_field)=$event_o.columnName)
 					$clicked_o:=$column_o
 				End if
 			End for each

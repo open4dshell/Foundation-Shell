@@ -989,6 +989,43 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_Gen_FieldIsVisible; $0)
 	
 	
+	//MARK: Fnd_Grid
+	
+	C_LONGINT(Fnd_Grid_ColumnDef; $1)
+	C_VARIANT(Fnd_Grid_ColumnDef; $2)
+	C_OBJECT(Fnd_Grid_ColumnDef; $0; $3)
+	
+	C_TEXT(Fnd_Grid_ColumnName; $0; $1; $2; $3)
+	
+	C_LONGINT(Fnd_Grid_ColumnDefaults; $1)
+	C_TEXT(Fnd_Grid_ColumnDefaults; $2)
+	C_OBJECT(Fnd_Grid_ColumnDefaults; $0)
+	
+	C_OBJECT(Fnd_Grid_InsertColumn; $1)
+	C_LONGINT(Fnd_Grid_InsertColumn; $2)
+	C_TEXT(Fnd_Grid_InsertColumn; $3)
+	
+	C_TEXT(Fnd_Grid_ColumnObjectName; $0; $1)
+	
+	C_POINTER(Fnd_Grid_FieldPointer; $0)
+	C_OBJECT(Fnd_Grid_FieldPointer; $1)
+	C_TEXT(Fnd_Grid_FieldPointer; $2)
+	
+	C_TEXT(Fnd_Grid_FormulaType; $1)
+	C_OBJECT(Fnd_Grid_FormulaType; $2)
+	C_LONGINT(Fnd_Grid_FormulaType; $0)
+	
+	C_LONGINT(Fnd_Grid_FitColumnsWidth; $0; $1; $2; $3)
+	
+	C_VARIANT(Fnd_Grid_FieldType; $1)
+	C_LONGINT(Fnd_Grid_FieldType; $0; $2)
+	
+	C_TEXT(Fnd_Grid_FieldName; $0; $1)
+	C_LONGINT(Fnd_Grid_FieldName; $2)
+	
+	C_LONGINT(Fnd_Grid_PrimaryKey; $0; $1)
+	
+	
 	//MARK: Fnd_IO2
 	C_BOOLEAN(Fnd_IO_AddMultipleRecords; $0; $1)
 	
@@ -1090,11 +1127,7 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Incl_CellChanged; $1; $3)
 	C_LONGINT(Fnd_Incl_CellChanged; $2)
 	
-	C_LONGINT(Fnd_Incl_ColumnDef; $1)
-	C_VARIANT(Fnd_Incl_ColumnDef; $2)
-	C_OBJECT(Fnd_Incl_ColumnDef; $0; $3)
 	
-	C_TEXT(Fnd_Incl_ColumnName; $0; $1; $2; $3)
 	
 	C_TEXT(Fnd_Incl_Info; $0; $1)
 	
@@ -1348,9 +1381,6 @@ If (False)  // So we never run this as code.
 	C_VARIANT(Fnd_Out_AddSearchField; $1)
 	C_TEXT(Fnd_Out_AddSearchField; $2; $3)
 	C_TEXT(Fnd_Out_SearchHint; $1; $2)
-	C_POINTER(Fnd_Out_SearchFieldPointer; $0)
-	C_OBJECT(Fnd_Out_SearchFieldPointer; $1)
-	C_TEXT(Fnd_Out_SearchFieldPointer; $2)
 	C_TEXT(Fnd_Out_SearchRun; $1)
 	C_OBJECT(Fnd_Out_SearchQuery; $0; $1)
 	C_TEXT(Fnd_Out_SearchQuery; $2)
@@ -1377,11 +1407,7 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Out_ColumnFont; $0)
 	C_OBJECT(Fnd_Out_ColumnFont; $1)
 	
-	C_LONGINT(Fnd_Out_ColumnDefaults; $1)
-	C_TEXT(Fnd_Out_ColumnDefaults; $2)
-	C_OBJECT(Fnd_Out_ColumnDefaults; $0)
 	
-	C_TEXT(Fnd_Out_ColumnObjectName; $0; $1)
 	
 	C_LONGINT(Fnd_Out_ColumnVAlign; $0)
 	C_OBJECT(Fnd_Out_ColumnVAlign; $1)
@@ -1407,9 +1433,6 @@ If (False)  // So we never run this as code.
 	
 	C_LONGINT(Fnd_Out_getPrimaryKey; $1; $0)
 	
-	C_OBJECT(Fnd_Out_InsertColumn; $1)
-	C_LONGINT(Fnd_Out_InsertColumn; $2)
-	C_TEXT(Fnd_Out_InsertColumn; $3)
 	
 	C_COLLECTION(Fnd_Out_RestoreVisibleColumns; $1)
 	
@@ -1468,7 +1491,6 @@ If (False)  // So we never run this as code.
 	C_COLLECTION(Fnd_Out_ColumnReplayFit; $0; $1)
 	C_LONGINT(Fnd_Out_FitColumns; $1)
 	C_OBJECT(Fnd_Out_FitColumnsStep; $1)
-	C_LONGINT(Fnd_Out_FitColumnsWidth; $0; $1; $2; $3)
 	C_OBJECT(Fnd_Out_ColumnReplayFit; $2)
 	C_LONGINT(Fnd_Out_ColumnReplayFit; $3)
 	
@@ -1508,9 +1530,6 @@ If (False)  // So we never run this as code.
 	C_TEXT(Fnd_Out_FormulaToOrda; $1)
 	C_LONGINT(Fnd_Out_FormulaToOrda; $2)
 	C_OBJECT(Fnd_Out_FormulaToOrda; $0)
-	C_TEXT(Fnd_Out_FormulaType; $1)
-	C_OBJECT(Fnd_Out_FormulaType; $2)
-	C_LONGINT(Fnd_Out_FormulaType; $0)
 	
 	C_TEXT(Fnd_Out_OfferField; $1)
 	

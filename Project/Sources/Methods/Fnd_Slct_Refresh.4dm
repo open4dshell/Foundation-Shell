@@ -48,7 +48,7 @@ If ($current_e#Null)
 End if
 
 For each ($column_o; Form.columns)
-	$header_t:=Fnd_Incl_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")
+	$header_t:=Fnd_Grid_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")
 	$header_t:=Substring($header_t; 1; Length($header_t)-Length("_Col"))+"_Hdr"
 	If (OBJECT Get type(*; $header_t)#Object type unknown)
 		OBJECT SET VALUE($header_t; Choose($column_o.fo_field#$sortField_t; 0; Choose($descending_b; 2; 1)))

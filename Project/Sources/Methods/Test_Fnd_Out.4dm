@@ -201,12 +201,12 @@ Fnd_Test_Assert($lastColumn_o.fo_field="Formula: This.count"; "the object form s
 Fnd_Test_Assert($lastColumn_o.fo_type=Is text; "the object form should honour an explicit fo_type rather than deriving one")
 Fnd_Test_Assert($lastColumn_o.fo_maxWidth=250; "fo_maxWidth supplied via the object form should be honoured but gave "+String($lastColumn_o.fo_maxWidth))
 
-//MARK:- Fnd_Out_ColumnObjectName
+//MARK:- Fnd_Grid_ColumnObjectName
 
-$result_t:=Fnd_Out_ColumnObjectName("contact.reversedFullName()")
+$result_t:=Fnd_Grid_ColumnObjectName("contact.reversedFullName()")
 Fnd_Test_Assert($result_t="contact_reversedFullName()"; "every \".\" should become \"_\" but gave \""+$result_t+"\"")
 
-$result_t:=Fnd_Out_ColumnObjectName("Name")
+$result_t:=Fnd_Grid_ColumnObjectName("Name")
 Fnd_Test_Assert($result_t="Name"; "a plain name with no dots should come back unchanged but gave \""+$result_t+"\"")
 
 //MARK:- Fnd_Out_fieldType
@@ -402,7 +402,7 @@ Fnd_Test_Assert($candidates_c.query("group = :1"; "~custom~").length=0; "with no
 //MARK:- View Options: Fnd_Out_ApplyViewOptions
 
 // Headless: no Form, no live listbox - the host-only application of the
-//   result (OBJECT SET VISIBLE / Fnd_Out_InsertColumn) is Fnd_Out_ViewOptionsToListBox,
+//   result (OBJECT SET VISIBLE / Fnd_Grid_InsertColumn) is Fnd_Out_ViewOptionsToListBox,
 //   covered in FPS.
 Fnd.out.lbox:=New object("columns"; New collection)
 $candidates_c:=Fnd_Out_CandidateColumns(Fnd.out.currentTable)
@@ -1002,11 +1002,11 @@ Fnd_Test_Assert($fitted_c[1].width=3000; "a hidden column should keep its saved 
 Fnd_Test_Assert(Fnd_Out_ColumnReplayFit(Null; $fitWidths_o; 400).length=0; "no plan should give an empty plan")
 
 // Fit Column Widths: room for the widest cell, never narrower than the title, within the cap
-Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(100; 40; 500)=108; "a 100 px cell should give 108 but gives "+String(Fnd_Out_FitColumnsWidth(100; 40; 500)))
-Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(20; 60; 500)=76; "a 60 px title should give 76 but gives "+String(Fnd_Out_FitColumnsWidth(20; 60; 500)))
-Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(2000; 60; 500)=500; "a long cell should stop at the 500 px cap but gives "+String(Fnd_Out_FitColumnsWidth(2000; 60; 500)))
-Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(0; 0; 500)=24; "an empty column should get 24 but gets "+String(Fnd_Out_FitColumnsWidth(0; 0; 500)))
-Fnd_Test_Assert(Fnd_Out_FitColumnsWidth(2000; 60; 0)=2008; "no cap should leave 2008 but gives "+String(Fnd_Out_FitColumnsWidth(2000; 60; 0)))
+Fnd_Test_Assert(Fnd_Grid_FitColumnsWidth(100; 40; 500)=108; "a 100 px cell should give 108 but gives "+String(Fnd_Grid_FitColumnsWidth(100; 40; 500)))
+Fnd_Test_Assert(Fnd_Grid_FitColumnsWidth(20; 60; 500)=76; "a 60 px title should give 76 but gives "+String(Fnd_Grid_FitColumnsWidth(20; 60; 500)))
+Fnd_Test_Assert(Fnd_Grid_FitColumnsWidth(2000; 60; 500)=500; "a long cell should stop at the 500 px cap but gives "+String(Fnd_Grid_FitColumnsWidth(2000; 60; 500)))
+Fnd_Test_Assert(Fnd_Grid_FitColumnsWidth(0; 0; 500)=24; "an empty column should get 24 but gets "+String(Fnd_Grid_FitColumnsWidth(0; 0; 500)))
+Fnd_Test_Assert(Fnd_Grid_FitColumnsWidth(2000; 60; 0)=2008; "no cap should leave 2008 but gives "+String(Fnd_Grid_FitColumnsWidth(2000; 60; 0)))
 
 Fnd_Out_PrefWrite(Table(->[Fnd_Pref]); $savedDefinition_o)
 
@@ -1394,11 +1394,11 @@ For each ($searchText_t; New collection(""; "."; "NoSuchField"; "Name.Value"; "N
 	Fnd_Test_Assert($searchFirst_i=-1; "the path \""+$searchText_t+"\" does not resolve and should give -1 but gave "+String($searchFirst_i))
 End for each
 
-//MARK:- Search box: Fnd_Out_SearchFieldPointer (FND-81)
-$searchPointer_ptr:=Fnd_Out_SearchFieldPointer($searchDataClass_o; "Name")
+//MARK:- Search box: Fnd_Grid_FieldPointer (FND-81)
+$searchPointer_ptr:=Fnd_Grid_FieldPointer($searchDataClass_o; "Name")
 Fnd_Test_Assert($searchPointer_ptr=(->[Fnd_Pref]Name); "the path Name should give a pointer to [Fnd_Pref]Name but the pointer is "+Choose(Is nil pointer($searchPointer_ptr); "nil"; "another field"))
 For each ($searchText_t; New collection(""; "NoSuchField"; "Name.Value"; "NoSuch.Name"))
-	$searchPointer_ptr:=Fnd_Out_SearchFieldPointer($searchDataClass_o; $searchText_t)
+	$searchPointer_ptr:=Fnd_Grid_FieldPointer($searchDataClass_o; $searchText_t)
 	Fnd_Test_Assert(Is nil pointer($searchPointer_ptr); "the path \""+$searchText_t+"\" does not resolve to a field and should give a nil pointer but gave "+Choose(Is nil pointer($searchPointer_ptr); "nil"; "a pointer"))
 End for each
 

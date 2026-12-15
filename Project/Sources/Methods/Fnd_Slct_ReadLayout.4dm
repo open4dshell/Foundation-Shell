@@ -34,7 +34,7 @@ $ordered_c:=New collection
 
 For ($i; 1; Size of array($columnNames_at))
 	For each ($column_o; Form.columns)
-		If (Fnd_Incl_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")=$columnNames_at{$i})
+		If (Fnd_Grid_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")=$columnNames_at{$i})
 			If ($columnNames_at{$i}=$resized_t)  // Not the others: the last may be stretched
 				$column_o.fo_width:=LISTBOX Get column width(*; $resized_t)
 			End if

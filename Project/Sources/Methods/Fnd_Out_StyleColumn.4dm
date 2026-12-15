@@ -6,7 +6,7 @@
 //   cells' vertical, Fnd_Out_ColumnVAlign), font (Fnd_Out_ColumnFont, cells
 //   only), font style and
 //   display format onto its live listbox column. The column must already be
-//   on "Fnd_Out_ListBox" (Fnd_Out_InsertColumn); runs in the list's own form
+//   on "Fnd_Out_ListBox" (Fnd_Grid_InsertColumn); runs in the list's own form
 //   context.
 // Given a list name, the column is that Fnd_Incl list's: the output list's
 //   settings are not used, so the cells are centred vertically unless the
@@ -32,9 +32,9 @@ var $included_b : Boolean
 
 $included_b:=(Count parameters>=2)
 
-$baseLabel_t:=Fnd_Out_ColumnObjectName($inColumnDefinition_o.fo_field)
+$baseLabel_t:=Fnd_Grid_ColumnObjectName($inColumnDefinition_o.fo_field)
 If ($included_b)
-	$baseLabel_t:=$listName_t+"_"+$baseLabel_t  // As Fnd_Out_InsertColumn names it
+	$baseLabel_t:=$listName_t+"_"+$baseLabel_t  // As Fnd_Grid_InsertColumn names it
 End if
 $columnLabel_t:=$baseLabel_t+"_Col"
 

@@ -64,7 +64,7 @@ Else
 		// On Resize can come before On Load has built the columns of a fresh listbox
 		If (($state_o.columns.length>0) && (LISTBOX Get number of columns(*; "List")=$state_o.columns.length))
 			For each ($column_o; $state_o.columns)  // In the order shown: see Fnd_Incl_ReadLayout
-				LISTBOX SET COLUMN WIDTH(*; Fnd_Incl_ColumnName($list_t; $column_o.fo_field); $column_o.fo_width)
+				LISTBOX SET COLUMN WIDTH(*; Fnd_Grid_ColumnName($list_t; $column_o.fo_field); $column_o.fo_width)
 				$total_i:=$total_i+$column_o.fo_width
 			End for each
 
@@ -74,7 +74,7 @@ Else
 
 			If ($gap_i>0)
 				$column_o:=$state_o.columns[$state_o.columns.length-1]
-				LISTBOX SET COLUMN WIDTH(*; Fnd_Incl_ColumnName($list_t; $column_o.fo_field); $column_o.fo_width+$gap_i)
+				LISTBOX SET COLUMN WIDTH(*; Fnd_Grid_ColumnName($list_t; $column_o.fo_field); $column_o.fo_width+$gap_i)
 			End if
 		End if
 	End if

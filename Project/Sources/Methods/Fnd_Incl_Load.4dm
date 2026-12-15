@@ -98,7 +98,7 @@ End if
 
 // The sort arrow, on the sorted column's header only
 For each ($column_o; $state_o.columns)
-	$header_t:=Fnd_Incl_ColumnName($list_t; $column_o.fo_field)
+	$header_t:=Fnd_Grid_ColumnName($list_t; $column_o.fo_field)
 	$header_t:=Substring($header_t; 1; Length($header_t)-Length("_Col"))+"_Hdr"
 	If (OBJECT Get type(*; $header_t)#Object type unknown)
 		OBJECT SET VALUE($header_t; Choose($column_o.fo_field#$sortField_t; 0; Choose($descending_b; 2; 1)))

@@ -64,7 +64,7 @@ Else
 			Else
 				For each ($column_o; $state_o.columns)
 					If (Bool($column_o.fo_enterable) && ($column_t=""))
-						$column_t:=Fnd_Incl_ColumnName($list_t; $column_o.fo_field)
+						$column_t:=Fnd_Grid_ColumnName($list_t; $column_o.fo_field)
 					End if
 				End for each
 				$enterable_b:=($column_t#"")

@@ -58,7 +58,7 @@ $textNames_c:=New collection
 If ((Fnd.out.lbox#Null) && (Fnd.out.lbox.columns#Null))
 	For each ($definition_o; Fnd.out.lbox.columns)
 		If ((Num($definition_o.fo_type)=Is text) || (Num($definition_o.fo_type)=Is alpha field))
-			$textNames_c.push(Fnd_Out_ColumnObjectName($definition_o.fo_field)+"_Col")
+			$textNames_c.push(Fnd_Grid_ColumnObjectName($definition_o.fo_field)+"_Col")
 		End if
 	End for each
 End if

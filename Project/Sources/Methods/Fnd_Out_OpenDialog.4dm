@@ -28,7 +28,7 @@ If (Fnd.out.currentTable=0)
 End if 
 
 If (Fnd.out.recordIDField=0)
-	Fnd.out.recordIDField:=Fnd_Out_getPrimaryKey(Fnd.out.currentTable)
+	Fnd.out.recordIDField:=Fnd_Grid_PrimaryKey(Fnd.out.currentTable)
 End if 
 
 Fnd_Out_ApplyDefaults(Fnd.out.currentTable)  // The programmed defaults and the table's developer-file appearance, over the form's own
