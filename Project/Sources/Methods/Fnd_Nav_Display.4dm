@@ -90,5 +90,5 @@ If (Fnd_Gen_LaunchAsNewProcess("Fnd_Nav_Display"; Storage.Fnd.Nav.ProcessName))
 	// Clear the buttons so we start fresh the next time the palette is displayed.
 	Use (Storage.Fnd.Nav)
 		Storage.Fnd.Nav.buttons.clear()
-	End use
-End if
+	End use 
+End if 
