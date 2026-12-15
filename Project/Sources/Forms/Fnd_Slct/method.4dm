@@ -12,6 +12,9 @@ Case of
 		Fnd_Slct_OnLoad
 
 	: (Form event code=On Resize)
+		If (Bool(Form.fitted))  // Not the resizing that can come as the window opens
+			Form.userResized:=True
+		End if
 		Fnd_Slct_FillLastColumn
 
 	: (Form event code=On Timer)  // A pause in typing ends the type-ahead: see Fnd_Slct_TypeAhead

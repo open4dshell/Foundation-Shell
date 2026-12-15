@@ -4,7 +4,8 @@
 
 // Forgets what the host declared for the next Select dialog: the table, the columns,
 //   the opening sort, the search fields and hint, and the two lines of text. The icon,
-//   the window's rectangle and HideControls are left alone. With $definitionOnly_b the
+//   the window rectangle the host set (Fnd_Slct_WindowGeometry) and HideControls are left
+//   alone. With $definitionOnly_b the
 //   text is kept.
 
 // Access: Private

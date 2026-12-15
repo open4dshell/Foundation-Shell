@@ -16,7 +16,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-12-14
-// Wayne Stewart (Claude), 2026-12-15 - Table, AddField, Sort, FormText, AddSearchField, SearchHint, Reset and Fnd_Gen_TablePointer
+// Wayne Stewart (Claude), 2026-12-15 - WindowSize and the closing rectangle; Table, AddField, Sort, FormText, AddSearchField, SearchHint, Reset and Fnd_Gen_TablePointer
 // ----------------------------------------------------
 
 #DECLARE()
@@ -24,7 +24,7 @@
 var $class_t; $name_t; $saved_t; $primaryKey_t; $icon_t; $dateClass_t; $dateName_t; $textName_t; $relFrom_t; $relTo_t; $relName_t; $targetKey_t : Text
 var $i; $lastTable_i; $tableNum_i; $count_i; $recordNumber_i; $type_i; $fieldNum_i; $otherNum_i; $relations_i; $otherField_i : Integer
 var $table_ptr; $field_ptr; $other_ptr; $result_ptr; $textField_ptr : Pointer
-var $geometry_o; $copy_o; $entity_e; $records_es; $attribute_o; $column_o; $resolved_o : Object
+var $geometry_o; $copy_o; $size_o; $entity_e; $records_es; $attribute_o; $column_o; $resolved_o : Object
 var $fields_c; $columns_c : Collection
 var $hidden_b; $showable_b : Boolean
 
@@ -81,8 +81,66 @@ $copy_o.windowRight:=1
 Fnd_Test_Assert(Fnd_Slct_WindowGeometry.windowRight=810; "changing the returned copy should not change the setting")
 $geometry_o.windowRight:=2
 Fnd_Test_Assert(Fnd_Slct_WindowGeometry.windowRight=810; "changing the object passed in should not change the setting")
+Fnd_Test_Assert(Fnd.Slct.geometry.windowRight=810; "the rectangle set should be the host's request")
+Fnd.Slct.lastGeometry:=New object("windowLeft"; 0; "windowTop"; 0; "windowRight"; 640; "windowBottom"; 400)  // As Fnd_Slct_Dialog saves it on closing
+Fnd_Test_Assert(Fnd_Slct_WindowGeometry.windowRight=640; "with no parameter the closing rectangle should come back")
+Fnd_Test_Assert(Fnd.Slct.geometry.windowRight=810; "the closing rectangle should not change the host's request")
+$copy_o:=Fnd_Slct_WindowGeometry($geometry_o)
+Fnd_Test_Assert((Fnd.Slct.lastGeometry=Null) && (Fnd_Slct_WindowGeometry.windowRight=2); "setting a rectangle should replace the closing one")
 Fnd_Slct_WindowGeometry(Null)
-Fnd_Test_Assert(Fnd_Slct_WindowGeometry=Null; "Null should forget the rectangle")
+Fnd_Test_Assert((Fnd_Slct_WindowGeometry=Null) && (Fnd.Slct.geometry=Null); "Null should forget the rectangle")
+
+//MARK:- Fnd_Slct_WindowSize
+
+// On a screen 1600 wide and 1000 tall: at most 1440 wide and 666 tall
+$size_o:=Fnd_Slct_WindowSize(700; 12; 1600; 1000)
+Fnd_Test_Assert(($size_o.width=760) && ($size_o.height=414); "700 wide and 12 rows should be 760 by 414 but is "+String($size_o.width)+" by "+String($size_o.height))
+$size_o:=Fnd_Slct_WindowSize(700; 3; 1600; 1000)
+Fnd_Test_Assert($size_o.height=414; "a few records should still have twelve rows, 414 high, but is "+String($size_o.height))
+$size_o:=Fnd_Slct_WindowSize(700; 0; 1600; 1000)
+Fnd_Test_Assert($size_o.height=414; "no records should have twelve rows, 414 high, but is "+String($size_o.height))
+$size_o:=Fnd_Slct_WindowSize(700; 11; 1600; 1000)
+Fnd_Test_Assert($size_o.height=414; "eleven records should be 414 high but is "+String($size_o.height))
+$size_o:=Fnd_Slct_WindowSize(700; 13; 1600; 1000)
+Fnd_Test_Assert($size_o.height=434; "thirteen records should be 434 high but is "+String($size_o.height))
+$size_o:=Fnd_Slct_WindowSize(700; 5000; 1600; 1000)
+Fnd_Test_Assert($size_o.height=666; "many records should stop at two-thirds of the screen, 666, but is "+String($size_o.height))
+$size_o:=Fnd_Slct_WindowSize(200; 12; 1600; 1000)
+Fnd_Test_Assert($size_o.width=440; "narrow columns should be 440 wide but is "+String($size_o.width))
+$size_o:=Fnd_Slct_WindowSize(380; 12; 1600; 1000)
+Fnd_Test_Assert($size_o.width=440; "columns of 380 plus the margins should be exactly 440 but is "+String($size_o.width))
+$size_o:=Fnd_Slct_WindowSize(3000; 12; 1600; 1000)
+Fnd_Test_Assert($size_o.width=1440; "very wide columns should stop at nine-tenths of the screen, 1440, but is "+String($size_o.width))
+$size_o:=Fnd_Slct_WindowSize(700; 12; 500; 400)
+Fnd_Test_Assert(($size_o.width=450) && ($size_o.height=266); "a tiny screen's limits should win: 450 by 266 but is "+String($size_o.width)+" by "+String($size_o.height))
+$size_o:=Fnd_Slct_WindowSize(700; 6; 1600; 1000; 64)
+Fnd_Test_Assert($size_o.height=558; "six rows 64 high should be 558 high but is "+String($size_o.height))
+$size_o:=Fnd_Slct_WindowSize(700; 2; 1600; 1000; 64)
+Fnd_Test_Assert($size_o.height=414; "two rows 64 high should still be 414 high but is "+String($size_o.height))
+
+//MARK:- Fnd_Slct_WidthToKeep
+
+$copy_o:=Fnd_Slct_WidthToKeep(Null; 700; 700; 690; False)
+Fnd_Test_Assert($copy_o=Null; "a window that fits should leave nothing to remember")
+$copy_o:=Fnd_Slct_WidthToKeep(Null; 700; 700; 820; False)
+Fnd_Test_Assert((Num($copy_o.width)=820) && Not(Bool($copy_o.byUser)); "columns that do not fit should widen the window to 820")
+$copy_o:=Fnd_Slct_WidthToKeep(Null; 700; 700; 595; False)
+Fnd_Test_Assert($copy_o=Null; "exactly 15% spare should not shrink the window")
+$copy_o:=Fnd_Slct_WidthToKeep(Null; 700; 700; 594; False)
+Fnd_Test_Assert(Num($copy_o.width)=594; "more than 15% spare should shrink the window to 594")
+$copy_o:=Fnd_Slct_WidthToKeep(New object("width"; 900; "byUser"; False); 800; 800; 850; False)
+Fnd_Test_Assert($copy_o=Null; "a width limited by the screen should not replace the one remembered")
+$copy_o:=Fnd_Slct_WidthToKeep(New object("width"; 900; "byUser"; False); 900; 640; 900; True)
+Fnd_Test_Assert((Num($copy_o.width)=640) && Bool($copy_o.byUser); "the width the user chose should be kept")
+$copy_o:=Fnd_Slct_WidthToKeep(New object("width"; 640; "byUser"; True); 640; 640; 900; False)
+Fnd_Test_Assert($copy_o=Null; "the user's width should stay although the columns do not fit")
+$copy_o:=Fnd_Slct_WidthToKeep(Null; 700; 700; 690; True)
+Fnd_Test_Assert($copy_o=Null; "changing only the height should not remember a width")
+$copy_o:=Fnd_Slct_WidthToKeep(New object("width"; 930; "byUser"; True); 930; 930; 440; False; True)
+Fnd_Test_Assert((Num($copy_o.width)=440) && Not(Bool($copy_o.byUser)); "fitting the columns should hand the user's width back to the automatic 440")
+$copy_o:=Fnd_Slct_WidthToKeep(New object("width"; 930; "byUser"; True); 930; 700; 440; True; True)
+Fnd_Test_Assert((Num($copy_o.width)=700) && Bool($copy_o.byUser); "resizing the window after fitting the columns should keep the user's 700")
+$copy_o:=Null
 
 //MARK:- A table to work with
 
@@ -385,7 +443,7 @@ If ($tableNum_i>0)
 	Fnd_Slct_Reset
 	Fnd_Test_Assert((Fnd.Slct.text1="") && (Fnd.Slct.text2=""); "the text should be forgotten")
 	Fnd_Test_Assert(Fnd_Slct_Icon="Fnd_Dlg_OSX_WarnIcon"; "the icon should persist")
-	Fnd_Test_Assert((Fnd_Slct_WindowGeometry#Null) && (Fnd_Slct_WindowGeometry.windowRight=3); "the window's rectangle should persist")
+	Fnd_Test_Assert((Fnd_Slct_WindowGeometry#Null) && (Fnd_Slct_WindowGeometry.windowRight=3); "the window rectangle the host set should persist")
 	Fnd_Slct_Icon("")
 	Fnd_Slct_WindowGeometry(Null)
 

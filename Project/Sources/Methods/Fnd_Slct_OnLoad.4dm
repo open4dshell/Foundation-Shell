@@ -13,7 +13,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-12-14
-// Wayne Stewart (Claude), 2026-12-15 - Columns, search fields, hint and opening sort from the Fnd_Slct_Table definition
+// Wayne Stewart (Claude), 2026-12-15 - Columns, search fields, hint and opening sort from the Fnd_Slct_Table definition; Find moves left when there is no New; taller rows for pictures
 // ----------------------------------------------------
 
 var $text1_t; $text2_t; $selectName_t; $currentName_t; $hint_t; $searchName_t; $sortBy_t : Text
@@ -52,6 +52,9 @@ OBJECT SET TITLE(*; "Fnd_Slct_NewButton_i"; Fnd_Gen_GetString("Fnd_Slct"; "New")
 OBJECT SET VISIBLE(*; "Fnd_Slct_NewButton_i"; Bool(Form.allowNew))
 OBJECT SET TITLE(*; "Fnd_Slct_FindButton_i"; Fnd_Gen_GetString("Fnd_Slct"; "Find"))
 OBJECT SET VISIBLE(*; "Fnd_Slct_FindButton_i"; Bool(Form.allowSearch))
+If (Not(Bool(Form.allowNew)))
+	OBJECT MOVE(*; "Fnd_Slct_FindButton_i"; -92; 0)  // Into the hidden New button's place
+End if
 OBJECT SET VISIBLE(*; "@_"+Choose(Is macOS; "win"; "mac"); False)  // The box drawn for the other platform
 
 $hint_t:=Fnd.Slct.searchHint
@@ -69,6 +72,10 @@ Form.search:=""
 Form.searchText:=""
 Form.searchFields:=New collection  // The text columns, which the search box looks in
 Form.typeAhead:=""
+
+If (Num(Form.rowHeight)>0)  // Set by Fnd_Slct_Dialog for a list with a picture column
+	LISTBOX SET ROWS HEIGHT(*; "Fnd_Slct_List"; Num(Form.rowHeight); lk pixels)
+End if
 
 // The columns, from the fields chosen for the table
 LISTBOX SET PROPERTY(*; "Fnd_Slct_List"; lk resizing mode; lk manual)
@@ -106,4 +113,3 @@ End if
 
 Fnd_Slct_FillLastColumn
 Fnd_Slct_UpdateButtons
-GOTO OBJECT(*; "Fnd_Slct_List")  // So typing goes to the type-ahead

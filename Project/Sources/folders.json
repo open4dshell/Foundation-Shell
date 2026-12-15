@@ -1212,7 +1212,9 @@
 			"Fnd_Slct_Record",
 			"Fnd_Slct_RecordNumber",
 			"Fnd_Slct_Refresh",
+			"Fnd_Slct_ResizeAndShow",
 			"Fnd_Slct_ResolveField",
+			"Fnd_Slct_Reveal",
 			"Fnd_Slct_Reset",
 			"Fnd_Slct_SetFields",
 			"Fnd_Slct_SetFormText",
@@ -1230,7 +1232,9 @@
 			"Fnd_Slct_TypeAhead",
 			"Fnd_Slct_Update",
 			"Fnd_Slct_UpdateButtons",
-			"Fnd_Slct_WindowGeometry"
+			"Fnd_Slct_WidthToKeep",
+			"Fnd_Slct_WindowGeometry",
+			"Fnd_Slct_WindowSize"
 		],
 		"forms": [
 			"Fnd_Slct"

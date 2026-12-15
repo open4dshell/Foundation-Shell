@@ -1962,6 +1962,13 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_Slct_HideControls; $0; $1)
 	
 	C_OBJECT(Fnd_Slct_WindowGeometry; $0; $1)
+
+	C_LONGINT(Fnd_Slct_WindowSize; $1; $2; $3; $4; $5)
+	C_OBJECT(Fnd_Slct_WindowSize; $0)
+	
+	C_OBJECT(Fnd_Slct_WidthToKeep; $0; $1)
+	C_LONGINT(Fnd_Slct_WidthToKeep; $2; $3; $4)
+	C_BOOLEAN(Fnd_Slct_WidthToKeep; $5; $6)
 	
 	C_POINTER(Fnd_Slct_SetFields; $1)
 	C_VARIANT(Fnd_Slct_SetFields; ${2})

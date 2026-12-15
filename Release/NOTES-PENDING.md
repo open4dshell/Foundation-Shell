@@ -149,9 +149,22 @@ used the old Select component renames its calls from `SLCT_*` to `Fnd_Slct_*`**;
 `SLCT_*` names in Foundation.
 `allowSearch` shows a Find button, which opens Foundation's Find dialog (or your
 `Fnd_Hook_Shell_Find`) for the table. `Fnd_Slct_HideControls` is kept but does nothing.
+The Select window opens sized to its contents: the width of its columns and the number of
+records, from 440 pixels (and no more than nine-tenths of the screen) wide, and from twelve rows
+(and no more than two-thirds of the screen) tall. A list with a picture column has rows 64 pixels
+high. With no New button, Find sits at the left edge. The columns are
+fitted to their contents before the list appears. The width is then remembered for each chooser
+(table and columns) in a local preference: the user's own if they resize the window, or else
+what the columns needed, which shrinks only if more than 15% was spare.
+Column widths are remembered too, once the user drags a column; Cmd-Option-R fits the columns
+again, remembers those widths instead, and returns the window to its automatic width.
+`Fnd_Slct_WindowGeometry(rectangle)` makes every
+window that size instead; with no parameter it returns the rectangle the last window had when it
+closed, which no longer sizes the next one.
 **For users:** in the list for choosing a related record (a contact for an invoice, say),
-typing jumps to the first match in the sorted column, the search box at the top right
-narrows the list to rows with the text in any column, clicking a header sorts, and
+the search box at the top right is ready as the window opens, so typing narrows the list
+straight away to rows with the text in any column. Once the list has been clicked, typing
+jumps to the first match in the sorted column instead. Clicking a header sorts, and
 Command-Option-R [Ctrl-Alt-R] fits the columns to their contents, as in a list window.
 
 ### One way to define columns: `Fnd_xxx_Table` then `Fnd_xxx_AddField` (6.1, #1)

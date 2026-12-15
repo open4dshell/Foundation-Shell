@@ -60,6 +60,15 @@ Case of
 				//MARK: 15 December
 
 			: ($ModDate_d=!2026-12-15!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				// Form: Fnd_Slct  // The list opens hidden; the off-form type-ahead buttons, which held the window at 688 or wider, now fit in 440; buttons 80 wide; search box lifted to the heading's baseline and 24 narrower; On Resize notes a user's resizing
+				Fnd_Slct_WidthToKeep  // New: the width to remember for a Select dialog: the user's, or what its columns needed; fitting the columns hands it back to automatic
+				Fnd_Slct_Reveal  // New: shows the Select list once its columns have their opening widths
+				Fnd_Slct_ReadLayout  // A column width the user sets is remembered for that chooser
+				Fnd_Slct_ResizeAndShow  // New: restores or fits the Select columns before the list is revealed
+				Fnd_Slct_FitColumnsStep  // Reveals the list after the first fit; a column stops at 250 pixels
+				Fnd_Slct_WindowSize  // New: the Select window's size from its columns' width and its record count, clamped to the screen
+				Fnd_Slct_Dialog  // Sized from its columns and records, not from the last window; the closing rectangle goes to lastGeometry; remembers the window and column widths for each chooser; rows 64 high for a picture column
+				Fnd_Slct_WindowGeometry  // A rectangle set is the size of every Select window; with no parameter returns the last closing rectangle
 				Fnd_Out_Table  // New: declares the table a list's columns are for, as Fnd_Slct_Table does; raises a bug alert if it is not the list's table; adds and clears no column
 				Fnd_Incl_Table  // New: chooses the included list the following Fnd_Incl_AddField calls go to, and checks the table is the list's
 				Fnd_Incl_AddField  // New: Fnd_Incl_AddColumn for the list chosen with Fnd_Incl_Table; a field of another table is reached through its one to-one relation
@@ -95,7 +104,7 @@ Case of
 				Fnd_Slct_SetFormText  // Now a wrapper for Fnd_Slct_FormText
 				Fnd_Slct_Record  // The declared columns, sort, search and text are forgotten when the dialog closes
 				Fnd_Slct_Fields  // Returns {field; given} column definitions from the pending Fnd_Slct_Table definition
-				Fnd_Slct_OnLoad  // Search fields, hint, help tip and opening sort from the pending definition
+				Fnd_Slct_OnLoad  // Search fields, hint, help tip and opening sort from the pending definition; Find takes the place of a hidden New; taller rows for pictures
 				//Fnd_Incl_ColumnDef  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnDef
 				//Fnd_Incl_ColumnName  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnName
 				//Fnd_Out_ColumnDefaults  // Retired, emptied, _DeleteMe:=True: now Fnd_Grid_ColumnDefaults

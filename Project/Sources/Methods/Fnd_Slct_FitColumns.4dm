@@ -5,9 +5,10 @@
 // Sets each column of the Select list to the width its contents need, from its header
 //   and the rows of the first few screens, as Fnd_Out_FitColumns does for a list
 //   window: the list scrolls a page at a time while it measures, then returns to where
-//   it was. A column is never narrower than its title nor wider than two-fifths of the
-//   list; picture columns keep their width; the last column fills the list as usual.
-//   Cmd-Option-R in the Select dialog calls it. It finishes in later steps, so the
+//   it was. A column is never narrower than its title nor wider than 250 pixels;
+//   picture columns keep their width; the last column fills the list as usual.
+//   Cmd-Option-R in the Select dialog calls it, and the widths are then remembered for
+//   that chooser, in place of any the user set by hand. It finishes in later steps, so the
 //   widths are not all set on return. Called when the Select dialog is not the form
 //   in front of the process, it does nothing.
 

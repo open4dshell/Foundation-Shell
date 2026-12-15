@@ -4,7 +4,8 @@
 
 // One step of Fnd_Slct_FitColumns, in the Select form: measures the rows on screen,
 //   then either scrolls a page and posts the next step, or scrolls back and sets the
-//   widths.
+//   widths. As the dialog opens, it then reveals the list. Any later fit is one the user
+//   asked for: its widths are remembered, and the window goes back to being sized from them.
 
 // Access: Private
 
@@ -14,6 +15,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-12-15
+// Wayne Stewart (Claude), 2026-12-15 - A column stops at 250 pixels, not two-fifths of the list; reveals the list after the first fit
 // ----------------------------------------------------
 
 #DECLARE($state_o : Object)
@@ -58,7 +60,7 @@ If (Form.columns#Null)
 
 	Else
 		OBJECT SET SCROLL POSITION(*; "Fnd_Slct_List"; $state_o.topRow; *)
-		$cap_i:=(($right_i-$left_i)*2)\5
+		$cap_i:=250  // Fixed: a share of the list would grow as the remembered window does
 		For each ($column_o; Form.columns)
 			$name_t:=Fnd_Grid_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")
 			If (($state_o.cells[$name_t]#Null) & (Num($column_o.fo_type)#Is picture))
@@ -66,5 +68,13 @@ If (Form.columns#Null)
 			End if
 		End for each
 		Fnd_Slct_FillLastColumn
+
+		If (Not(Bool(Form.fitted)))  // The fit made as the dialog opens
+			Fnd_Slct_Reveal
+		Else  // Cmd-Option-R
+			Form.keepColumns:=True
+			Form.refitted:=True
+			Form.userResized:=False  // Unless the window is resized again after this
+		End if
 	End if
 End if

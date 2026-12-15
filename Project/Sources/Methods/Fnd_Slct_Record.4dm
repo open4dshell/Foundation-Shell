@@ -16,12 +16,17 @@
 //   is returned. Turn on $allowSearch_b to show a Find button, which opens
 //   Foundation's Find dialog for the table, and $allowNew_b to show a New button.
 
+// The window is sized from the width of its columns and the number of records, between
+//   440 pixels wide and nine-tenths of the screen, and at least twelve rows tall and at
+//   most two-thirds of the screen. The width is remembered for each chooser on this
+//   machine: the user's own, or else what the columns needed last time; Fnd_Slct_WindowGeometry sets a size of the host's own.
+
 // What the host declares for one dialog is declared just before it: Fnd_Slct_Table
 //   (the table, which starts a fresh definition), Fnd_Slct_AddField (a column),
 //   Fnd_Slct_Sort (the opening sort), Fnd_Slct_AddSearchField and Fnd_Slct_SearchHint
 //   (the search box) and Fnd_Slct_FormText (the two lines of text). When the dialog
 //   closes, whatever the outcome, all of it is forgotten; the icon (Fnd_Slct_Icon), the
-//   window's rectangle (Fnd_Slct_WindowGeometry) and Fnd_Slct_HideControls stay. If the
+//   window rectangle (Fnd_Slct_WindowGeometry, if the host set one) and Fnd_Slct_HideControls stay. If the
 //   table declared is not the table passed here, a bug alert says so and the default
 //   columns are used.
 

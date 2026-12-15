@@ -4,7 +4,8 @@
 
 // Copies the Select listbox's column order, and the width of the column the user has
 //   just resized, into the dialog's column definitions, then lays the columns out again.
-//   Runs in the Select form.
+//   A width the user sets is remembered for this chooser: see Fnd_Slct_Dialog. Runs in
+//   the Select form.
 
 // Access: Private
 
@@ -37,6 +38,7 @@ For ($i; 1; Size of array($columnNames_at))
 		If (Fnd_Grid_ColumnName(""; $column_o.fo_field; "Fnd_Slct_List")=$columnNames_at{$i})
 			If ($columnNames_at{$i}=$resized_t)  // Not the others: the last may be stretched
 				$column_o.fo_width:=LISTBOX Get column width(*; $resized_t)
+				Form.keepColumns:=True
 			End if
 			$ordered_c.push($column_o)
 		End if
