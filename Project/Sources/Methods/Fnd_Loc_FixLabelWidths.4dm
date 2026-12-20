@@ -24,9 +24,9 @@
 
 // ==== BEGIN COMPILER DECLARATION BLOCK
 // ---- 4D 20 R3 and later
-//#DECLARE(... : Variant)
+#DECLARE( ...  : Variant)
 // ---- 4D 20 R2 and earlier
-C_VARIANT(${1})
+//C_VARIANT(${1})
 // ==== END COMPILER DECLARATION BLOCK
 var $longest_i; $objectNumber_i; $newLeft_i; $newRight_i; $difference_i : Integer
 var $width_i; $height_i; $left_i; $top_i; $right_i; $bottom_i : Integer

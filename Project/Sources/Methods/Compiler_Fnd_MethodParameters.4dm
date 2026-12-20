@@ -23,6 +23,7 @@
 // ----------------------------------------------------
 
 // ==== BEGIN COMPILER TYPING BLOCK — commented out under Direct typing ====
+/*
 
 
 
@@ -1962,7 +1963,7 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_Slct_HideControls; $0; $1)
 	
 	C_OBJECT(Fnd_Slct_WindowGeometry; $0; $1)
-
+	
 	C_LONGINT(Fnd_Slct_WindowSize; $1; $2; $3; $4; $5)
 	C_OBJECT(Fnd_Slct_WindowSize; $0)
 	
@@ -2300,5 +2301,6 @@ End if
 
 
 
+*/
 // ==== END COMPILER TYPING BLOCK ====
 

@@ -22,9 +22,9 @@
 
 // ==== BEGIN COMPILER DECLARATION BLOCK
 // ---- 4D 20 R3 and later
-//#DECLARE(... : Variant)
+#DECLARE( ...  : Variant)
 // ---- 4D 20 R2 and earlier
-C_VARIANT(${1})
+//C_VARIANT(${1})
 // ==== END COMPILER DECLARATION BLOCK
 var $columns_c : Collection
 var $options_o; $value_o; $entry_o : Object

@@ -13,6 +13,7 @@
 //   Form.optPrefLayout, optPrefToolbar   the choice controls' values (see Fnd_Gen_CfgFormUpdate)
 
 // Created by Wayne Stewart (Claude) on 2026-12-12
+// Wayne Stewart, 2026-12-16 - The selected item is recognised by its id; comparing objects failed on 20 LTS
 // ----------------------------------------------------
 
 var $hooks_o : Object
@@ -34,7 +35,7 @@ Case of
 		If (($hooks_o#Null) && Bool($hooks_o.recount))
 			$hooks_o.recount:=False
 			$hooks_o.hookCount:=Null
-			If (Form.cur=$hooks_o)
+			If ((Form.cur#Null) && (Form.cur.id="hooks"))  // Comparing two objects raises error 15 on 20 LTS
 				Fnd_Gen_CfgFormUpdate(True)
 			End if
 		End if

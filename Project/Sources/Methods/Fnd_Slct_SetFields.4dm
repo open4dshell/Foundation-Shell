@@ -24,12 +24,12 @@
 
 // ==== BEGIN COMPILER DECLARATION BLOCK
 // ---- 4D 20 R3 and later
-//#DECLARE($table_ptr : Pointer; ... : Variant)
+#DECLARE($table_ptr : Pointer;  ...  : Variant)
 // ---- 4D 20 R2 and earlier
-C_POINTER($1)
-C_VARIANT(${2})
-var $table_ptr : Pointer
-$table_ptr:=$1
+//C_POINTER($1)
+//C_VARIANT(${2})
+//var $table_ptr : Pointer
+//$table_ptr:=$1
 // ==== END COMPILER DECLARATION BLOCK
 
 var $numberOfParameters_i; $i : Integer
@@ -38,10 +38,10 @@ $numberOfParameters_i:=Count parameters
 
 If (($numberOfParameters_i=0) || (Is nil pointer($table_ptr)))
 	Fnd_Gen_BugAlert("Fnd_Slct_SetFields"; "Pass the table, then the fields to show.")
-
-Else
+	
+Else 
 	Fnd_Slct_Table($table_ptr)
 	For ($i; 2; $numberOfParameters_i)
 		Fnd_Slct_AddField(${$i})
-	End for
-End if
+	End for 
+End if 

@@ -21,11 +21,11 @@
 
 // ==== BEGIN COMPILER DECLARATION BLOCK
 // ---- 4D 20 R3 and later
-//#DECLARE($message_t : Text; ... : Text)->$packedMessage_t : Text
+#DECLARE($message_t : Text;  ...  : Text)->$packedMessage_t : Text
 // ---- 4D 20 R2 and earlier
-C_TEXT($0; $1; ${2})
-var $message_t : Text
-$message_t:=$1
+//C_TEXT($0; $1; ${2})
+//var $message_t : Text
+//$message_t:=$1
 // ==== END COMPILER DECLARATION BLOCK
 var $parameter_i : Integer
 

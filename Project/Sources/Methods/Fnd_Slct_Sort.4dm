@@ -26,11 +26,11 @@
 
 // ==== BEGIN COMPILER DECLARATION BLOCK
 // ---- 4D 20 R3 and later
-//#DECLARE($column_i : Integer; ... : Integer)
+#DECLARE($column_i : Integer;  ...  : Integer)
 // ---- 4D 20 R2 and earlier
-C_LONGINT($1; ${2})
-var $column_i : Integer
-$column_i:=$1
+//C_LONGINT($1; ${2})
+//var $column_i : Integer
+//$column_i:=$1
 // ==== END COMPILER DECLARATION BLOCK
 
 var $numberOfParameters_i; $i; $number_i : Integer
@@ -43,17 +43,17 @@ $numberOfParameters_i:=Count parameters
 $columns_c:=New collection
 If ($numberOfParameters_i>=1)
 	$columns_c.push($column_i)
-End if
+End if 
 For ($i; 2; $numberOfParameters_i)
 	$columns_c.push(${$i})
-End for
+End for 
 
 Fnd.Slct.sort:=New collection
 
 For each ($number_i; $columns_c)
 	If ($number_i=0)
 		Fnd_Gen_BugAlert("Fnd_Slct_Sort"; "A column number of 0 is ignored: columns are counted from 1, negative for descending.")
-	Else
+	Else 
 		Fnd.Slct.sort.push($number_i)
-	End if
-End for each
+	End if 
+End for each 

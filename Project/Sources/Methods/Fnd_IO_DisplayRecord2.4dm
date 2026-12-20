@@ -50,6 +50,7 @@
 // Mod by Wayne Stewart, (2022-04-22) - Removed Fnd_Grid and LBSF code
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
 // Wayne Stewart, 2026-12-15 - checks the input form exists after the hook, which may set its name
+// Wayne Stewart, 2026-12-16 - the form check finds the form again when compiled
 // ----------------------------------------------------
 
 #DECLARE($first_v : Variant; $recordNumber_i : Integer; $inCallingProcess_i : Integer; $inShowLockedMessage_b : Boolean)
@@ -149,7 +150,10 @@ If (Fnd_Shell_DoesMethodExist("Fnd_Hook_IO_DisplayRecord")=1)
 End if 
 
 // The hook may have changed the form name, so the form is checked only now.
-FORM GET NAMES(Fnd_Gen_CurrentTable->; $formNames_at; Fnd.IO.InputFormName_t; *)
+// The table must come from a local pointer: compiled, 4D 20 R10 finds no forms
+//   when FORM GET NAMES is given a method's result (Fnd_Gen_CurrentTable->).
+$pointerTableDisplay_ptr:=Fnd_Gen_CurrentTable
+FORM GET NAMES($pointerTableDisplay_ptr->; $formNames_at; Fnd.IO.InputFormName_t; *)
 
 If (Size of array($formNames_at)=0)
 	Fnd_Gen_BugAlert("Fnd_IO_DisplayRecord"; "Table ["+Table name(Fnd_Gen_CurrentTable)+"] has no form named \""+Fnd.IO.InputFormName_t+"\".")

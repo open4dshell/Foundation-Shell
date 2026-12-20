@@ -57,6 +57,14 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 16 December
+
+			: ($ModDate_d=!2026-12-16!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				// Form: Fnd_Dev_Configurator  // The selected item is recognised by its id; comparing objects raised error 15 on 20 LTS
+				Fnd_Gen_CfgHookCount  // The same
+				Fnd_IO_DisplayRecord2  // The form check takes its table from a local pointer; through a method's result it found no forms when compiled
+				Test_Fnd_Incl  // The same
+
 				//MARK: 15 December
 
 			: ($ModDate_d=!2026-12-15!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")

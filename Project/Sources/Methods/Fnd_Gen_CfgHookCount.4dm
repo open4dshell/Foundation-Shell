@@ -15,6 +15,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-12-13
+// Wayne Stewart, 2026-12-16 - The selected item is recognised by its id; comparing objects failed on 20 LTS
 // ----------------------------------------------------
 
 var $progress_i : Integer
@@ -30,7 +31,7 @@ If ($item_o#Null)
 	Progress QUIT($progress_i)
 	$item_o.checking:=False
 
-	If (Form.cur=$item_o)
+	If ((Form.cur#Null) && (Form.cur.id="hooks"))  // Comparing two objects raises error 15 on 20 LTS
 		Fnd_Gen_CfgFormUpdate(True)
 	End if
 End if

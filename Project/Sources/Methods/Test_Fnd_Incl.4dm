@@ -242,7 +242,8 @@ End if
 
 If ($textAttribute_t#"")
 	ARRAY TEXT($formNames_at; 0)
-	FORM GET NAMES(Table($tableNum_i)->; $formNames_at; Fnd_IO_InputFormName; *)
+	$tablePtr:=Table($tableNum_i)  // A local pointer: compiled, FORM GET NAMES finds nothing through Table(...)->
+	FORM GET NAMES($tablePtr->; $formNames_at; Fnd_IO_InputFormName; *)
 	$hasForm_b:=(Size of array($formNames_at)>0)
 	
 	$state_o:=New object("tableNum"; $tableNum_i; "selfJoin"; False; "options"; New object)
