@@ -16,13 +16,16 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-11-29
+// Wayne Stewart (Claude), 2026-12-21 - Does nothing when neither the order nor a width the user
+//   chose has changed
 // ----------------------------------------------------
 
 #DECLARE($list_t : Text; $resized_t : Text)
 
-var $i : Integer
+var $i; $width_i : Integer
 var $state_o; $column_o : Object
 var $ordered_c : Collection
+var $changed_b : Boolean
 
 ARRAY TEXT($columnNames_at; 0)
 ARRAY TEXT($headerNames_at; 0)
@@ -41,7 +44,17 @@ If ($state_o#Null)
 		For each ($column_o; $state_o.columns)
 			If (Fnd_Grid_ColumnName($list_t; $column_o.fo_field)=$columnNames_at{$i})
 				If ($columnNames_at{$i}=$resized_t)  // Not the others: the last may be stretched
-					$column_o.fo_width:=LISTBOX Get column width(*; $resized_t)
+					$width_i:=LISTBOX Get column width(*; $resized_t)
+					// Still the width Fnd_Incl_FillLastColumn set: its own event, perhaps arriving late, so
+					//   neither a stretched last column nor a loop of layouts comes of it
+					If ($state_o.setWidths=Null)
+						$changed_b:=($width_i#$column_o.fo_width)
+					Else
+						$changed_b:=($width_i#Num($state_o.setWidths[$resized_t]))
+					End if
+					If ($changed_b)
+						$column_o.fo_width:=$width_i
+					End if
 				End if
 				$ordered_c.push($column_o)
 			End if
@@ -49,6 +62,14 @@ If ($state_o#Null)
 	End for
 
 	If ($ordered_c.length=$state_o.columns.length)  // Every column accounted for
+		For ($i; 0; $ordered_c.length-1)
+			If (String($ordered_c[$i].fo_field)#String($state_o.columns[$i].fo_field))  // A column moved
+				$changed_b:=True
+			End if
+		End for
+	End if
+
+	If ($changed_b & ($ordered_c.length=$state_o.columns.length))
 		$state_o.columns:=$ordered_c
 		Fnd_Incl_FillLastColumn($list_t)
 		Fnd_Incl_LayoutSave($list_t)  // For the next session on this machine

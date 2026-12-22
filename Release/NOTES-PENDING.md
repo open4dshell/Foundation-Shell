@@ -216,6 +216,17 @@ and on each move to another record. The buttons are now placed before the form i
 drawn. A window opened larger than its form still moves them once, to its own bottom edge.
 Nothing to change in a host.
 
+### An input form can be a form object (6.1)
+
+`Fnd_IO_InputFormName` takes an optional second parameter, a form object, which is
+shown in place of the named form. Set it in `Fnd_Hook_IO_DisplayRecord`, for
+example by parsing the form's `form.4DForm` file and changing it in memory. Pass the name
+of the form the object came from as the first parameter: Foundation still keys on
+it. A form object always opens with `DIALOG`, whatever `Fnd_IO_UseDialog` says, so its
+validation belongs in `Fnd_Hook_IO_OnValidate`. Nothing to do for hosts that do not use it.
+
+**For users:** none.
+
 ### A form name set in `Fnd_Hook_IO_DisplayRecord` is honoured again (6.0.1)
 
 6.0.0 checked that the input form existed before `Fnd_Hook_IO_DisplayRecord` ran, so a

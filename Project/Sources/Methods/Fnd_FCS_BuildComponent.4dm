@@ -9,6 +9,7 @@
 //   rewritten, if that file is missing). The built component is placed in
 //   Builds/Components/Foundation-<target>/, a path that stays the same from release to release.
 //   The Macros v2 folder is copied into the built component beside Foundation.4DZ.
+//   Guide/ and Toolkit/ are copied into Documentation/ for the build and removed after.
 //   The project is reloaded from disk and compiled first; a compilation error stops the build.
 
 // Access: Private
@@ -23,6 +24,7 @@
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
 // Wayne Stewart (Claude), 2026-12-02 - Copies Macros v2 into the built component and signs it again
 // Wayne Stewart, 2026-12-12 - Get Info string and InfoPlist.strings carry the build number and commit when InfoPlist.json has them (FND-137)
+// Wayne Stewart, 2026-12-21 - The component carries Guide/ and Toolkit/ in its Documentation folder
 // ----------------------------------------------------
 
 #DECLARE($inVersionNumber_t : Text)->$status_o : Object
@@ -119,6 +121,7 @@ If (OK=1)  // If any of the previous steps failed OK will be 0
 		End if 
 	End for each 
 	Fnd_FCS_BuildSetAside(False)  // Development material leaves the project; BUILD APPLICATION signs what remains
+	Fnd_FCS_BuildAddGuide(False)  // Guide/ and Toolkit/ join Documentation/ for the build
 	
 	// BUILD APPLICATION reuses the compiled code whenever 4D thinks it current, and source written outside
 	//   the IDE does not count as a change: every build from 08:58 to 14:46 on 2026-11-24 shipped 08:58's code.
@@ -138,6 +141,7 @@ If (OK=1)  // If any of the previous steps failed OK will be 0
 	End if 
 	
 	Fnd_FCS_BuildSetAside(True)  // Runs whether or not the build succeeded
+	Fnd_FCS_BuildAddGuide(True)  // The copies in Documentation/ are removed
 	OK:=$buildOK_i
 	Fnd_FCS_WriteDocumentation(""; True; False; True; True)  // Documentation with every method again; silent, in this process
 	

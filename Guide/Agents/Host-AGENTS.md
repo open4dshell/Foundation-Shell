@@ -1,11 +1,12 @@
 # <Database name>: instructions for AI agents
 
-> **For the developer: this is a template.** Copy it to the root of a 4D
-> project that uses Foundation 6 as a component and name it `AGENTS.md`. For
-> Claude Code, also add a `CLAUDE.md` containing the single line `@AGENTS.md`.
-> Put your database's name in the heading, fill in the two angle-bracket lines
-> under "This database", delete this paragraph, and add your own project rules
-> after the Foundation sections.
+> **For the developer: this is a template.** An agent pointed at the Guide
+> installs it by following `Agents/README.md` beside it. To install it yourself,
+> copy it to the root of a 4D project that uses Foundation 6 as a component and
+> name it `AGENTS.md`. For Claude Code, also add a `CLAUDE.md` containing the
+> single line `@AGENTS.md`. Put your database's name in the heading, fill in the
+> angle-bracket parts under "This database", delete this paragraph, and add your
+> own project rules after the Foundation sections.
 
 This database runs on **Foundation 6**, an application-shell component for 4D.
 Foundation owns the shell: startup and quit, menus, the navigation palette,
@@ -19,12 +20,17 @@ already does it.
 
 - 4D version: <for example 20 LTS or 21 LTS>. Check every command against that
   version. Features from an R release are not in the LTS line.
-- Foundation is in `Components/`. Its method reference is one Markdown page per
-  method in `Documentation/Methods/<MethodName>.md` inside the component
-  (for example `Components/Foundation.4dbase/Contents/Documentation/Methods/`).
-- The developer guide is at
-  <https://github.com/open4dshell/Foundation-Shell/tree/main/Guide>. Each
-  chapter is listed below beside the work it covers.
+- Foundation: `<path to the component's Documentation folder, for example
+  Components/Foundation.4dbase/Contents/Documentation>`. It holds three
+  things that match the code this database runs:
+  - `Methods/`: the method reference, one Markdown page per method;
+  - `Guide/`: the developer guide. Each chapter is listed below beside the
+    work it covers;
+  - `Toolkit/`: host-side helper methods to copy in (Guide chapter 6, *Files
+    in `Toolkit/`*).
+
+  Read these rather than the copies on GitHub, which may be for another
+  version.
 - Foundation Product Sales (FPS), at
   <https://github.com/open4dshell/Foundation-Product-Sales>, is a complete host
   with every hook filled in. Copy from it when you need an example.
@@ -77,7 +83,7 @@ you write the database's own prefix.
 | Any new process or worker | `Fnd_Shell_ExcludeFromQuit("<process name>")`, or quit waits for it | method reference |
 
 If a task isn't in this table, search the method reference by module prefix
-before writing anything (`ls Documentation/Methods/Fnd_Out_*`). Modules are
+before writing anything: list `Methods/Fnd_Out_*` in the Documentation folder above. Modules are
 listed in Guide chapter 2.
 
 ## Input forms
@@ -108,7 +114,9 @@ compiler does not see it. Check in this order:
    If no result appears within about 15 seconds, 4D or the watcher isn't
    running. Stop and say so. Otherwise run `Fnd_Dev_CompilerCheck`, which puts
    the result on the pasteboard.
-2. **Forms.** Run `Fnd_Dev_SanityCheck`. It checks every form against 4D's
+2. **Forms.** For each form you built, run the Toolkit's `Gen_FormCheck`:
+   `{"action": "test", "method": "Gen_FormCheck", "parameters": ["<Table>", "<Form>"]}`.
+   Each problem comes back as a failed assertion. Then run `Fnd_Dev_SanityCheck`. It checks every form against 4D's
    schema, events enabled against events handled, and what breaks under
    `DIALOG`. Treat each `error` finding as a failed compile.
    <!-- TODO before shipping: confirm {"action": "sanity"} reaches Fnd_FCS_SanityRun from a host's watcher, and document it here if it does. -->

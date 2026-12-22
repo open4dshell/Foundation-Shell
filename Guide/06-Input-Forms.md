@@ -171,17 +171,35 @@ new form, then delete the help object. Several things in it are historical:
    Foundation does not use `On Data Change`, so add `"events":
    ["onDataChange"]` only to a field whose change the form method handles.
    The template's fields carry it; it does no harm, but nothing reads it.
-4. **A parent field per foreign key** (section 4), clickable only if the parent
+4. **Set what grows, and the smallest window.** Without these settings the
+   fields stay put while the window changes size around them:
+   - every input that ends its row gets `"sizingX": "grow"`. Where two fields
+     share a row, only the right-hand one grows; the left one, and all labels,
+     have no sizing setting;
+   - one object takes the extra height, `"sizingY": "grow"`: the tab control
+     with its included lists or, on a tabless form, the last multi-line field.
+     Anything below that object gets `"sizingY": "move"`. A form with only
+     single-line fields has nothing that grows taller;
+   - draw the form at its **smallest useful size** and let the window grow
+     from there. Foundation reopens a window at the size it was left, but never
+     smaller than the form, so a form drawn tall always reopens tall. A
+     multi-line field that often holds one line is drawn one line high (17),
+     and wraps by itself once it grows; a tab control is drawn tall enough for
+     a few rows of its lists;
+   - `windowMinWidth` and `windowMinHeight` are then the form's own size: the
+     anchor's right edge plus 20, and its bottom edge plus 60. Change both
+     whenever the layout changes.
+5. **A parent field per foreign key** (section 4), clickable only if the parent
    table has an input form of its own.
-5. **A tab control and an included list per child relation** (section 5):
+6. **A tab control and an included list per child relation** (section 5):
    a subform container each, attached at `On Load`. The lists need no object
    methods, and decide for themselves whether their rows open.
-6. **The form method** (below), and an object method only on a parent field
+7. **The form method** (below), and an object method only on a parent field
    that opens the parent's input form (section 4). Where the parent table has
    no input form the field is inert, with no method and no events; a form
    with no clickable parent field and no tab method has no `ObjectMethods/`
    folder at all.
-7. **Check the JSON, compile, then open it** (section 7). The compiler
+8. **Check the JSON, compile, then open it** (section 7). The compiler
    validates code, never form JSON: a form with no `method` property, or a tab
    that changes nothing, compiles clean. Read the saved JSON back, or run
    `Gen_FormCheck` from `Toolkit/`, before reporting, and say which checks
@@ -202,13 +220,15 @@ one child (layout values are only an example; ids come from the catalog):
 	"bottomMargin": 60,
 	"windowSizingX": "variable",
 	"windowSizingY": "variable",
+	"windowMinWidth": 600,
+	"windowMinHeight": 394,
 	"pages": [
 		{
 			"objects": {
 				"Label-InvoiceNumber": {"type": "text", "text": "<?3>:", "left": 20, "top": 20, "width": 100, "height": 17, "textAlign": "right"},
-				"Invoices-InvoiceNumber": {"type": "input", "dataSource": "[Invoices:6]InvoiceNumber:3", "left": 128, "top": 20, "width": 120, "height": 17},
+				"Invoices-InvoiceNumber": {"type": "input", "dataSource": "[Invoices:6]InvoiceNumber:3", "left": 128, "top": 20, "width": 120, "height": 17, "sizingX": "grow"},
 				"Label-Contacts": {"type": "text", "text": "<?[4]>:", "left": 20, "top": 48, "width": 100, "height": 17, "textAlign": "right"},
-				"Contacts-Company": {"type": "input", "dataSource": "[Contacts:4]Company:4", "left": 128, "top": 48, "width": 280, "height": 17,
+				"Contacts-Company": {"type": "input", "dataSource": "[Contacts:4]Company:4", "left": 128, "top": 48, "width": 280, "height": 17, "sizingX": "grow",
 					"enterable": false, "focusable": false, "borderStyle": "raised", "stroke": "#000000",
 					"events": ["onClick"], "method": "ObjectMethods/Contacts-Company.4dm"},
 				"Invoices-Tabs": {"type": "tab", "left": 20, "top": 84, "width": 560, "height": 250,
@@ -237,7 +257,7 @@ The parent field's click-through does need its target's input form (section
 `events` and `method` and takes the inert style of section 4:
 
 ```json
-"Contacts-Company": {"type": "input", "dataSource": "[Contacts:4]Company:4", "left": 128, "top": 48, "width": 280, "height": 17,
+"Contacts-Company": {"type": "input", "dataSource": "[Contacts:4]Company:4", "left": 128, "top": 48, "width": 280, "height": 17, "sizingX": "grow",
 	"enterable": false, "focusable": false, "borderStyle": "sunken", "stroke": "#696969", "fill": "transparent"}
 ```
 
@@ -671,7 +691,8 @@ What only a person can check is what needs the form running: open a record
 whose parents and children have data, click each tab and see each list fill,
 click each parent field and come back, double-click a child row, sort a list
 by its header, move to the next record and see the lists follow, try Save
-with a required field empty, and resize the window. Where a list is typed
+with a required field empty, and resize the window: the fields and lists
+should grow with it, and it should stop shrinking while every field can still be read. Where a list is typed
 into, also add a row, change a cell, delete a row, and then Cancel: the
 record and its rows should all come back as they were.
 

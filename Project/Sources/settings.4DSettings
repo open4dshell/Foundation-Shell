@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?><preferences stamp="46">
+<?xml version="1.0" encoding="UTF-8"?><preferences stamp="49">
 	<com.4d>
 		<interface>
 			<developper display_toolbar="true"/>
 			<user color_scheme="inherited" sdi_application="true"/>
 		</interface>
 		<compiler>
-			<options compilation_path="3" error_file="true" symbol_file="true" syntax_file="true" target="all"/>
+			<options compilation_path="3" error_file="true" symbol_file="true" syntax_file="true" target="active"/>
 		</compiler>
 		<server>
 			<network>

@@ -13,6 +13,7 @@
 //   $values_c : Collection : Field values for a new record, each {field: number; value} (optional)
 
 // Created by Wayne Stewart (Claude) (2026-11-27)
+// Wayne Stewart, 2026-12-22 - shows the form object set with Fnd_IO_InputFormName, when there is one
 // ----------------------------------------------------
 
 #DECLARE($table_ptr : Pointer; $new_b : Boolean; $values_c : Collection)
@@ -57,7 +58,7 @@ Repeat
 	$form_o.processID:=Current process
 	$form_o.listWindow:=Num(Fnd.IO.listWindow)
 	
-	DIALOG($table_ptr->; Fnd.IO.InputFormName_t; $form_o)
+	Fnd_IO_InputFormDialog($table_ptr; $form_o)
 	$ok_i:=OK
 	$move_t:=Fnd.IO.dialogMove
 	

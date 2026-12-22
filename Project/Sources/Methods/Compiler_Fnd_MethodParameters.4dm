@@ -542,6 +542,7 @@ If (False)  // So we never run this as code.
 	C_OBJECT(Fnd_FCS_BuildComponent; $0)
 	C_TEXT(Fnd_FCS_BuildComponent; $1)
 	C_BOOLEAN(Fnd_FCS_BuildSetAside; $1)
+	C_BOOLEAN(Fnd_FCS_BuildAddGuide; $1)
 	C_OBJECT(Fnd_FCS_BuildAddMacros; $1)
 	C_TEXT(Fnd_FCS_BuildAddMacros; $2)
 	C_BOOLEAN(Fnd_FCS_BuildAddMacros; $0)
@@ -1063,6 +1064,10 @@ If (False)  // So we never run this as code.
 	C_BOOLEAN(Fnd_IO_InputFormClose; $0)
 	
 	C_TEXT(Fnd_IO_InputFormName; $0; $1)
+	C_OBJECT(Fnd_IO_InputFormName; $2)
+	C_VARIANT(Fnd_IO_InputFormDialog; $1)
+	C_OBJECT(Fnd_IO_InputFormDialog; $2)
+	C_VARIANT(Fnd_IO_InputFormShown; $0)
 	C_BOOLEAN(Fnd_IO_InputFormResize; $1)
 	
 	C_POINTER(Fnd_IO_InputFormObjectMethod; $1)

@@ -57,6 +57,39 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 23 December
+
+			: ($ModDate_d=!2026-12-23!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.6")
+				Fnd_IO_InputFormName  // names the form object, so Current form name answers for it
+				Fnd_IO_InputFormDialog  // new: DIALOG for the input form; a form object is shown from the host, as 4D crashes otherwise
+				Fnd_IO_RecordDialog  // uses it
+				Fnd_IO_DisplayRecord2  // the same
+				Fnd_IO_DisplayRecord3  // the same
+				Fnd_Incl_OpenModal  // the same; the parent's form object no longer reaches the child
+				Fnd_IO_UseDialog  // a form set as a form object always opens with DIALOG
+				Fnd_IO_InputFormResize  // a form object places its buttons against the window from the start
+
+				//MARK: 22 December
+
+			: ($ModDate_d=!2026-12-22!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_IO_InputFormName  // optional form object, shown in place of the named form
+				Fnd_IO_InputFormShown  // new: the form object if set, else the name
+				Fnd_IO_DisplayRecord2  // shows the form object; skips the name check when one is set
+				Fnd_IO_DisplayRecord3  // shows the form object
+				Fnd_IO_RecordDialog  // the same
+				Fnd_Incl_OpenModal  // the same; saves and restores it with the name
+				Fnd_IO_Init  // the form object starts Null
+				Fnd_Wnd_OpenFormWindow  // accepts a form object and sizes the window from it
+
+				//MARK: 21 December
+
+			: ($ModDate_d=!2026-12-21!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")
+				Fnd_FCS_BuildAddGuide  // new: copies Guide/ and Toolkit/ into Documentation/ for the build, removes them after
+				Fnd_FCS_BuildComponent  // calls it around BUILD APPLICATION
+				Fnd_Incl_FillLastColumn  // marks the list as laying out and records the widths it sets
+				Fnd_Incl_ListBoxMethod  // ignores column events fired by that layout (they recursed until 4D's stack gave out)
+				Fnd_Incl_ReadLayout  // ignores a resize that leaves Foundation's width; does nothing when nothing changed
+
 				//MARK: 16 December
 
 			: ($ModDate_d=!2026-12-16!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.5")

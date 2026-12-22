@@ -24,10 +24,12 @@ that reference.
 | [12. Saving records, and forms shown with DIALOG](12-Saving-Records-and-DIALOG.md) — `Fnd_Hook_IO_OnValidate`, the optional `DIALOG` route and `Fnd_IO_UseDialog`, what changes under it, and how to see where a database stands | written |
 | 13. Upgrading from Foundation 5 | see [Release/UPGRADING.md](../Release/UPGRADING.md) |
 
-If an AI coding agent works on your database, give it
-[Host-AGENTS.md](Agents/Host-AGENTS.md):
-a template `AGENTS.md` for a host project. It says where each kind of work goes,
-what the compiler cannot check, and how to verify a change.
+If an AI coding agent works on your database, point it at
+`Agents/README.md` in this Guide. It tells the agent how to set the database up
+for its work: find the Guide that matches your Foundation, install
+[Host-AGENTS.md](Agents/Host-AGENTS.md) as the database's `AGENTS.md`, copy in
+what it needs from the Toolkit, and get the compile check running. A built
+Foundation carries this Guide and the Toolkit in its `Documentation` folder.
 
 Conventions for anyone changing Foundation itself are in
 [CONTRIBUTING.md](../CONTRIBUTING.md). The worked example throughout is

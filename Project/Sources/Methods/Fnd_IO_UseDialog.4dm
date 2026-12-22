@@ -16,6 +16,7 @@
 //   a table or the database, a form still opens with MODIFY RECORD when Foundation finds that it
 //   handles On Validate without calling Fnd_Hook_IO_OnValidate, or cannot tell; turned on for
 //   the form itself, it opens with DIALOG regardless.
+// While a form object is set with Fnd_IO_InputFormName, its form always opens with DIALOG.
 // A nil table pointer means a project form. Form names are not case-sensitive.
 
 // Access: Shared
@@ -29,6 +30,7 @@
 //   $useDialog_b : Boolean : The value set, or True if the form opens with DIALOG
 
 // Created by Wayne Stewart (Claude) (2026-11-27)
+// Wayne Stewart, 2026-12-23 - a form set as a form object always opens with DIALOG
 // ----------------------------------------------------
 
 #DECLARE($first_v : Variant; $second_v : Variant; $use_b : Boolean)->$useDialog_b : Boolean
@@ -124,6 +126,9 @@ Case of
 
 	: ($action_t="getForm")
 		Case of
+			: ((Fnd.IO.InputForm_o#Null) & ($name_t=Fnd.IO.InputFormName_t))
+				$useDialog_b:=True  // MODIFY RECORD cannot show a form object
+
 			: ((Storage.Fnd.IO.dialogForms#Null) && (Value type(Storage.Fnd.IO.dialogForms[$key_t])=Is boolean))
 				// The developer's word on the form beats the scan
 				$useDialog_b:=Storage.Fnd.IO.dialogForms[$key_t]

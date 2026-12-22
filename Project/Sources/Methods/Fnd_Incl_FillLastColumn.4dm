@@ -20,15 +20,17 @@
 // Created by Wayne Stewart (Claude) on 2026-11-29
 // Wayne Stewart (Claude), 2026-12-07 - Places the listbox and buttons too, so a list first shown
 //   in a window that is not the form's own size fits its container
+// Wayne Stewart (Claude), 2026-12-21 - Marks the list as laying out while it sets widths, and
+//   records the widths it set, so its own On Column Resize events are not taken for the user's
 // ----------------------------------------------------
 
 #DECLARE($list_t : Text)
 
-var $name_t; $buttons_t; $button_t : Text
+var $name_t; $buttons_t; $button_t; $columnName_t : Text
 var $total_i; $gap_i; $horizontal_i; $vertical_i : Integer
 var $left_i; $top_i; $right_i; $bottom_i; $width_i; $height_i : Integer
 var $state_o; $column_o : Object
-var $any_b : Boolean
+var $any_b; $wasLayingOut_b : Boolean
 
 If (Count parameters=0)
 	If (Form#Null)
@@ -43,6 +45,13 @@ Else
 	$state_o:=Fnd_Incl_List($list_t)
 
 	If ($state_o#Null)
+		// LISTBOX SET COLUMN WIDTH fires On Column Resize inside the call. Fnd_Incl_ListBoxMethod
+		//   ignores it while this is set; without that, Fnd_Incl_ReadLayout called back in here
+		//   until 4D ran out of stack (seen 2026-12-21). Restored, not cleared, in case of nesting.
+		$wasLayingOut_b:=Bool($state_o.layingOut)
+		$state_o.layingOut:=True
+		$state_o.setWidths:=New object  // Column name: the width set here, for Fnd_Incl_ReadLayout
+
 		// Placed here, not once when the list is attached: a subform on a page not shown until now is
 		//   loaded at the container's size, and then 4D applies the window's growth to its objects as well
 		// The buttons the options name, in a row under the list
@@ -64,7 +73,9 @@ Else
 		// On Resize can come before On Load has built the columns of a fresh listbox
 		If (($state_o.columns.length>0) && (LISTBOX Get number of columns(*; "List")=$state_o.columns.length))
 			For each ($column_o; $state_o.columns)  // In the order shown: see Fnd_Incl_ReadLayout
-				LISTBOX SET COLUMN WIDTH(*; Fnd_Grid_ColumnName($list_t; $column_o.fo_field); $column_o.fo_width)
+				$columnName_t:=Fnd_Grid_ColumnName($list_t; $column_o.fo_field)
+				LISTBOX SET COLUMN WIDTH(*; $columnName_t; $column_o.fo_width)
+				$state_o.setWidths[$columnName_t]:=$column_o.fo_width
 				$total_i:=$total_i+$column_o.fo_width
 			End for each
 
@@ -74,8 +85,12 @@ Else
 
 			If ($gap_i>0)
 				$column_o:=$state_o.columns[$state_o.columns.length-1]
-				LISTBOX SET COLUMN WIDTH(*; Fnd_Grid_ColumnName($list_t; $column_o.fo_field); $column_o.fo_width+$gap_i)
+				$columnName_t:=Fnd_Grid_ColumnName($list_t; $column_o.fo_field)
+				LISTBOX SET COLUMN WIDTH(*; $columnName_t; $column_o.fo_width+$gap_i)
+				$state_o.setWidths[$columnName_t]:=$column_o.fo_width+$gap_i
 			End if
 		End if
+
+		$state_o.layingOut:=$wasLayingOut_b
 	End if
 End if

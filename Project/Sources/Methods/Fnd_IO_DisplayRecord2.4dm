@@ -51,6 +51,7 @@
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
 // Wayne Stewart, 2026-12-15 - checks the input form exists after the hook, which may set its name
 // Wayne Stewart, 2026-12-16 - the form check finds the form again when compiled
+// Wayne Stewart, 2026-12-22 - shows the form object set with Fnd_IO_InputFormName, when there is one
 // ----------------------------------------------------
 
 #DECLARE($first_v : Variant; $recordNumber_i : Integer; $inCallingProcess_i : Integer; $inShowLockedMessage_b : Boolean)
@@ -153,16 +154,22 @@ End if
 // The table must come from a local pointer: compiled, 4D 20 R10 finds no forms
 //   when FORM GET NAMES is given a method's result (Fnd_Gen_CurrentTable->).
 $pointerTableDisplay_ptr:=Fnd_Gen_CurrentTable
-FORM GET NAMES($pointerTableDisplay_ptr->; $formNames_at; Fnd.IO.InputFormName_t; *)
+// A form object set by the hook is shown as it is.
+If (Fnd.IO.InputForm_o=Null)
+	FORM GET NAMES($pointerTableDisplay_ptr->; $formNames_at; Fnd.IO.InputFormName_t; *)
+Else 
+	ARRAY TEXT($formNames_at; 1)
+	$formNames_at{1}:=Fnd.IO.InputFormName_t
+End if 
 
 If (Size of array($formNames_at)=0)
 	Fnd_Gen_BugAlert("Fnd_IO_DisplayRecord"; "Table ["+Table name(Fnd_Gen_CurrentTable)+"] has no form named \""+Fnd.IO.InputFormName_t+"\".")
 	
 Else 
-	// Set the default form.
+	// Set the default form. A form object is always shown with DIALOG, which does not need it.
 	FORM SET INPUT(Fnd_Gen_CurrentTable->; Fnd.IO.InputFormName_t)
 	
-	Fnd_Wnd_OpenFormWindow(Fnd_Gen_CurrentTable; Fnd.IO.InputFormName_t)
+	Fnd_Wnd_OpenFormWindow(Fnd_Gen_CurrentTable; Fnd_IO_InputFormShown)
 	Fnd_Menu_Window_Add
 	
 	If ($recordNumber_i=New record)
@@ -187,7 +194,7 @@ Else
 			OK:=0  // To avoid the call process below.
 		Else 
 			If ((Locked(Fnd_Gen_CurrentTable->)) | (Read only state(Fnd_Gen_CurrentTable->)))  // DB050422 - Added read-only check.
-				DIALOG(Fnd_Gen_CurrentTable->; Fnd.IO.InputFormName_t)
+				Fnd_IO_InputFormDialog(Fnd_Gen_CurrentTable)
 			Else 
 				If (Fnd_IO_UseDialog(Fnd_Gen_CurrentTable; Fnd.IO.InputFormName_t))
 					Fnd_IO_RecordDialog(Fnd_Gen_CurrentTable; False)

@@ -10,7 +10,8 @@
 	"method": "method.4dm",
 	"events": [
 		"onLoad",
-		"onResize"
+		"onResize",
+		"onTimer"
 	],
 	"pages": [
 		null,

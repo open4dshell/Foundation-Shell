@@ -25,6 +25,7 @@
 // Modified by Dave Batton on Apr 22, 2005
 //   This method will now display the record even if it's in read-only mode.
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-22 - shows the form object set with Fnd_IO_InputFormName, when there is one
 // ----------------------------------------------------
 
 #DECLARE($recordNumber_i : Integer)
@@ -75,7 +76,7 @@ If ($recordNumber_i=New record)
 	CLEAR SET("Fnd_IO_OriginalSet")
 Else 
 	If ((Locked(Fnd_Gen_CurrentTable->)) | (Read only state(Fnd_Gen_CurrentTable->)))  // DB050422 - Added this to display locked records.
-		DIALOG(Fnd_Gen_CurrentTable->; Fnd.IO.InputFormName_t)
+		Fnd_IO_InputFormDialog(Fnd_Gen_CurrentTable)
 	Else 
 		If (Fnd_IO_UseDialog(Fnd_Gen_CurrentTable; Fnd.IO.InputFormName_t))
 			Fnd_IO_RecordDialog(Fnd_Gen_CurrentTable; False)

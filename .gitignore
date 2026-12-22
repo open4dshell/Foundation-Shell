@@ -55,6 +55,10 @@ Documentation/PDFs/*.pdf
 # Signed legal instruments are held privately; PROVENANCE.md records them.
 Documentation/Open-Source/*.pdf
 
+# Copies of Guide/ and Toolkit/ made only during a build
+Documentation/Guide/
+Documentation/Toolkit/
+
 #Include *.4DIndy in Components
 !/Components/**/*.4DIndy
 

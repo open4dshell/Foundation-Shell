@@ -17,6 +17,7 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-11-29
+// Wayne Stewart (Claude), 2026-12-21 - Ignores the column events Foundation's own layout fires
 // ----------------------------------------------------
 
 #DECLARE()
@@ -82,6 +83,9 @@ If ($state_o#Null)
 
 		: ($event_o.code=On Data Change)
 			Fnd_Incl_CellChanged($list_t; Num($event_o.row); String($event_o.columnName))
+
+		: ((($event_o.code=On Column Resize) | ($event_o.code=On Column Moved)) & Bool($state_o.layingOut))
+			// Fired by Fnd_Incl_FillLastColumn's own LISTBOX SET COLUMN WIDTH, not by the user
 
 		: (($event_o.code=On Column Resize) | ($event_o.code=On Column Moved))
 			Fnd_Incl_ReadLayout($list_t; Choose($event_o.code=On Column Resize; String($event_o.columnName); ""))

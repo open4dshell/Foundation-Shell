@@ -23,11 +23,13 @@
 // Returns: Nothing
 
 // Created by Wayne Stewart (Claude) on 2026-11-29
+// Wayne Stewart, 2026-12-22 - shows the form object set with Fnd_IO_InputFormName, when there is one
 // ----------------------------------------------------
 
 #DECLARE($list_t : Text; $index_i : Integer; $values_c : Collection)
 
 var $parentSelection_t; $childSelection_t; $savedMove_t; $savedForm_t : Text
+var $savedForm_o : Object
 var $savedFormType_i; $savedListWindow_i; $savedOK_i; $window_i : Integer
 var $parent_ptr; $child_ptr; $savedTable_ptr : Pointer
 var $state_o : Object
@@ -41,6 +43,8 @@ $child_ptr:=Table($state_o.tableNum)
 $savedTable_ptr:=Fnd_Gen_CurrentTable
 $savedFormType_i:=Fnd_Gen_CurrentFormType
 $savedForm_t:=Fnd.IO.InputFormName_t  // The hook may change it
+$savedForm_o:=Fnd.IO.InputForm_o
+Fnd.IO.InputForm_o:=Null  // The parent's; the hook may set one for the child
 $savedMove_t:=String(Fnd.IO.dialogMove)
 $savedListWindow_i:=Num(Fnd.IO.listWindow)
 $savedOK_i:=OK
@@ -77,13 +81,13 @@ If (Fnd_Shell_DoesMethodExist("Fnd_Hook_IO_DisplayRecord")=1)
 End if
 
 Fnd_Wnd_Type(Movable form dialog box)  // After the hook: a window that is not modal would leave the parent usable
-$window_i:=Fnd_Wnd_OpenFormWindow($child_ptr; Fnd.IO.InputFormName_t)
+$window_i:=Fnd_Wnd_OpenFormWindow($child_ptr; Fnd_IO_InputFormShown)
 
 Case of
 	: ($index_i<0)
 		Fnd_IO_RecordDialog($child_ptr; True; $values_c)
 	: ((Locked($child_ptr->)) | (Read only state($child_ptr->)))
-		DIALOG($child_ptr->; Fnd.IO.InputFormName_t)  // To read, as Fnd_IO_DisplayRecord2 shows it
+		Fnd_IO_InputFormDialog($child_ptr)  // To read, as Fnd_IO_DisplayRecord2 shows it
 	Else
 		Fnd_IO_RecordDialog($child_ptr; False)
 End case
@@ -102,6 +106,7 @@ Fnd_Gen_CurrentTable($savedTable_ptr)
 Fnd_Gen_CurrentFormType($savedFormType_i)
 Fnd_Gen_MenuBar
 Fnd.IO.InputFormName_t:=$savedForm_t
+Fnd.IO.InputForm_o:=$savedForm_o
 Fnd.IO.dialogMove:=$savedMove_t
 Fnd.IO.listWindow:=$savedListWindow_i
 OK:=$savedOK_i

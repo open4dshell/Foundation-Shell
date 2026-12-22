@@ -59,6 +59,7 @@ If (Fnd.IO=Null)  // So we only do this once per process.
 	Fnd.IO:=New object
 
 	Fnd.IO.InputFormName_t:="Input"
+	Fnd.IO.InputForm_o:=Null  // Shown in place of the named form when set (Fnd_IO_InputFormName)
 	Fnd.IO.OutputFormName_t:="Output"
 	Fnd.IO.IconGroupName_t:=""  // DB050106 - Needs to be blank.
 	Fnd.IO.DisplayNavButtons_b:=True  // DB040929, DB050106

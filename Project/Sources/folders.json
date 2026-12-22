@@ -268,6 +268,7 @@
 	"Fnd_FCS": {
 		"methods": [
 			"Compiler_Fnd_FCS",
+			"Fnd_FCS_BuildAddGuide",
 			"Fnd_FCS_BuildAddMacros",
 			"Fnd_FCS_BuildSetAside",
 			"Fnd_FCS_CommandTableUpdate",
@@ -603,7 +604,9 @@
 			"Fnd_IO_InputDrawButtons",
 			"Fnd_IO_InputFormClose",
 			"Fnd_IO_InputFormMethod",
+			"Fnd_IO_InputFormDialog",
 			"Fnd_IO_InputFormName",
+			"Fnd_IO_InputFormShown",
 			"Fnd_IO_InputFormObjectMethod",
 			"Fnd_IO_InputFormResize",
 			"Fnd_IO_KeepPage",
