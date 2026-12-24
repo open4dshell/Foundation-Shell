@@ -712,14 +712,31 @@ changes the original. The copy follows dark mode and is designed for Liquid Glas
 Fluent UI, so for 4D 21 R5 and later. Earlier versions open it too, with ordinary fields
 further apart.
 
-Its fields have no height of their own. They take it from the `Fnd_ThemeHeight` style in
-your `styleSheets.css`: 24 on the Mac, 19 for Fluent UI, which draws a field about 6 pixels
-taller, and 17 elsewhere. The labels beside them do the same, so they stay lined up. A
-height typed in the Form editor overrides the style on every platform.
+A converted field lists several styles in its CSS Class property, separated by spaces, such
+as `LargeField Fnd_ThemeField Fnd_ThemeHeight`. Each sets something different, so they do
+not conflict:
 
-Treat the copy as a starting point. Open it in the Form editor and look for narrow fields,
-whose text a rounded border may clip, and for labels with no room to spare: Fluent UI text
-is about a fifth wider. To use the copy, name it with `Fnd_IO_InputFormName` in
+| Style | Comes from | Sets | Used on |
+|---|---|---|---|
+| `LargeField` (yours) | your original form | font and size | whatever had it before |
+| `Fnd_ThemeField` | the converter | border and colours | every bordered field |
+| `Fnd_ThemeHeight` | the converter | height, and text centred in it | single-line fields, and the labels, menus and buttons beside them |
+
+A multi-line field has `Fnd_ThemeField` alone and keeps its own height. Both `Fnd_` styles
+are in your `styleSheets.css`, where you can change them for every converted form at once.
+
+`Fnd_ThemeHeight` is 24 for Liquid Glass, 19 for Fluent UI, which draws a field about 6
+pixels taller, and 17 elsewhere.
+
+**Do not type a height for these objects, or drag them taller or shorter, in the Form
+editor.** That saves a height in the form, which overrides the style on every platform. The
+**CSS** badge beside Height in the Property List shows that the value still comes from the
+style. The height the editor shows may match none of the three, so judge it in the running
+form.
+
+Treat the copy as a starting point. Run it on the Mac and on Windows, in light and dark, and
+look for narrow fields, whose text a rounded border may clip, and for labels and list columns
+with no room to spare: Fluent UI text is about a fifth wider. To use the copy, name it with `Fnd_IO_InputFormName` in
 `Fnd_Hook_IO_DisplayRecord`.
 
 ## Files in `Toolkit/`
