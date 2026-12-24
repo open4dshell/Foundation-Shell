@@ -705,6 +705,23 @@ somewhere to land.
 
 Two of these cost a 4D crash each before they were written down.
 
+### A modern copy of a form you already have
+
+`Fnd_Dev_ConvertInputForm(->[Contacts])` saves `Input_Modern` beside `Input` and never
+changes the original. The copy follows dark mode and is designed for Liquid Glass and
+Fluent UI, so for 4D 21 R5 and later. Earlier versions open it too, with ordinary fields
+further apart.
+
+Its fields have no height of their own. They take it from the `Fnd_ThemeHeight` style in
+your `styleSheets.css`: 24 on the Mac, 19 for Fluent UI, which draws a field about 6 pixels
+taller, and 17 elsewhere. The labels beside them do the same, so they stay lined up. A
+height typed in the Form editor overrides the style on every platform.
+
+Treat the copy as a starting point. Open it in the Form editor and look for narrow fields,
+whose text a rounded border may clip, and for labels with no room to spare: Fluent UI text
+is about a fifth wider. To use the copy, name it with `Fnd_IO_InputFormName` in
+`Fnd_Hook_IO_DisplayRecord`.
+
 ## Files in `Toolkit/`
 
 | | |

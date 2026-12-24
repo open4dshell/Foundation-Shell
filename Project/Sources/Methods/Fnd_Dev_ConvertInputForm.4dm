@@ -4,8 +4,11 @@
 
 // Saves a modern copy of one of your input forms beside the original, for you to
 //   adjust in the Form editor. The original is never changed. The copy follows dark
-//   mode, and its fields take the look of each platform from the Fnd_ThemeField
-//   style, which is added to your styleSheets.css the first time.
+//   mode, and its fields take the look and height of each platform from two styles,
+//   Fnd_ThemeField and Fnd_ThemeHeight, added to your styleSheets.css the first time.
+//   Rows move down where the taller fields need room.
+// The copy is designed for Liquid Glass and Fluent UI, so for 4D 21 R5 and later. It
+//   opens in earlier versions too, with ordinary fields further apart.
 // It asks before writing anything, then says what may need adjusting. To use the
 //   new form, name it with Fnd_IO_InputFormName in Fnd_Hook_IO_DisplayRecord.
 
@@ -20,8 +23,8 @@
 //   $silent_b : Boolean : True to convert without any dialogs (optional)
 
 // Returns:
-//   $report_o : Object : success and message; themed and recoloured counts; and the object
-//     names in narrow, crowded and fixedColours that may need adjusting; nameUsed lists your
+//   $report_o : Object : success and message; themed, recoloured and heights counts; addedHeight
+//     in pixels; and the object names in narrow and fixedColours that may need adjusting; nameUsed lists your
 //     project methods that name the original form, so may need the new name as well
 
 // Created by Wayne Stewart on 2026-12-23
@@ -54,8 +57,9 @@ If ($go_b & Not($silent_b))
 		$message_t:=$new_t+" was created."+$cr_t+$cr_t
 		$message_t:=$message_t+"Fields restyled: "+String($report_o.themed)+$cr_t
 		$message_t:=$message_t+"Narrow, so text may be cut off: "+String($report_o.narrow.length)+$cr_t
-		$message_t:=$message_t+"Too close together for Fluent UI: "+String($report_o.crowded.length)+$cr_t
+		$message_t:=$message_t+"Extra height to make room: "+String($report_o.addedHeight)+" pixels"+$cr_t
 		$message_t:=$message_t+"Keep a colour of their own: "+String($report_o.fixedColours.length)
+		$message_t:=$message_t+$cr_t+$cr_t+"It is designed for 4D 21 R5 and later. Open it in the Form editor and adjust it to suit."
 		If ($report_o.nameUsed.length>0)
 			$message_t:=$message_t+$cr_t+$cr_t+"Check these methods, which name the form "+$form_t+": "+$report_o.nameUsed.join(", ")
 		End if 

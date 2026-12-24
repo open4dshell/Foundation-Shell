@@ -230,14 +230,16 @@ validation belongs in `Fnd_Hook_IO_OnValidate`. Nothing to do for hosts that do 
 ### `Fnd_Dev_ConvertInputForm`: a modern copy of an input form (6.1)
 
 `Fnd_Dev_ConvertInputForm(->[Contacts])` saves `Input_Modern` beside `Input`, with its
-methods, and never changes the original. White backgrounds and black text become automatic,
-so the copy follows dark mode, and bordered fields take a style, `Fnd_ThemeField`, which it
-adds to the host's `styleSheets.css` and which can differ for each platform. Nothing moves;
-the report names the fields that are narrow, or too close together for Fluent UI, and the project
-methods that name the original form: a test such as `$formName_t="Input"` in
-`Fnd_Hook_IO_OnValidate` would skip the copy. Adjust the
-copy in the Form editor, then name it with `Fnd_IO_InputFormName` in
-`Fnd_Hook_IO_DisplayRecord`. Interpreted mode only. Rounded fields need 4D 21 R5 on macOS 26.
+methods, and never changes the original. The copy is designed for Liquid Glass and Fluent UI,
+so for 4D 21 R5 and later; earlier versions open it with ordinary fields further apart.
+White backgrounds and black text become automatic, so it follows dark mode. Fields take
+their look and height from two styles, `Fnd_ThemeField` and `Fnd_ThemeHeight`, which it adds
+to the host's `styleSheets.css`: 24 high on the Mac, 19 for Fluent UI and 17 elsewhere. Rows
+move down where the taller fields need room. The report gives the extra height, and names the
+fields that are narrow and the project methods that name the original form: a test such as
+`$formName_t="Input"` in `Fnd_Hook_IO_OnValidate` would skip the copy. The copy is a starting
+point: adjust it in the Form editor, then name it with `Fnd_IO_InputFormName` in
+`Fnd_Hook_IO_DisplayRecord`. Interpreted mode only.
 **For users:** none until a host adopts a converted form.
 
 ### Virtual structure lists: tidier, and edits are no longer undone (6.1)

@@ -68,6 +68,7 @@ Case of
 
 			: ($ModDate_d=!2026-12-23!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.6")
 				Fnd_Dev_ConvertInputForm  // new: saves a modern copy of an input form beside the original
+				Fnd_FCS_ConvertFormLayout  // new: makes room for taller fields in a converted form
 				Fnd_FCS_ConvertInputForm  // new: does the conversion, or only reports on the form
 				Fnd_IO_InputFormName  // names the form object, so Current form name answers for it
 				Fnd_IO_InputFormDialog  // new: DIALOG for the input form; a form object is shown from the host, as 4D crashes otherwise

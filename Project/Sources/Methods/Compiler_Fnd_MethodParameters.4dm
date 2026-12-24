@@ -566,6 +566,8 @@ If (False)  // So we never run this as code.
 	C_COLLECTION(Fnd_Dev_ToolbarIconsConvert; $2)
 	C_TEXT(Fnd_Dev_ToolbarMode; $1)
 	
+	C_OBJECT(Fnd_FCS_ConvertFormLayout; $1; $2)
+	
 	C_OBJECT(Fnd_FCS_ConvertInputForm; $0)
 	C_POINTER(Fnd_FCS_ConvertInputForm; $1)
 	C_TEXT(Fnd_FCS_ConvertInputForm; $2; $3)
