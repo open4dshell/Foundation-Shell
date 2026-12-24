@@ -5,7 +5,8 @@
 // Turns on, or asks about, opening input forms with DIALOG rather than with MODIFY RECORD and
 //   ADD RECORD. Nothing opens with DIALOG until you turn it on, for the whole database, for a
 //   table or for one form. The settings hold for every process, so set them once at startup,
-//   for instance in Fnd_Hook_Shell_Startup.
+//   for instance in Fnd_Hook_Shell_Startup. In a database new to Foundation, that hook is
+//   created with Fnd_IO_UseDialog(True) in it.
 //   Fnd_IO_UseDialog(True)                   turns it on (or off) for every form
 //   Fnd_IO_UseDialog(->[Table]; True)        for every form of that table
 //   Fnd_IO_UseDialog(->[Table]; "Input"; True)  for that one form

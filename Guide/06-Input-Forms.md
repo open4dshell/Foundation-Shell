@@ -57,9 +57,10 @@ parents count as part of this record: a parent display field is a classic
 field token loaded by `RELATE ONE` (section 4). Child records are ORDA, but
 you write none of it: an included list (section 5) runs its own query.
 
-**A form with child lists takes the DIALOG route.** Included lists need it, so
-turn it on in `Fnd_Hook_Shell_Startup`, for the database or for the tables
-whose forms have lists:
+**A form with child lists takes the DIALOG route.** Included lists need it. A
+database new to Foundation has it on already; in an older one, turn it on in
+`Fnd_Hook_Shell_Startup`, for the database or for the tables whose forms have
+lists:
 
 ```4d
 Fnd_IO_UseDialog(True)  // or Fnd_IO_UseDialog(->[Invoices]; True)
@@ -167,7 +168,8 @@ new form, then delete the help object. Several things in it are historical:
    table 4's name) so they follow renames. A single-line input at the form
    font is **17 pixels** high, not the 21 the editor draws. `ID` is shown,
    non-enterable: these are developer forms. An enterable field is `sunken`,
-   stroke `#000000`, fill `#FFFFFF`, and needs no `events` of its own:
+   with stroke and fill both `automatic` so that it follows dark mode (never
+   one without the other), and needs no `events` of its own:
    Foundation does not use `On Data Change`, so add `"events":
    ["onDataChange"]` only to a field whose change the form method handles.
    The template's fields carry it; it does no harm, but nothing reads it.
@@ -229,7 +231,7 @@ one child (layout values are only an example; ids come from the catalog):
 				"Invoices-InvoiceNumber": {"type": "input", "dataSource": "[Invoices:6]InvoiceNumber:3", "left": 128, "top": 20, "width": 120, "height": 17, "sizingX": "grow"},
 				"Label-Contacts": {"type": "text", "text": "<?[4]>:", "left": 20, "top": 48, "width": 100, "height": 17, "textAlign": "right"},
 				"Contacts-Company": {"type": "input", "dataSource": "[Contacts:4]Company:4", "left": 128, "top": 48, "width": 280, "height": 17, "sizingX": "grow",
-					"enterable": false, "focusable": false, "borderStyle": "raised", "stroke": "#000000",
+					"enterable": false, "focusable": false, "borderStyle": "raised", "stroke": "automatic",
 					"events": ["onClick"], "method": "ObjectMethods/Contacts-Company.4dm"},
 				"Invoices-Tabs": {"type": "tab", "left": 20, "top": 84, "width": 560, "height": 250,
 					"sizingX": "grow", "sizingY": "grow", "action": "gotoPage", "labels": ["Line items"]}
@@ -378,7 +380,7 @@ changing the parent, build the one-click field and leave choosing out.
 
 **Read-only fields must not look alike.** Inert (`ID`, a total): `sunken`,
 stroke `#696969`, fill transparent. Clickable (a parent field with no buttons):
-`raised`, stroke `#000000`. Raised is a button affordance, so **raised only
+`raised`, stroke `automatic`. Raised is a button affordance, so **raised only
 where the object has a method.**
 
 ## 5. Navigating down: child lists
@@ -387,8 +389,8 @@ A list of the record's children (an Invoice's line items, an Employee's
 assignments) is an **included list**: a list Foundation shows on the input form,
 fills, and keeps filled as the navigation moves from record to record.
 
-**Included lists need the DIALOG route.** Turn it on for the table, or for the
-whole database, in `Fnd_Hook_Shell_Startup`:
+**Included lists need the DIALOG route.** If `Fnd_Hook_Shell_Startup` does not
+already turn it on, do so there, for the table or for the whole database:
 
 ```4d
 Fnd_IO_UseDialog(True)

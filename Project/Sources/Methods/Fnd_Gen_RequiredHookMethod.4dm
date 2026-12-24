@@ -11,6 +11,8 @@
 //   compared, as its parameters may be typed in a Compiler_ method; where
 //   Foundation passes it parameters or expects a result, it is recorded as
 //   left unchanged for the developer to check.
+// In a host new to Foundation (no Fnd_ method when the session began), Fnd_Hook_Shell_Startup
+//   is created with a line that opens every input form with DIALOG (see Fnd_IO_UseDialog).
 
 // Access: Shared
 
@@ -27,11 +29,12 @@
 // Modified by: Walt W Nelson (7/17/14) fixed AP Does method for v14
 // Modified by Wayne Stewart, (2018-05-17) - Fnd_Menu_EnableDisableItems to fix greyed out menus
 // Wayne Stewart (Claude) 2026-08-01 -> 2026-12-01 - Prepare Foundation 6 release
+// Wayne Stewart, 2026-12-24 - a new host's startup hook turns DIALOG on
 // ----------------------------------------------------
 
 #DECLARE($methodName_t : Text)
 
-var $code_t; $existingCode_t; $hostSignature_t; $templateSignature_t; $description_t : Text
+var $code_t; $cr_t; $line_t; $existingCode_t; $hostSignature_t; $templateSignature_t; $description_t : Text
 var $missing_b : Boolean
 
 $missing_b:=(Fnd_Shell_DoesMethodExist($methodName_t)=0)
@@ -48,6 +51,13 @@ If ($missing_b || Not(Is compiled mode(*)))
 		
 		If ($missing_b)
 			If (Fnd_Gen_ConfirmHostChanges)  // Only with the developer's agreement
+				If (($methodName_t="Fnd_Hook_Shell_Startup") & Bool(Storage.Fnd.Gen.newHost))
+					// Not in the template: that is also written into the hooks of existing hosts
+					$cr_t:=Char(Carriage return)
+					$line_t:="// Open every input form with DIALOG. Included lists need it. Delete this line to use MODIFY RECORD."+$cr_t+"Fnd_IO_UseDialog(True)"
+					$code_t:=Replace string($code_t; "▼"+$cr_t; "▼"+$cr_t+$line_t+$cr_t; 1; *)
+				End if 
+				
 				METHOD SET CODE($methodName_t; $code_t; *)  // * applies to host database
 				METHOD SET ATTRIBUTE($methodName_t; Attribute invisible; True; Attribute shared; True; *)
 				

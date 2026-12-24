@@ -57,9 +57,18 @@ Case of
 		//MARK:- 2026
 		Case of
 
+				//MARK: 24 December
+
+			: ($ModDate_d=!2026-12-24!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.6")
+				Fnd_Gen_Load  // notes whether the host is new to Foundation
+				Fnd_Gen_RequiredHookMethod  // a new host's startup hook turns DIALOG on
+				Fnd_VS_CreateNameLists  // offers the languages, skips Foundation's tables, no copies in the data file
+
 				//MARK: 23 December
 
 			: ($ModDate_d=!2026-12-23!) & ($Developer_t="WBS") & ($agent_t="Claude Opus 5.6")
+				Fnd_Dev_ConvertInputForm  // new: saves a modern copy of an input form beside the original
+				Fnd_FCS_ConvertInputForm  // new: does the conversion, or only reports on the form
 				Fnd_IO_InputFormName  // names the form object, so Current form name answers for it
 				Fnd_IO_InputFormDialog  // new: DIALOG for the input form; a form object is shown from the host, as 4D crashes otherwise
 				Fnd_IO_RecordDialog  // uses it

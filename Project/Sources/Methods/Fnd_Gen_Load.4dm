@@ -14,11 +14,12 @@
 
 // Created by Wayne Stewart (Claude) on 2026-12-07
 //   The code is from Fnd_Gen_Init, by Dave Batton
+// Wayne Stewart, 2026-12-24 - notes whether the host is new to Foundation
 // ----------------------------------------------------
 
 var $Path_t : Text
 var $installed_c : Collection
-var $firstTime_b : Boolean
+var $firstTime_b; $newHost_b : Boolean
 var $item_o : Object
 
 Fnd_Init  // May be running in its own process
@@ -82,6 +83,14 @@ If ($firstTime_b)
 	Use (Storage.Fnd.Gen)
 		Storage.Fnd.Gen.installedComponents:=$installed_c.copy(ck shared; Storage.Fnd.Gen)  // groupWith, or the copy is refused as belonging to another group (-10724)
 	End use 
+	
+	// Asked before anything is created: a host with no Fnd_ method of its own has never held Foundation
+	If (Fnd_Gen_RunningInHost && Not(Is compiled mode(*)))
+		$newHost_b:=(Fnd_Shell_DoesMethodExist("Fnd_@")=0)
+		Use (Storage.Fnd.Gen)
+			Storage.Fnd.Gen.newHost:=$newHost_b
+		End use 
+	End if 
 	
 	// The hook and host methods a host needs, from the one list the installer also shows. Missing ones are made
 	//   only with the developer's agreement (Fnd_Gen_ConfirmHostChanges); existing ones are never overwritten here.

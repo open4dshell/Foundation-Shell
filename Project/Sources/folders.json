@@ -160,6 +160,7 @@
 		"methods": [
 			"Fnd_Dev_CompilerCheck",
 			"Fnd_Dev_Configurator",
+			"Fnd_Dev_ConvertInputForm",
 			"Fnd_Dev_ConvertOnValidate",
 			"Fnd_Dev_HookReview",
 			"Fnd_Dev_Macro",
@@ -302,6 +303,7 @@
 			"Compiler_DeleteThese",
 			"Fnd_FCS_BuildComponent",
 			"Fnd_FCS_Constants",
+			"Fnd_FCS_ConvertInputForm",
 			"Fnd_FCS_ConvertOnValidate",
 			"Fnd_FCS_DeveloperTools",
 			"Fnd_FCS_OnValAction",

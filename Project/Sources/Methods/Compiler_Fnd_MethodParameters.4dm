@@ -553,6 +553,10 @@ If (False)  // So we never run this as code.
 	C_OBJECT(Fnd_Dev_SanityCheck; $0)
 	C_TEXT(Fnd_Dev_CompilerCheck; $1)
 	C_TEXT(Fnd_Dev_Macro; $1)
+	C_OBJECT(Fnd_Dev_ConvertInputForm; $0)
+	C_POINTER(Fnd_Dev_ConvertInputForm; $1)
+	C_TEXT(Fnd_Dev_ConvertInputForm; $2; $3)
+	C_BOOLEAN(Fnd_Dev_ConvertInputForm; $4)
 	C_TEXT(Fnd_Dev_MacroTemplate; $0; $1)
 	C_LONGINT(Fnd_Dev_ToolbarIcons; $0)
 	C_TEXT(Fnd_Dev_ToolbarIcons; $1)
@@ -562,6 +566,9 @@ If (False)  // So we never run this as code.
 	C_COLLECTION(Fnd_Dev_ToolbarIconsConvert; $2)
 	C_TEXT(Fnd_Dev_ToolbarMode; $1)
 	
+	C_OBJECT(Fnd_FCS_ConvertInputForm; $0)
+	C_POINTER(Fnd_FCS_ConvertInputForm; $1)
+	C_TEXT(Fnd_FCS_ConvertInputForm; $2; $3)
 	C_TEXT(Fnd_FCS_ParseParameterLine; $1)
 	C_OBJECT(Fnd_FCS_ParseParameterLine; $0)
 	

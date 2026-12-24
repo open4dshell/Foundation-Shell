@@ -227,6 +227,41 @@ validation belongs in `Fnd_Hook_IO_OnValidate`. Nothing to do for hosts that do 
 
 **For users:** none.
 
+### `Fnd_Dev_ConvertInputForm`: a modern copy of an input form (6.1)
+
+`Fnd_Dev_ConvertInputForm(->[Contacts])` saves `Input_Modern` beside `Input`, with its
+methods, and never changes the original. White backgrounds and black text become automatic,
+so the copy follows dark mode, and bordered fields take a style, `Fnd_ThemeField`, which it
+adds to the host's `styleSheets.css` and which can differ for each platform. Nothing moves;
+the report names the fields that are narrow, or too close together for Fluent UI, and the project
+methods that name the original form: a test such as `$formName_t="Input"` in
+`Fnd_Hook_IO_OnValidate` would skip the copy. Adjust the
+copy in the Form editor, then name it with `Fnd_IO_InputFormName` in
+`Fnd_Hook_IO_DisplayRecord`. Interpreted mode only. Rounded fields need 4D 21 R5 on macOS 26.
+**For users:** none until a host adopts a converted form.
+
+### Virtual structure lists: tidier, and edits are no longer undone (6.1)
+
+`Fnd_VS_CreateNameLists` offers English, French or another two-letter code, and makes lists
+for the host's own tables only, not Foundation's. It no longer saves a copy of each list in
+`[Fnd_List]`. That table keeps the lists your users edit, such as terms of sale, and puts
+them back over your defaults when you install a new version. Copies of the title lists did
+the same to your own later corrections. Lists edited in Foundation's List Editor are still
+saved there.
+**What to do:** if you have run the command before, delete the `[Fnd_List]` records whose
+`List_Name` begins with `VS_`, unless you let users edit those lists. The lists themselves
+are not affected.
+**For users:** none.
+
+### New databases open input forms with `DIALOG` (6.1)
+
+When Foundation is first installed in a database, it creates `Fnd_Hook_Shell_Startup` with
+`Fnd_IO_UseDialog(True)` in it, so every input form has a `Form` object and can hold
+included lists. Delete the line to use `MODIFY RECORD`. A database that already has any
+`Fnd_` method is not changed, even if its startup hook is missing and has to be created again.
+**What to do:** nothing. To turn it on in an existing database, read chapter 12 of the Guide.
+**For users:** none.
+
 ### A form name set in `Fnd_Hook_IO_DisplayRecord` is honoured again (6.0.1)
 
 6.0.0 checked that the input form existed before `Fnd_Hook_IO_DisplayRecord` ran, so a

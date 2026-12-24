@@ -23,16 +23,19 @@ instead:
 // Fnd_Hook_IO_OnValidate ($table_ptr; $formName_t)
 
 Case of
-	: ($table_ptr=(->[Invoices]))
+	: ($table_ptr=(->[Contacts]))
 		Case of
-			: ($formName_t="Input")
-				VALIDATE TRANSACTION
+			: ($formName_t="Input@")
+				Use (Storage.FPS)
+					Storage.FPS.newContactRecord:=Record number([Contacts])
+				End use
 		End case
 End case
 ```
 
-That is the demo database's own: its invoice form works inside a transaction,
-and the hook validates it as the invoice is saved.
+That is the demo database's own: it notes which contact was saved, and an invoice
+form that asked for a new contact picks it up. A form that works inside a
+transaction does not end it here: see chapter 6, section 5.
 
 Foundation calls the hook **before every save it makes from an input form**,
 whichever way the form was opened: from `On Validate` when the form was opened
@@ -78,8 +81,11 @@ A form opened by `MODIFY RECORD` has no `Form` object.
 Shown with `DIALOG` it has one, and so can use everything in 4D that is built
 on `Form`: bound expressions, form classes, data passed in and read back.
 
-Nothing opens this way until you turn it on. `Fnd_IO_UseDialog` does that at
-three levels:
+A database new to Foundation has the route on for every input form: Foundation
+creates its `Fnd_Hook_Shell_Startup` with `Fnd_IO_UseDialog(True)` in it. Delete
+that line to go back to `MODIFY RECORD`. In a database that already used
+Foundation, nothing opens this way until you turn it on. `Fnd_IO_UseDialog`
+works at three levels:
 
 ```4d
 Fnd_IO_UseDialog(True)                        // every input form in the database
@@ -99,8 +105,7 @@ To ask which route a form takes:
 $dialog_b:=Fnd_IO_UseDialog(->[Contacts]; "Input")
 ```
 
-The demo database turns the route on for its Contacts table only, as an
-example to read.
+The demo database turns the route on for every input form.
 
 ## 3. What changes under DIALOG
 
